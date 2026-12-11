@@ -1,0 +1,22 @@
+// Shared.xcconfig — the only file you need to edit to sign and build locally.
+
+// Your Apple Developer Team ID (Xcode ▸ Settings ▸ Accounts, or developer.apple.com ▸ Membership).
+// The TestFlight workflow fills this in from the VEKTUR_VOCAL_APPLE_TEAM_ID secret.
+DEVELOPMENT_TEAM =
+
+// Reverse-DNS prefix. The app becomes $(VV_BUNDLE_ID_PREFIX).vekturvocal.
+// Permanent after the first TestFlight upload. Must stay unique among the
+// Dream Music Temple apps — see docs/SIGNING_NAMES.md.
+VV_BUNDLE_ID_PREFIX = com.dreammusictemple
+
+// Signing: Automatic for local builds. The TestFlight workflow sets
+// VV_SIGN_STYLE=Manual, VV_SIGN_IDENTITY="Apple Distribution" and VV_APP_PROFILE.
+VV_SIGN_STYLE = Automatic
+VV_SIGN_IDENTITY = Apple Development
+VV_APP_PROFILE =
+CODE_SIGN_STYLE = $(VV_SIGN_STYLE)
+CODE_SIGN_IDENTITY = $(VV_SIGN_IDENTITY)
+
+// Minimum SDK major version for Release (TestFlight / App Store) builds —
+// checked by tools/check_sdk.sh. iOS 27 SDK = Xcode 27 or later.
+VV_MIN_SDK_MAJOR = 27

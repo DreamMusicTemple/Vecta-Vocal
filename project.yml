@@ -1,0 +1,93 @@
+# XcodeGen spec — generates VekturVocal.xcodeproj.
+#   brew install xcodegen && xcodegen generate
+# The .xcodeproj is a build artefact: edit this file, not the project.
+#
+# Phase 1 (this file): the standalone iPhone/iPad app. It hosts the Vektur Vocal
+# web engine (index.html at the repository root: UI + AudioWorklet DSP) in a
+# WKWebView, so the first TestFlight build ships the exact sound of the web
+# version. Phase 2 adds the two AUv3 plug-ins described in the manual
+# (Vektur Vocal instrument and Vektur Vocal FX) on a native C++/Swift engine —
+# their identifiers are reserved in docs/SIGNING_NAMES.md.
+name: VekturVocal
+
+options:
+  bundleIdPrefix: com.dreammusictemple
+  # TestFlight / App Store builds use the iOS 27 SDK or later
+  # (enforced for Release by tools/check_sdk.sh).
+  xcodeVersion: "27.0"
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+configFiles:
+  Debug: Config/Shared.xcconfig
+  Release: Config/Shared.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+  configs:
+    Release:
+      SWIFT_OPTIMIZATION_LEVEL: -O
+
+targets:
+
+  VekturVocal:
+    type: application
+    platform: iOS
+    preBuildScripts:
+      - name: Require iOS 27 SDK for release
+        script: "\"$SRCROOT/tools/check_sdk.sh\""
+        basedOnDependencyAnalysis: false
+        inputFiles: [$(SRCROOT)/tools/check_sdk.sh]   # declared: user-script sandboxing is on
+    sources:
+      - path: App
+        excludes: ["Generated/**"]   # the generated Info.plist is processed, never copied as a resource
+      # The web engine, bundled unchanged. Edit index.html, not a copy.
+      - path: index.html
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(VV_BUNDLE_ID_PREFIX).vekturvocal
+        PROVISIONING_PROFILE_SPECIFIER: $(VV_APP_PROFILE)   # empty locally; set by the TestFlight workflow
+        PRODUCT_NAME: Vektur Vocal
+        PRODUCT_MODULE_NAME: VekturVocal
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_CFBundleDisplayName: Vektur Vocal
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: App/Generated/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: Vektur Vocal
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIRequiresFullScreen: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        ITSAppUsesNonExemptEncryption: false
+        # Live input and the Vocoder layers sing with the microphone (getUserMedia).
+        NSMicrophoneUsageDescription: Vektur Vocal uses the microphone for Live input, so the Vocoder layers can sing with your voice or another sound.
+        # Exported presets and recordings can be saved to Files.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+
+schemes:
+  VekturVocal:
+    build:
+      targets:
+        VekturVocal: all
+    run:
+      config: Debug
+    archive:
+      config: Release
