@@ -1,0 +1,103 @@
+# Vektur Vocal - Xcode project definition for XcodeGen (https://github.com/yonaskolb/XcodeGen)
+# Generate the Xcode project with:  xcodegen generate
+name: VekturVocal
+options:
+  bundleIdPrefix: com.dreammusictemple
+  deploymentTarget:
+    iOS: "16.0"
+    macOS: "13.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    CLANG_CXX_LANGUAGE_STANDARD: "c++17"
+    CLANG_CXX_LIBRARY: "libc++"
+    # Signing: Automatic for local builds. The TestFlight workflow overrides
+    # VV_SIGN_STYLE=Manual, VV_SIGN_IDENTITY="Apple Distribution",
+    # VV_APP_PROFILE / VV_AU_PROFILE and DEVELOPMENT_TEAM on the command line.
+    VV_SIGN_STYLE: Automatic
+    VV_SIGN_IDENTITY: Apple Development
+    VV_APP_PROFILE: ""
+    VV_AU_PROFILE: ""
+    CODE_SIGN_STYLE: $(VV_SIGN_STYLE)
+    CODE_SIGN_IDENTITY: $(VV_SIGN_IDENTITY)
+    DEVELOPMENT_TEAM: ""            # choose your team in Xcode > Signing & Capabilities
+    GENERATE_INFOPLIST_FILE: NO
+    SWIFT_OBJC_BRIDGING_HEADER: Bridge/VekturVocal-Bridging-Header.h
+    HEADER_SEARCH_PATHS: "$(SRCROOT)/DSP"
+    GCC_FAST_MATH: NO               # the engine tests for NaN, which fast-math would remove
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+  configs:
+    Release:
+      GCC_OPTIMIZATION_LEVEL: "3"
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+
+targets:
+  # Standalone app. Generates VekturVocal_iOS (iPhone and iPad) and VekturVocal_macOS.
+  VekturVocal:
+    type: application
+    platform: [iOS, macOS]
+    sources:
+      - path: App
+      - path: Shared
+      - path: DSP
+      - path: Bridge
+      - path: Resources/Assets.xcassets
+      - path: Resources/PrivacyInfo.xcprivacy
+    settings:
+      base:
+        PRODUCT_NAME: Vektur Vocal
+        PRODUCT_MODULE_NAME: VekturVocal
+        PRODUCT_BUNDLE_IDENTIFIER: com.dreammusictemple.vekturvocal
+        PROVISIONING_PROFILE_SPECIFIER: $(VV_APP_PROFILE)   # empty locally; set by the TestFlight workflow
+        INFOPLIST_FILE: Config/App-${platform}-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/App-${platform}.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: VekturVocalAU_${platform}
+
+  # AUv3 instrument extension, embedded in the app.
+  VekturVocalAU:
+    type: app-extension
+    platform: [iOS, macOS]
+    sources:
+      - path: AUv3
+      - path: Shared
+      - path: DSP
+      - path: Bridge
+      - path: Resources/PrivacyInfo.xcprivacy
+    settings:
+      base:
+        PRODUCT_NAME: VekturVocalAU
+        PRODUCT_MODULE_NAME: VekturVocalAU
+        PRODUCT_BUNDLE_IDENTIFIER: com.dreammusictemple.vekturvocal.AUv3
+        PROVISIONING_PROFILE_SPECIFIER: $(VV_AU_PROFILE)    # empty locally; set by the TestFlight workflow
+        INFOPLIST_FILE: Config/AUv3-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/AUv3-${platform}.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+
+schemes:
+  VekturVocal_iOS:
+    build:
+      targets:
+        VekturVocal_iOS: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+  VekturVocal_macOS:
+    build:
+      targets:
+        VekturVocal_macOS: all
+    run:
+      config: Debug
+    archive:
+      config: Release
