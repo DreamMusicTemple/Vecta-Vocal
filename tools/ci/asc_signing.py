@@ -6,9 +6,9 @@ signing manually).
 
   asc_signing.py prepare <workdir>   ephemeral Apple Distribution certificate
                                      (CSR made on the runner), installed in a
-                                     temporary keychain; App Store profile for
-                                     the app; writes $GITHUB_ENV values and
-                                     ExportOptions.plist.
+                                     temporary keychain; App Store profiles for
+                                     the app and the AUv3; checks that both carry
+                                     the App Group; writes $GITHUB_ENV values.
   asc_signing.py cleanup <workdir>   deletes the profiles and revokes the
                                      certificate. Builds already uploaded are not
                                      affected: Apple re-signs TestFlight and App
@@ -23,8 +23,10 @@ import jwt
 API = "https://api.appstoreconnect.apple.com/v1"
 # Names unique to Vektur Vocal — see docs/SIGNING_NAMES.md before changing.
 APP_ID = "com.dreammusictemple.vekturvocal"
+AU_ID = APP_ID + ".AUv3"                         # one extension: instrument + FX
+GROUP = "group.com.dreammusictemple.vekturvocal"  # Config/*-iOS.entitlements, Shared/Presets.swift
 APP_NAME = "Vektur Vocal"
-CI_NAME = "Vektur Vocal CI"          # certificate CN and profile-name prefix
+CI_NAME = "Vektur Vocal CI"                      # certificate CN and profile-name prefix
 
 
 def fail(msg):
@@ -42,7 +44,7 @@ def token():
 
 CERT_LIMIT_HINT = ("If Apple says the maximum number of certificates has been reached: another app's "
                    "TestFlight run may be signing at the same moment, or an earlier run was cancelled before "
-                   "its clean-up. In developer.apple.com → Certificates, revoke the leftover Distribution "
+                   "its clean-up. In developer.apple.com → Certificates, revoke leftover Distribution "
                    "certificates named '<app> CI <number>' (each app's CI uses its own name) and run again.")
 
 
@@ -80,6 +82,9 @@ def bundle_id(identifier, name):
     print(f"Registering the App ID {identifier}")
     b = call("POST", "/bundleIds", {"data": {"type": "bundleIds", "attributes": {
         "identifier": identifier, "name": name, "platform": "IOS"}}})["data"]
+    call("POST", "/bundleIdCapabilities", {"data": {"type": "bundleIdCapabilities",
+        "attributes": {"capabilityType": "APP_GROUPS"},
+        "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": b["id"]}}}}})
     return b["id"], True
 
 
@@ -90,7 +95,8 @@ def prepare(work):
     save()
     runno = os.environ.get("GITHUB_RUN_NUMBER", "0")
 
-    app_bid, _ = bundle_id(APP_ID, APP_NAME)
+    app_bid, app_new = bundle_id(APP_ID, APP_NAME)
+    au_bid, au_new = bundle_id(AU_ID, APP_NAME + " AUv3")
 
     # Certificate from a CSR made here; the private key never leaves the runner.
     run("openssl", "req", "-new", "-newkey", "rsa:2048", "-nodes", "-keyout", f"{work}/dist.key",
@@ -123,27 +129,44 @@ def prepare(work):
     os.remove(f"{work}/dist.key"); os.remove(f"{work}/dist.p12")
     state["keychain"] = kc; save()
 
-    # App Store profile for the app (Phase 2 adds one per AUv3).
+    # App Store profiles, one per target.
     dirs = [os.path.expanduser("~/Library/MobileDevice/Provisioning Profiles"),
             os.path.expanduser("~/Library/Developer/Xcode/UserData/Provisioning Profiles")]
     for d in dirs:
         os.makedirs(d, exist_ok=True)
-    name = f"{CI_NAME} {runno} app"
-    p = call("POST", "/profiles", {"data": {"type": "profiles",
-        "attributes": {"name": name, "profileType": "IOS_APP_STORE"},
-        "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": app_bid}},
-                          "certificates": {"data": [{"type": "certificates", "id": cert["id"]}]}}}})["data"]
-    state["profiles"].append(p["id"]); save()
-    raw = base64.b64decode(p["attributes"]["profileContent"])
-    for d in dirs:
-        open(f"{d}/{p['attributes']['uuid']}.mobileprovision", "wb").write(raw)
-    print(f"Profile ready for {APP_ID}: {name}")
+    names, missing_group = {}, []
+    for identifier, bid, var in ((APP_ID, app_bid, "VV_APP_PROFILE"), (AU_ID, au_bid, "VV_AU_PROFILE")):
+        name = f"{CI_NAME} {runno} {'AUv3' if identifier == AU_ID else 'app'}"
+        p = call("POST", "/profiles", {"data": {"type": "profiles",
+            "attributes": {"name": name, "profileType": "IOS_APP_STORE"},
+            "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bid}},
+                              "certificates": {"data": [{"type": "certificates", "id": cert["id"]}]}}}})["data"]
+        state["profiles"].append(p["id"]); save()
+        raw = base64.b64decode(p["attributes"]["profileContent"])
+        for d in dirs:
+            open(f"{d}/{p['attributes']['uuid']}.mobileprovision", "wb").write(raw)
+        open(f"{work}/{var}.mobileprovision", "wb").write(raw)
+        info = plistlib.loads(run("security", "cms", "-D", "-i", f"{work}/{var}.mobileprovision").encode())
+        groups = info.get("Entitlements", {}).get("com.apple.security.application-groups", [])
+        if GROUP not in groups:
+            missing_group.append(identifier)
+        names[var] = name
+        names[identifier] = name
+        print(f"Profile ready for {identifier}")
+
+    if missing_group:
+        new = [i for i, n in ((APP_ID, app_new), (AU_ID, au_new)) if n]
+        fail("The App Group " + GROUP + " is not assigned to: " + ", ".join(missing_group) + ". "
+             "In developer.apple.com → Certificates, Identifiers & Profiles: (1) Identifiers → + → App Groups → "
+             + GROUP + " (if it is not listed yet); (2) open each App ID above → tick App Groups → Configure → tick "
+             + GROUP + " → Save. Then run the workflow again."
+             + (f" (The workflow registered {', '.join(new)} for you.)" if new else ""))
 
     with open(os.environ["GITHUB_ENV"], "a") as env:
-        env.write(f"VV_APP_PROFILE={name}\n")
+        env.write(f"VV_APP_PROFILE={names['VV_APP_PROFILE']}\nVV_AU_PROFILE={names['VV_AU_PROFILE']}\n")
     plist = {"method": "app-store-connect", "destination": "export", "teamID": os.environ["APPLE_TEAM_ID"],
              "signingStyle": "manual", "signingCertificate": "Apple Distribution",
-             "provisioningProfiles": {APP_ID: name},
+             "provisioningProfiles": {APP_ID: names[APP_ID], AU_ID: names[AU_ID]},
              "uploadSymbols": True, "manageAppVersionAndBuildNumber": False}
     plistlib.dump(plist, open(f"{work}/ExportOptions.plist", "wb"))
     print("Signing is ready.")

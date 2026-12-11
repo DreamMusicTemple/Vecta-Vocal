@@ -13,12 +13,24 @@ Workflows read **only** their own app's names — never a bare `ASC_KEY_ID`,
 
 | App (repo) | GitHub secrets prefix | App bundle ID | Extra IDs | App Group | CI certificate CN / profile names | Status |
 |---|---|---|---|---|---|---|
-| **Vektur Vocal** (Vecta-Vocal) | `VEKTUR_VOCAL_` | `com.dreammusictemple.vekturvocal` | reserved: `.auv3` (instrument), `.fx` (effect) | reserved: `group.com.dreammusictemple.vekturvocal.shared` | `Vektur Vocal CI <run>` / `Vektur Vocal CI <run> app` | this repo, set up |
+| **Vektur Vocal** (Vecta-Vocal) | `VEKTUR_VOCAL_` | `com.dreammusictemple.vekturvocal` | `.AUv3` (instrument + FX in one extension) | `group.com.dreammusictemple.vekturvocal` | `Vektur Vocal CI <run>` / `… app`, `… AUv3` | this repo, set up |
 | Vektur Modular (Vektur-Modular) | `VEKTUR_MODULAR_` | `com.dreammusictemple.vekturmodular` | `.auv3` | `group.com.dreammusictemple.vekturmodular.shared` | `Vektur Modular CI <run>` / `… app`, `… AUv3` | in use |
 | Vektur VJ (Vecta-VJ) | `VEKTUR_VJ_` | `com.dreammusictemple.vekturvj` | `.auv3`, `.kit` | `group.com.dreammusictemple.vekturvj` | Xcode cloud-managed signing (no custom CN) | in use — **see note** |
 | Vektur Vortex (VectaVortex) | `VEKTUR_VORTEX_` | `com.dreammusictemple.vectavortex` | `.auv3` | `group.com.dreammusictemple.vectavortex.shared` | `Vektur Vortex CI <run>` / `… app`, `… AUv3` | proposed (no CI yet) |
 | Vektur Drum (Vektur-Drum) | `VEKTUR_DRUM_` | `com.dreammusictemple.vekturdrum` | `.auv3` | `group.com.dreammusictemple.vekturdrum.shared` | `Vektur Drum CI <run>` / `… app`, `… AUv3` | proposed (no CI yet) |
 | Vektur Sonic (VectaSonic) | `VEKTUR_SONIC_` | `com.dreammusictemple.vektursonic` | `.auv3` | `group.com.dreammusictemple.vektursonic.shared` | `Vektur Sonic CI <run>` / `… app`, `… AUv3` | proposed (web only today) |
+
+Audio Unit codes (type / subtype / manufacturer must be unique on a device):
+
+| App | Codes |
+|---|---|
+| Vektur Vocal | `aumu VVoc DMTc` (instrument), `aumf VVfx DMTc` (FX) |
+| Vektur Modular | `aumu VkMd DMTm` |
+| Vektur Vortex | `aumu Vvtx DMTm` |
+| Vektur VJ | `aumf vcvj DMTp` |
+
+All four are distinct today. New apps should pick a new subtype; reusing a
+manufacturer code is fine as long as the subtype differs.
 
 Notes
 

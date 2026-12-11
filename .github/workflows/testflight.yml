@@ -1,13 +1,17 @@
 # Vektur Vocal → TestFlight
 #
-# Runs on GitHub's Xcode 27 image (iOS 27 SDK, as TestFlight needs), checks
-# the bundled web engine, then archives, signs and uploads the iPhone/iPad app
-# to App Store Connect. No Mac needed.
+# Runs on GitHub's Xcode 27 image (iOS 27 SDK, as TestFlight needs), runs the
+# C++ engine test, then archives, signs and uploads the iPhone/iPad app with
+# its AUv3 extension (Vektur Vocal instrument + Vektur Vocal FX) to App Store
+# Connect. No Mac needed.
 #
 # Start it: Actions → "TestFlight" → Run workflow, or push a tag such as v1.0.0.
 #
 # Identifiers (unique to Vektur Vocal; permanent after the first upload):
 #   app     com.dreammusictemple.vekturvocal
+#   AUv3    com.dreammusictemple.vekturvocal.AUv3
+#   group   group.com.dreammusictemple.vekturvocal   (must be ticked on both App IDs)
+#   Audio Unit codes  DMTc/VVoc (instrument), DMTc/VVfx (FX)
 #
 # Repository secrets (Settings → Secrets and variables → Actions). Only these
 # four names are read — no shared fallbacks — so nothing set for another Dream
@@ -19,7 +23,12 @@
 #   VEKTUR_VOCAL_ASC_PRIVATE_KEY  whole AuthKey_<KeyID>.p8 text, BEGIN/END lines included
 #   VEKTUR_VOCAL_APPLE_TEAM_ID    10-character Team ID (Membership details)
 # The key needs the Admin role so the workflow can register the App ID and
-# create its temporary "Vektur Vocal CI <run>" certificate and profile.
+# create its temporary "Vektur Vocal CI <run>" certificate and profiles.
+#
+# App Group: Apple's API cannot create App Groups. Once, in developer.apple.com
+# → Identifiers → App Groups → +, create group.com.dreammusictemple.vekturvocal,
+# then tick it under App Groups on both App IDs. The signing step stops with
+# these instructions if it is missing.
 #
 # Before the first upload, create the app in App Store Connect (Apps → + → New
 # App, platform iOS, name "Vektur Vocal", bundle ID com.dreammusictemple.vekturvocal).
@@ -32,7 +41,7 @@ on:
   workflow_dispatch:
     inputs:
       skip_tests:
-        description: Skip the web engine check (upload even if it fails)
+        description: Skip the engine test (upload even if it fails)
         type: boolean
         default: false
   push:
@@ -44,14 +53,21 @@ concurrency:
 
 jobs:
   test:
-    name: Web engine check
+    name: Engine tests
     if: ${{ !inputs.skip_tests }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Bundled engine is present and parses
-        run: python3 tools/ci/check_web_engine.py index.html
+      - name: C++ engine render test
+        run: |
+          set -o pipefail
+          g++ -std=c++17 -O2 -Wall -Wextra -IDSP Tests/render_test.cpp DSP/VVEngine.cpp DSP/VVParams.cpp -o "$RUNNER_TEMP/render_test"
+          mkdir -p "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/out"
+          "$RUNNER_TEMP/render_test" | tee render.log | tail -20
+          grep -q "ALL CHECKS PASSED" render.log
+      - name: Web version is present and parses
+        run: python3 tools/ci/check_web_engine.py Web/index.html
 
   build:
     name: Archive and upload (iOS)
@@ -102,33 +118,37 @@ jobs:
           python3 tools/ci/write_asc_key.py "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
           echo "KEY_PATH=$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" >> "$GITHUB_ENV"
           echo "ASC_KEY_ID=${ASC_KEY_ID}" >> "$GITHUB_ENV"
-          sed -i '' "s/^DEVELOPMENT_TEAM *=.*/DEVELOPMENT_TEAM = ${APPLE_TEAM_ID}/" Config/Shared.xcconfig
-          grep -c '^DEVELOPMENT_TEAM = ..........$' Config/Shared.xcconfig > /dev/null || { echo "::error::Could not set DEVELOPMENT_TEAM"; exit 1; }
+
+      - name: Require the iOS 27 SDK
+        run: |
+          xcodebuild -version
+          v=$(xcrun --sdk iphoneos --show-sdk-version); echo "iOS SDK $v"
+          [ "${v%%.*}" -ge 27 ] || { echo "::error::TestFlight needs the iOS 27 SDK or later (found $v)."; exit 1; }
 
       - name: Generate the Xcode project
         run: xcodegen generate
 
       # Signing through the App Store Connect API (tools/ci/asc_signing.py):
       # a temporary "Vektur Vocal CI <run>" distribution certificate and App
-      # Store profile, revoked and deleted again by the "Clean up signing" step.
+      # Store profiles (app + AUv3), revoked and deleted again by "Clean up signing".
       - name: Signing
         env:
           APPLE_TEAM_ID: ${{ secrets.VEKTUR_VOCAL_APPLE_TEAM_ID }}
         run: python3 tools/ci/asc_signing.py prepare "$RUNNER_TEMP/signing"
 
-      - name: Archive (Release; tools/check_sdk.sh enforces the 27 SDK)
+      - name: Archive (Release)
         env:
           APPLE_TEAM_ID: ${{ secrets.VEKTUR_VOCAL_APPLE_TEAM_ID }}
         run: |
           set -o pipefail
           xcodebuild archive \
-            -project VekturVocal.xcodeproj -scheme VekturVocal -configuration Release \
+            -project VekturVocal.xcodeproj -scheme VekturVocal_iOS -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/VekturVocal.xcarchive" \
             VV_SIGN_STYLE=Manual VV_SIGN_IDENTITY="Apple Distribution" DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
-            VV_APP_PROFILE="$VV_APP_PROFILE" \
+            VV_APP_PROFILE="$VV_APP_PROFILE" VV_AU_PROFILE="$VV_AU_PROFILE" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             > "$RUNNER_TEMP/archive.log" 2>&1 || true
-          grep -E "error:|warning: .*SDK|SDK check|ARCHIVE (SUCCEEDED|FAILED)" "$RUNNER_TEMP/archive.log" || true
+          grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" "$RUNNER_TEMP/archive.log" || true
           test -f "$RUNNER_TEMP/VekturVocal.xcarchive/Info.plist" || { echo "::error::Archive failed — see the errors above and archive.log in the run's artifacts"; exit 1; }
 
       - name: Errors 1–10
