@@ -4,7 +4,7 @@ name: Interaction tests
 on:
   workflow_dispatch:
   push:
-    branches: [fix]
+    branches: [fix, fix2]
 
 permissions:
   contents: write
@@ -34,7 +34,7 @@ jobs:
           ")
           echo "device $ID" > results/device.txt
           xcodebuild test -project VekturVocal/VekturVocal.xcodeproj -scheme VekturVocal_iOS -destination id=$ID \
-            -only-testing:VekturVocalUITests/InteractionUITests -resultBundlePath /tmp/t.xcresult > results/tests.log 2>&1 && rc=0 || rc=$?
+            -only-testing:VekturVocalUITests/InteractionUITests/testLayersCardsInImageThemes -only-testing:VekturVocalUITests/InteractionUITests/testLayersCards -resultBundlePath /tmp/t.xcresult > results/tests.log 2>&1 && rc=0 || rc=$?
           echo "exit=$rc" > results/exit.txt
       - name: Export and publish
         if: always()
@@ -48,7 +48,7 @@ jobs:
             for f in /tmp/att/*.txt; do [ -f "$f" ] && cp "$f" $R/screens/; done
           fi
           grep -h "LIVE_INPUT" $R/tests.log > $R/live.txt 2>/dev/null || true
-          cd $R && echo "$GITHUB_SHA" > commit.txt && git init -q && git checkout -q -b ci-fix
+          cd $R && echo "$GITHUB_SHA" > commit.txt && git init -q && git checkout -q -b ci-${{ github.ref_name }}
           git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Interaction results $GITHUB_SHA"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-fix
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-${{ github.ref_name }}

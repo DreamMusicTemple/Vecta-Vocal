@@ -115,6 +115,28 @@ final class InteractionUITests: XCTestCase {
         shot("layers-after")
     }
 
+    /// The Layers cards in every theme that draws artwork (the default theme draws none).
+    func testLayersCardsInImageThemes() {
+        for theme in ["nature", "mecha", "alien", "savanna", "blueprint", "metal"] {
+            app.terminate()
+            app.launchArguments = ["-vv.theme", theme]
+            app.launch()
+            XCTAssertTrue(app.buttons["LAYERS"].waitForExistence(timeout: 45), "\(theme): interface did not appear")
+            tab("LAYERS")
+            app.swipeDown(velocity: .fast)
+            let select = app.buttons["Edit layer 2"]
+            if reveal(select, "\(theme) Edit layer 2") {
+                select.tap()
+                XCTAssertTrue(any("label CONTAINS[c] %@", "Layer 2 shaping").firstMatch.waitForExistence(timeout: 3),
+                              "\(theme): tapping L2 did not select layer 2")
+            }
+            app.swipeDown(velocity: .fast)
+            flip(any("elementType == %d AND label == %@", XCUIElement.ElementType.button.rawValue, "On").element(boundBy: 0), "\(theme) L1 On")
+            turn(any("label == %@", "Level").element(boundBy: 0), "\(theme) L1 Level")
+            shot("theme-\(theme)-layers")
+        }
+    }
+
     func testChordsPage() {
         tab("CHORDS")
         shot("chords-before")
