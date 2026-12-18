@@ -2,6 +2,9 @@ name: TestFlight
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'ios/**', '.github/workflows/testflight.yml']
 
 jobs:
   testflight:
@@ -11,11 +14,15 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      # Change these two if your names differ (use -workspace instead of -project if you use CocoaPods)
-      PROJECT: VekturVocal.xcodeproj
+      PROJECT: ios/VekturVocal.xcodeproj
       SCHEME: VekturVocal
     steps:
       - uses: actions/checkout@v4
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
 
       - name: Write App Store Connect API key
         run: |
