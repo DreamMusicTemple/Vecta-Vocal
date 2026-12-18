@@ -79,7 +79,9 @@ jobs:
           big   = pick(["iPhone 17 Pro Max", "iPhone 16 Pro Max", "iPhone 17 Pro", "iPhone 16 Pro", "iPhone"], newest)
           small = pick(["iPhone SE", "iPhone 16e", "iPhone 17e", "iPhone 13 mini", "iPhone 16", "iPhone 17"], newest)
           ipad  = pick(["iPad Pro 13", "iPad Pro (12.9", "iPad Air 13", "iPad Pro", "iPad"], newest)
-          older = pick(["iPhone"], rts[1:]) if len(rts) > 1 else None
+          # an older major iOS version, if a runtime for one is installed
+          older_rts = [r for r in rts if ver(r)[0] < ver(rts[0])[0]]
+          older = pick(["iPhone 16 Pro", "iPhone"], older_rts) if older_rts else None
           for k, v in [("BIG", big), ("SMALL", small), ("IPAD", ipad), ("OLDER", older)]:
               if v: print(f'{k}_ID={v[0]}\n{k}_NAME="{v[1]} ({v[2]})"')
           PY
@@ -97,8 +99,8 @@ jobs:
           [ -n "$SMALL_ID" ] && [ "$SMALL_ID" != "$BIG_ID" ] && DESTS="$DESTS -destination id=$SMALL_ID"
           [ -n "$OLDER_ID" ] && DESTS="$DESTS -destination id=$OLDER_ID"
           xcodebuild test -project VekturVocal/VekturVocal.xcodeproj -scheme VekturVocal_iOS $DESTS \
-            -resultBundlePath /tmp/tests.xcresult -parallel-testing-enabled NO > $R/tests.log 2>&1
-          echo "exit=$?" > $R/tests_exit.txt
+            -resultBundlePath /tmp/tests.xcresult -parallel-testing-enabled NO > $R/tests.log 2>&1 && rc=0 || rc=$?
+          echo "exit=$rc" > $R/tests_exit.txt
           kill $SAMPLER || true
           grep -E "Test Case .*(passed|failed)|error:|RENDER_SPEED|UI_STRESS|Executed|TEST (SUCCEEDED|FAILED)|Testing failed|Test session results" $R/tests.log | sed "s|$GITHUB_WORKSPACE/||" > $R/tests_summary.txt || true
 

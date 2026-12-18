@@ -34,6 +34,14 @@ public final class ParamModel: ObservableObject {
         }
     }
 
+    /// A value the engine changed by itself (a learned MIDI controller): show it and tell the host, which can
+    /// then record it as automation. The engine already has it, so it is not sent back.
+    func engineChanged(to v: Float, token: AUParameterObserverToken?) {
+        guard v != value else { return }
+        value = v
+        if let parameter, let token { parameter.setValue(v, originator: token) }
+    }
+
     /// Whole-number controls shown without a sign.
     static let counts: Set<String> = ["arp_octaves", "arp_steps", "arp_ratchet", "arp_repeat", "tempo", "polyphony"]
 
@@ -125,9 +133,30 @@ public final class ParamStore: ObservableObject {
                 model.value = value
             }
         })
+
+        // Learned MIDI controllers change parameters inside the engine; follow them so the dials move and the
+        // host hears about it. Checks a counter 15 times a second and does nothing when no controller is learned.
+        let timer = Timer(timeInterval: 1.0 / 15, repeats: true) { [weak self] _ in self?.followControllers() }
+        RunLoop.main.add(timer, forMode: .common)
+        controllerTimer = timer
+    }
+
+    private var controllerTimer: Timer?
+    private var lastControllerCount: UInt = 0
+
+    private func followControllers() {
+        guard !mod.midiMap.isEmpty else { return }
+        let count = audioUnit.bridge.lastControlChange(nil, value: nil)
+        guard count != lastControllerCount else { return }
+        lastControllerCount = count
+        for identifier in Set(mod.midiMap.values) {
+            guard let model = models[identifier] else { continue }
+            model.engineChanged(to: audioUnit.bridge.parameter(model.info.address), token: token)
+        }
     }
 
     deinit {
+        controllerTimer?.invalidate()
         if let token { audioUnit.parameterTree?.removeParameterObserver(token) }
     }
 

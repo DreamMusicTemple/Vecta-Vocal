@@ -105,7 +105,10 @@ final class VekturVocalTests: XCTestCase {
         au.polyphony = 16
         var finite = true
         for round in 0..<40 {   // 40 bursts of 16 notes with overlapping releases
-            let notes = (0..<16).map { UInt8(36 + (round * 7 + $0 * 3) % 60) }
+            let notes: [UInt8] = (0..<16).map { (k: Int) -> UInt8 in
+                let n: Int = 36 + (round * 7 + k * 3) % 60
+                return UInt8(n)
+            }
             let r = try render(au, seconds: 0.05, notes: notes)
             finite = finite && r.finite
             for n in notes where round % 2 == 0 { au.bridge.sendMIDIStatus(0x80, data1: n, data2: 0) }
