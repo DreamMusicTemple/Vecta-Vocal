@@ -42,7 +42,10 @@ jobs:
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
             CODE_SIGN_STYLE=Automatic \
-            CURRENT_PROJECT_VERSION=${{ github.run_number }}
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} 2>&1 | tee $RUNNER_TEMP/archive.log
+          rc=${PIPESTATUS[0]}
+          if [ $rc -ne 0 ]; then grep -E 'error:|error -|requires a provisioning|No Accounts|No profiles' $RUNNER_TEMP/archive.log | sort -u | head -15 | while read -r l; do echo "::error::$l"; done; fi
+          exit $rc
 
       - name: Export and upload to TestFlight
         run: |
@@ -66,4 +69,7 @@ jobs:
             -allowProvisioningUpdates \
             -authenticationKeyPath ~/private_keys/AuthKey_$ASC_KEY_ID.p8 \
             -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee $RUNNER_TEMP/export.log
+          rc=${PIPESTATUS[0]}
+          if [ $rc -ne 0 ]; then grep -iE 'error' $RUNNER_TEMP/export.log | sort -u | head -15 | while read -r l; do echo "::error::$l"; done; fi
+          exit $rc
