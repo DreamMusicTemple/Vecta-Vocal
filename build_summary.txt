@@ -1,0 +1,3 @@
+VekturVocal_iOS exit=0
+VekturVocalAU_iOS exit=0
+       0

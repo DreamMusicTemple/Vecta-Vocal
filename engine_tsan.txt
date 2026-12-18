@@ -1,0 +1,2 @@
+rendered 3832 blocks, 149592 interface calls, 58014 MIDI messages, output finite
+exit=0

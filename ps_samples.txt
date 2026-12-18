@@ -1,0 +1,1828 @@
+1797615616
+1797615618
+1797615620
+1797615622
+1797615624
+1797615627
+1797615629
+1797615631
+1797615633
+1797615635
+1797615638
+1797615640
+1797615642
+1797615644
+1797615647
+1797615649
+1797615651
+1797615653
+1797615655
+1797615657
+1797615659
+1797615662
+1797615664
+1797615666
+1797615668
+1797615670
+1797615673
+1797615675
+1797615677
+1797615679
+1797615681
+1797615683
+1797615686
+1797615688
+1797615690
+1797615692
+15533  16128   6.3   00:00 /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Products/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Products/Debug-iphonesimulator -filelist /Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/VekturVocal.build/Debug-iphonesimulator/VekturVocal_iOS.build/Objects-normal/arm64/Vektur Vocal.LinkFileList -install_name @rpath/Vektur Vocal.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/VekturVocal.build/Debug-iphonesimulator/VekturVocal_iOS.build/Objects-normal/arm64/Vektur Vocal_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/VekturVocal.build/Debug-iphonesimulator/VekturVocal_iOS.build/Objects-normal/arm64/Vektur Vocal_dependency_info.dat -stdlib=libc++ -fobjc-arc -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/VekturVocal.build/Debug-iphonesimulator/VekturVocal_iOS.build/Objects-normal/arm64/VekturVocal.swiftmodule @/Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/VekturVocal.build/Debug-iphonesimulator/VekturVocal_iOS.build/Objects-normal/arm64/VekturVocal-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Products/Debug-iphonesimulator/Vektur Vocal.app/Vektur Vocal.debug.dylib
+15534  83808  28.0   00:00 /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -demangle -export_dynamic -lto_library /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/libLTO.dylib -no_deduplicate -dynamic -dylib -arch arm64 -dylib_install_name @rpath/Vektur Vocal.debug.dylib -dead_strip -platform_version ios-simulator 16.0.0 26.2 -syslibroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -mllvm -enable-linkonceodr-outlining -o /Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Products/Debug-iphonesimulator/Vektur Vocal.app/Vektur Vocal.debug.dylib -L/Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -reproducible -filelist /Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/VekturVocal.build/Debug-iphonesimulator/VekturVocal_iOS.build/Objects-normal/arm64/Vektur Vocal.LinkFileList -rpath /usr/lib/swift -rpath @executable_path/Frameworks -object_path_lto /Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/VekturVocal.build/Debug-iphonesimulator/VekturVocal_iOS.build/Objects-normal/arm64/Vektur Vocal_lto.o -no_deduplicate -objc_abi_version 2 -dependency_info /Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/VekturVocal.build/Debug-iphonesimulator/VekturVocal_iOS.build/Objects-normal/arm64/Vektur Vocal_dependency_info.dat -add_ast_path /Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/VekturVocal.build/Debug-iphonesimulator/VekturVocal_iOS.build/Objects-normal/arm64/VekturVocal.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/ARKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/AVFAudio.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/AVFoundation.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Accelerate.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Accessibility.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/AudioToolbox.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Combine.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreAudio.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreAudioKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreData.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreFoundation.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreGraphics.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreImage.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreLocation.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreMIDI.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreML.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreMedia.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreText.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreTransferable.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/CoreVideo.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Darwin.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/DataDetection.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/DeveloperToolsSupport.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Dispatch.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Distributed.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/FileProvider.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Foundation.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/GLKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Metal.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/ModelIO.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Network.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/OSLog.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/ObjectiveC.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Observation.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/QuartzCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/SceneKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Spatial.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/SpriteKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Swift.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/SwiftOnoneSupport.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/SwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/SwiftUICore.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Symbols.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Synchronization.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/System.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/UIKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/UniformTypeIdentifiers.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/Vision.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/XPC.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/_Builtin_float.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/_Concurrency.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/_DarwinFoundation1.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/_DarwinFoundation2.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/_DarwinFoundation3.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/_StringProcessing.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/os.swiftmodule/arm64-apple-ios-simulator.swiftmodule -add_ast_path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator/prebuilt-modules/26.2/simd.swiftmodule/arm64-apple-ios-simulator.swiftmodule -alias _main ___debug_main_executable_dylib_entry_point -no_adhoc_codesign -framework Foundation -lobjc -lc++ -lSystem /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/lib/darwin/libclang_rt.iossim.a -F/Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/VekturVocal-fbzbznleljxlulfpsirxmfivejua/Build/Products/Debug-iphonesimulator
+1797615694
+1797615697
+1797615699
+1797615701
+1797615703
+1797615706
+1797615726
+1797615734
+1797615752
+1797615765
+1797615775
+1797615816
+1797615851
+16926     16   0.0   00:31 6FD57681
+1797615874
+16926     16   0.0   01:04 6FD57681
+1797615908
+16926     16   0.0   01:45 6FD57681
+1797615945
+16926     32   0.0   01:55 6FD57681
+1797615953
+16926     32   0.0   01:58 6FD57681
+1797615955
+16926  68480  26.6   02:00 6FD57681
+1797615958
+16926 268400  82.3   02:09 6FD57681
+1797615967
+16926 259072  18.9   02:17 6FD57681
+1797615975
+16926 259024 112.1   02:31 6FD57681
+1797615988
+16926 259360 101.0   02:34 6FD57681
+1797615991
+1797615996
+1797615998
+1797616001
+1797616005
+1797616007
+1797616010
+1797616013
+18725  22416  88.6   00:02 6FD57681
+1797616016
+18725 239136  75.9   00:07 6FD57681
+1797616021
+18725 330736  36.7   00:09 6FD57681
+1797616023
+18725 338288  11.5   00:15 6FD57681
+1797616029
+18725 344400  59.1   00:18 6FD57681
+1797616032
+18725 353184  32.4   00:22 6FD57681
+1797616037
+1797616042
+19218  53088  71.5   00:03 6FD57681
+1797616045
+19218 277600  37.0   00:05 6FD57681
+1797616047
+19218 342368 113.6   00:08 6FD57681
+1797616050
+19218 356640  26.4   00:11 6FD57681
+1797616053
+19218 344592  25.8   00:13 6FD57681
+1797616056
+19218 346768  36.1   00:16 6FD57681
+1797616058
+19218 354304  55.6   00:19 6FD57681
+1797616061
+19218 352160  53.1   00:24 6FD57681
+1797616066
+19218 351968  57.9   00:28 6FD57681
+1797616070
+19218 350848  45.2   00:34 6FD57681
+1797616076
+19218 353792  36.7   00:42 6FD57681
+1797616085
+1797616094
+20124 348816  72.3   00:10 6FD57681
+1797616099
+20333  14416  51.8   00:03 6FD57681
+1797616103
+20333 277568  36.7   00:09 6FD57681
+1797616108
+1797616114
+1797616121
+20814  30592  90.6   00:02 6FD57681
+1797616124
+20814 266416  87.8   00:07 6FD57681
+1797616130
+20926  15024  43.6   00:03 6FD57681
+1797616134
+20926 295888 111.8   00:07 6FD57681
+1797616138
+21161  33808  91.6   00:01 6FD57681
+1797616141
+21161 277456  45.2   00:05 6FD57681
+1797616144
+21161 344640 135.3   00:07 6FD57681
+1797616146
+21381  19824  84.2   00:02 6FD57681
+1797616149
+21381 307456 124.0   00:06 6FD57681
+1797616153
+1797616157
+21628 227104 122.9   00:04 6FD57681
+1797616160
+21628 345520 124.0   00:06 6FD57681
+1797616162
+21628 353184  20.9   00:08 6FD57681
+1797616165
+21628 363152  89.7   00:11 6FD57681
+1797616167
+21628 352736 101.6   00:13 6FD57681
+1797616169
+21628 352432  30.3   00:16 6FD57681
+1797616172
+21628 352304 107.0   00:18 6FD57681
+1797616174
+21628 352672  85.6   00:20 6FD57681
+1797616176
+21628 352928  60.8   00:23 6FD57681
+1797616179
+21628 353120  87.5   00:26 6FD57681
+1797616182
+1797616186
+22439 143776 111.9   00:03 6FD57681
+1797616189
+22439 276576  89.8   00:06 6FD57681
+1797616191
+22439 354928  84.7   00:08 6FD57681
+1797616193
+22439 359840  76.1   00:11 6FD57681
+1797616196
+22439 336128  98.7   00:13 6FD57681
+1797616198
+22439 340496  77.5   00:16 6FD57681
+1797616201
+22439 340640  29.9   00:19 6FD57681
+1797616204
+22439 345056  89.0   00:22 6FD57681
+1797616207
+22439 344352  86.3   00:25 6FD57681
+1797616211
+22439 349760  88.5   00:28 6FD57681
+1797616213
+22439 349760  30.1   00:30 6FD57681
+1797616216
+22439 351696  59.0   00:33 6FD57681
+1797616218
+22439 354976  77.4   00:35 6FD57681
+1797616220
+22439 355952  39.9   00:38 6FD57681
+1797616223
+22439 355936  50.7   00:40 6FD57681
+1797616226
+22439 364352  62.2   00:43 6FD57681
+1797616228
+22439 363200  46.8   00:47 6FD57681
+1797616232
+22439 360304  57.8   00:50 6FD57681
+1797616235
+22439 357216  58.9   00:54 6FD57681
+1797616239
+22439 348048  55.1   00:57 6FD57681
+1797616242
+22439 347504  37.0   01:01 6FD57681
+1797616246
+22439 349664  64.3   01:04 6FD57681
+1797616249
+22439 349040  53.4   01:07 6FD57681
+1797616253
+22439 348912  52.4   01:13 6FD57681
+1797616258
+22439 352224  49.6   01:16 6FD57681
+1797616262
+22439 350784  27.9   01:19 6FD57681
+1797616264
+22439 351552  78.9   01:21 6FD57681
+1797616267
+22439 351504  84.5   01:24 6FD57681
+1797616270
+22439 350592  46.6   01:27 6FD57681
+1797616272
+22439 349024  29.4   01:30 6FD57681
+1797616275
+22439 351024  56.6   01:33 6FD57681
+1797616278
+22439 350688  70.7   01:36 6FD57681
+1797616281
+22439 350256  48.0   01:38 6FD57681
+1797616283
+22439 351776  35.2   01:40 6FD57681
+1797616285
+22439 350544  52.4   01:43 6FD57681
+1797616288
+22439 349760  59.4   01:45 6FD57681
+1797616290
+22439 342480  67.8   01:48 6FD57681
+1797616293
+22439 339776  73.0   01:50 6FD57681
+1797616295
+22439 340800  68.6   01:53 6FD57681
+1797616298
+22439 340208  67.8   01:56 6FD57681
+1797616301
+22439 341616  41.0   01:58 6FD57681
+1797616304
+22439 336080  48.5   02:02 6FD57681
+1797616308
+22439 329840  53.5   02:05 6FD57681
+1797616310
+22439 327760  75.5   02:08 6FD57681
+1797616313
+22439 327696  94.9   02:12 6FD57681
+1797616317
+22439 322608  23.7   02:15 6FD57681
+1797616321
+22439 313312  45.2   02:19 6FD57681
+1797616324
+22439 313344  48.4   02:22 6FD57681
+1797616328
+22439 314592  29.1   02:26 6FD57681
+1797616331
+22439 313968  24.5   02:28 6FD57681
+1797616333
+22439 315712  32.3   02:31 6FD57681
+1797616336
+22439 315392  41.2   02:34 6FD57681
+1797616339
+22439 312880  45.8   02:37 6FD57681
+1797616343
+22439 314928  20.9   02:40 6FD57681
+1797616345
+22439 313760  23.0   02:42 6FD57681
+1797616347
+22439 313728  47.2   02:46 6FD57681
+1797616352
+22439 312256  50.8   02:49 6FD57681
+1797616354
+22439 313312  56.3   02:52 6FD57681
+1797616358
+22439 300624  12.4   02:58 6FD57681
+1797616364
+22439 295376  61.3   03:01 6FD57681
+1797616366
+22439 295120  57.3   03:09 6FD57681
+1797616374
+22439 272816  44.1   03:13 6FD57681
+1797616379
+22439 276304  44.3   03:19 6FD57681
+1797616387
+22439 273424  46.8   03:24 6FD57681
+1797616390
+22439 272752  35.6   03:30 6FD57681
+1797616395
+22439 271728  59.7   03:33 6FD57681
+1797616398
+22439 273072  27.9   03:35 6FD57681
+1797616401
+22439 272800  22.5   03:39 6FD57681
+1797616404
+22439 282096  61.4   03:42 6FD57681
+1797616407
+22439 282048  45.0   03:45 6FD57681
+1797616410
+22439 284304  71.4   03:48 6FD57681
+1797616413
+22439 282960  64.8   03:51 6FD57681
+1797616416
+22439 283824  37.6   03:54 6FD57681
+1797616419
+22439 281744  52.0   03:57 6FD57681
+1797616422
+22439 281328  59.0   04:00 6FD57681
+1797616426
+22439 278752  11.7   04:07 6FD57681
+1797616433
+22439 277520  22.1   04:19 6FD57681
+1797616444
+22439 274944  40.0   04:22 6FD57681
+1797616448
+22439 276032  27.8   04:25 6FD57681
+1797616450
+22439 276176  81.1   04:28 6FD57681
+1797616453
+22439 259136  15.5   04:30 6FD57681
+1797616456
+1797616460
+30004     32   0.0   00:04 6FD57681
+1797616463
+30004 138016  81.1   00:07 6FD57681
+1797616467
+30004 279344  99.9   00:12 6FD57681
+1797616471
+30004 285856  10.3   00:14 6FD57681
+1797616474
+30004 353152  59.8   00:18 6FD57681
+1797616478
+30004 360704  30.5   00:22 6FD57681
+1797616481
+30004 362224  77.0   00:24 6FD57681
+1797616484
+30004 363008  55.1   00:27 6FD57681
+1797616486
+30004 361120  70.6   00:29 6FD57681
+1797616489
+1797616500
+31136 355472  19.2   00:18 6FD57681
+1797616510
+31136 375360  97.8   00:21 6FD57681
+1797616512
+31136 378624  88.1   00:24 6FD57681
+1797616515
+31136 378912  50.1   00:26 6FD57681
+1797616518
+31136 364336  44.7   00:29 6FD57681
+1797616521
+31136 368368  42.9   00:32 6FD57681
+1797616523
+31136 368416  56.0   00:34 6FD57681
+1797616526
+31136 353200  67.9   00:37 6FD57681
+1797616528
+31136 350128  62.3   00:40 6FD57681
+1797616531
+31136 351472  96.1   00:43 6FD57681
+1797616534
+31136 348960  43.9   00:45 6FD57681
+1797616536
+31136 349072  65.1   00:48 6FD57681
+1797616539
+31136 349088  61.3   00:50 6FD57681
+1797616541
+31136 349104  62.0   00:52 6FD57681
+1797616544
+31136 349136  67.7   00:55 6FD57681
+1797616546
+31136 332528  32.6   00:57 6FD57681
+1797616548
+31136 315568  21.0   01:01 6FD57681
+1797616555
+31136 314816  19.9   01:10 6FD57681
+1797616564
+1797616569
+32952  25872  90.9   00:04 6FD57681
+1797616573
+32952  49776   0.0   00:07 6FD57681
+1797616576
+32952 121120  82.3   00:11 6FD57681
+1797616581
+32952 271152  88.4   00:17 6FD57681
+1797616586
+32952 254272  12.1   00:20 6FD57681
+1797616589
+32952 232240  12.9   00:24 6FD57681
+1797616593
+32952 225344  16.1   00:27 6FD57681
+1797616596
+32952 196384  30.0   00:29 6FD57681
+1797616598
+32952 280176  90.2   00:32 6FD57681
+1797616601
+32952 286192  49.9   00:34 6FD57681
+1797616603
+32952 320512  60.9   00:37 6FD57681
+1797616607
+32952 321872  49.9   00:43 6FD57681
+1797616612
+32952 323344  71.4   00:48 6FD57681
+1797616618
+32952 316112  23.5   00:54 6FD57681
+1797616623
+32952 307568  61.6   00:57 6FD57681
+1797616627
+32952 301408  15.3   01:04 6FD57681
+1797616633
+32952 297744  54.5   01:06 6FD57681
+1797616635
+32952 289472  35.0   01:09 6FD57681
+1797616638
+32952 286224  54.0   01:11 6FD57681
+1797616640
+32952 280528  39.1   01:13 6FD57681
+1797616643
+32952 276880  78.1   01:17 6FD57681
+1797616646
+32952 271024  44.5   01:19 6FD57681
+1797616649
+32952 272256 103.8   01:22 6FD57681
+1797616651
+32952 274960  87.4   01:24 6FD57681
+1797616653
+32952 273376  95.2   01:27 6FD57681
+1797616656
+32952 265008  94.0   01:29 6FD57681
+1797616658
+32952 252432  61.9   01:32 6FD57681
+1797616661
+32952 255168  74.5   01:35 6FD57681
+1797616664
+32952 249312  30.9   01:37 6FD57681
+1797616666
+32952 251184  23.7   01:39 6FD57681
+1797616669
+32952 246896  20.6   01:42 6FD57681
+1797616671
+32952 248624  28.1   01:45 6FD57681
+1797616674
+32952 247040  18.6   01:48 6FD57681
+1797616678
+1797616684
+36155 138992  55.3   00:07 6FD57681
+1797616690
+36155 354992  23.1   00:10 6FD57681
+1797616692
+36155 360224  39.2   00:12 6FD57681
+1797616695
+36155 375248  58.6   00:15 6FD57681
+1797616697
+36155 375520  20.0   00:17 6FD57681
+1797616699
+36155 370800  17.3   00:19 6FD57681
+1797616701
+36155 354432  25.4   00:21 6FD57681
+1797616704
+36155 354416  46.6   00:24 6FD57681
+1797616706
+1797616709
+1797616711
+1797616716
+1797616718
+1797616721
+1797616723
+1797616732
+1797616744
+1797616750
+1797616754
+1797616762
+1797616768
+1797616770
+1797616773
+1797616775
+1797616777
+1797616780
+1797616789
+1797616798
+1797616815
+1797616829
+39199     32   0.0   00:03 5E16571E
+1797616833
+39199     32   0.0   00:09 5E16571E
+1797616839
+39199     32   0.0   00:15 5E16571E
+1797616845
+39199     32   0.0   00:23 5E16571E
+1797616853
+39199     32   0.0   00:40 5E16571E
+1797616871
+39199 325616 102.4   00:49 5E16571E
+1797616878
+39199 316624  10.4   01:06 5E16571E
+1797616902
+1797616917
+1797616925
+1797616934
+1797616943
+1797616949
+1797616951
+1797616955
+41013   1152   0.0   00:02 5E16571E
+1797616958
+41013   1152   0.0   00:04 5E16571E
+1797616960
+41013 175056  91.8   00:07 5E16571E
+1797616963
+41013 257088  57.4   00:09 5E16571E
+1797616965
+41013 343360  47.3   00:13 5E16571E
+1797616970
+1797616981
+41538 343056  17.4   00:12 5E16571E
+1797616986
+41538 339456  19.5   00:16 5E16571E
+1797616990
+41538 339344  32.9   00:19 5E16571E
+1797616994
+1797616999
+42083 275840  38.0   00:05 5E16571E
+1797617002
+42083 339152  88.7   00:08 5E16571E
+1797617004
+42083 342208  19.9   00:11 5E16571E
+1797617007
+1797617010
+42217  48736  92.5   00:02 5E16571E
+1797617013
+42217 350336 126.0   00:05 5E16571E
+1797617015
+1797617018
+42444 122096  82.5   00:02 5E16571E
+1797617020
+1797617026
+1797617032
+42677  22448  93.7   00:02 5E16571E
+1797617039
+42677 352768  23.2   00:10 5E16571E
+1797617045
+42753     32   0.0   00:04 5E16571E
+1797617050
+1797617063
+42862 346080  55.9   00:10 5E16571E
+1797617067
+42862 347808  40.2   00:12 5E16571E
+1797617069
+1797617072
+43102  49248  73.0   00:03 5E16571E
+1797617075
+43102 280512  25.7   00:05 5E16571E
+1797617077
+43102 350592  86.3   00:07 5E16571E
+1797617080
+43102 357648  44.9   00:11 5E16571E
+1797617083
+43102 375136  34.4   00:14 5E16571E
+1797617086
+43102 379584  70.6   00:17 5E16571E
+1797617090
+43102 380080  72.9   00:21 5E16571E
+1797617093
+43102 380368  38.7   00:24 5E16571E
+1797617096
+43102 380608  59.8   00:27 5E16571E
+1797617099
+43102 380896  37.0   00:29 5E16571E
+1797617102
+44246  21264  76.8   00:02 5E16571E
+1797617105
+44246 318528 116.4   00:04 5E16571E
+1797617107
+44246 350784  62.2   00:06 5E16571E
+1797617109
+44246 360912  63.1   00:09 5E16571E
+1797617112
+44246 361536 101.9   00:12 5E16571E
+1797617115
+44246 363248  54.8   00:15 5E16571E
+1797617118
+44246 368032  64.5   00:17 5E16571E
+1797617120
+44246 367936  33.3   00:19 5E16571E
+1797617123
+44246 370576  24.3   00:22 5E16571E
+1797617125
+44246 379872  55.3   00:24 5E16571E
+1797617128
+44246 380976  86.4   00:28 5E16571E
+1797617131
+44246 385328  28.1   00:30 5E16571E
+1797617133
+44246 361104  22.4   00:32 5E16571E
+1797617135
+44246 358496  46.2   00:35 5E16571E
+1797617138
+44246 360096  36.9   00:37 5E16571E
+1797617140
+44246 360144  18.6   00:40 5E16571E
+1797617143
+44246 360448  41.7   00:42 5E16571E
+1797617145
+44246 360400  41.3   00:44 5E16571E
+1797617149
+44246 356864  60.1   00:57 5E16571E
+1797617165
+44246 306960  45.0   01:10 5E16571E
+1797617174
+44246 296560  52.5   01:13 5E16571E
+1797617176
+44246 299808  17.4   01:15 5E16571E
+1797617178
+44246 300336  30.2   01:18 5E16571E
+1797617181
+44246 301952  75.9   01:20 5E16571E
+1797617183
+44246 301328  62.8   01:22 5E16571E
+1797617185
+44246 300000  64.1   01:24 5E16571E
+1797617187
+44246 302272  95.4   01:26 5E16571E
+1797617190
+44246 300768  62.8   01:29 5E16571E
+1797617192
+44246 300320  63.5   01:32 5E16571E
+1797617195
+44246 294576  43.7   01:34 5E16571E
+1797617197
+44246 296064  41.7   01:37 5E16571E
+1797617200
+44246 295824  89.9   01:39 5E16571E
+1797617202
+44246 296688  81.7   01:41 5E16571E
+1797617205
+44246 295072  88.5   01:44 5E16571E
+1797617207
+44246 295904  81.5   01:46 5E16571E
+1797617209
+44246 294336  24.5   01:48 5E16571E
+1797617212
+44246 295232  47.2   01:51 5E16571E
+1797617215
+44246 293376  52.7   01:54 5E16571E
+1797617217
+44246 292448  59.6   01:56 5E16571E
+1797617220
+44246 293904  46.4   01:59 5E16571E
+1797617222
+44246 293600  58.5   02:01 5E16571E
+1797617224
+44246 292736  43.0   02:04 5E16571E
+1797617227
+44246 289328  65.7   02:06 5E16571E
+1797617229
+44246 291648  24.0   02:08 5E16571E
+1797617232
+44246 290336  51.5   02:11 5E16571E
+1797617234
+44246 291232  46.5   02:13 5E16571E
+1797617236
+44246 290432  66.0   02:15 5E16571E
+1797617239
+44246 289568  44.8   02:18 5E16571E
+1797617241
+44246 290848  40.9   02:20 5E16571E
+1797617243
+44246 290656  43.7   02:22 5E16571E
+1797617246
+44246 290240  43.6   02:25 5E16571E
+1797617248
+44246 291264  36.4   02:27 5E16571E
+1797617250
+44246 288240  53.7   02:30 5E16571E
+1797617253
+44246 284816  51.2   02:34 5E16571E
+1797617257
+44246 282432  43.2   02:36 5E16571E
+1797617259
+44246 281552  21.8   02:38 5E16571E
+1797617262
+44246 283088  25.4   02:41 5E16571E
+1797617264
+44246 283056  20.9   02:43 5E16571E
+1797617267
+44246 282800  72.6   02:46 5E16571E
+1797617269
+44246 284176  55.0   02:48 5E16571E
+1797617271
+44246 282592  51.8   02:50 5E16571E
+1797617273
+44246 276800  68.5   02:54 5E16571E
+1797617277
+44246 273680  48.6   02:56 5E16571E
+1797617280
+44246 274896  35.8   03:00 5E16571E
+1797617283
+44246 274736  33.5   03:02 5E16571E
+1797617286
+44246 274272  69.9   03:07 5E16571E
+1797617290
+44246 278240  41.9   03:09 5E16571E
+1797617292
+44246 279472  84.2   03:12 5E16571E
+1797617295
+1797617298
+51081  20816  84.0   00:02 5E16571E
+1797617301
+51081 153376  63.9   00:04 5E16571E
+1797617303
+51081 273856  96.3   00:07 5E16571E
+1797617307
+51081 344000  71.3   00:10 5E16571E
+1797617309
+51081 351632  65.5   00:18 5E16571E
+1797617318
+51081 334208  31.0   00:22 5E16571E
+1797617321
+51081 335008  96.7   00:24 5E16571E
+1797617323
+1797617326
+51727 123184  90.1   00:03 5E16571E
+1797617328
+51727 308816 153.2   00:05 5E16571E
+1797617330
+51727 350000  49.3   00:07 5E16571E
+1797617332
+51727 377120 112.8   00:09 5E16571E
+1797617335
+51727 386832  42.2   00:16 5E16571E
+1797617341
+51727 392288  57.2   00:18 5E16571E
+1797617343
+51727 393664  91.8   00:21 5E16571E
+1797617347
+51727 393712  81.0   00:24 5E16571E
+1797617350
+51727 394016  24.4   00:27 5E16571E
+1797617352
+51727 394832  42.7   00:30 5E16571E
+1797617355
+51727 395568  25.1   00:33 5E16571E
+1797617358
+51727 395728  23.4   00:36 5E16571E
+1797617361
+51727 396752  51.4   00:39 5E16571E
+1797617364
+51727 396784  25.8   00:41 5E16571E
+1797617367
+51727 396880  24.9   00:44 5E16571E
+1797617369
+51727 397408  29.6   00:46 5E16571E
+1797617372
+51727 397584  37.6   00:49 5E16571E
+1797617374
+51727 397632  43.2   00:51 5E16571E
+1797617376
+51727 397632  39.5   00:53 5E16571E
+1797617379
+51727 397632  26.0   00:56 5E16571E
+1797617381
+51727 397632  26.7   00:58 5E16571E
+1797617383
+51727 397632  40.5   01:01 5E16571E
+1797617386
+51727 397632  36.6   01:03 5E16571E
+1797617388
+51727 384112  62.4   01:08 5E16571E
+1797617393
+51727 370496  16.2   01:24 5E16571E
+1797617410
+51727 338352  23.7   01:31 5E16571E
+1797617416
+1797617418
+54654 119568  23.8   00:03 5E16571E
+1797617421
+54654 278400  28.2   00:05 5E16571E
+1797617423
+54654 310784  81.7   00:08 5E16571E
+1797617426
+54654 358480 102.5   00:10 5E16571E
+1797617428
+54654 361760  93.2   00:13 5E16571E
+1797617431
+54654 363904  60.5   00:15 5E16571E
+1797617433
+54654 364224  66.8   00:18 5E16571E
+1797617436
+54654 363856 105.1   00:21 5E16571E
+1797617439
+54654 355664  59.5   00:25 5E16571E
+1797617443
+54654 353472  42.8   00:28 5E16571E
+1797617446
+54654 354224  95.0   00:32 5E16571E
+1797617450
+54654 352768  44.5   00:35 5E16571E
+1797617454
+54654 353696 106.3   00:39 5E16571E
+1797617457
+54654 353600  39.1   00:41 5E16571E
+1797617459
+54654 352400  59.7   00:44 5E16571E
+1797617462
+54654 351168  39.9   00:48 5E16571E
+1797617466
+54654 352816  87.9   00:51 5E16571E
+1797617469
+54654 355168  49.0   00:54 5E16571E
+1797617473
+54654 351984  67.1   00:57 5E16571E
+1797617476
+54654 356032  16.8   01:00 5E16571E
+1797617478
+54654 357648  43.3   01:03 5E16571E
+1797617482
+54654 356864  51.4   01:06 5E16571E
+1797617484
+54654 357936  83.2   01:10 5E16571E
+1797617488
+54654 357248  71.0   01:14 5E16571E
+1797617492
+54654 357680  16.0   01:16 5E16571E
+1797617494
+54654 358832  75.8   01:18 5E16571E
+1797617496
+54654 357968  27.8   01:21 5E16571E
+1797617500
+1797617502
+57274    864   0.0   00:02 5E16571E
+1797617505
+57274  80960  17.5   00:05 5E16571E
+1797617507
+57274 240288  95.0   00:08 5E16571E
+1797617510
+57274 353808  69.1   00:11 5E16571E
+1797617513
+57274 359184  30.7   00:13 5E16571E
+1797617515
+57274 373440  90.1   00:15 5E16571E
+1797617518
+57274 372736  22.8   00:18 5E16571E
+1797617520
+57274 369056  24.1   00:20 5E16571E
+1797617522
+57274 367248  66.3   00:23 5E16571E
+1797617525
+57274 340272  42.3   00:25 5E16571E
+1797617527
+57274 339792  22.5   00:28 5E16571E
+1797617530
+1797617532
+1797617534
+1797617537
+1797617539
+1797617542
+1797617544
+1797617546
+1797617549
+1797617551
+1797617553
+1797617556
+1797617559
+1797617561
+1797617563
+1797617566
+1797617568
+1797617571
+1797617574
+1797617576
+1797617579
+1797617581
+1797617583
+1797617585
+1797617587
+1797617593
+1797617596
+1797617599
+1797617602
+1797617606
+1797617609
+1797617611
+1797617614
+1797617618
+1797617632
+1797617639
+1797617647
+1797617658
+1797617664
+1797617670
+1797617673
+1797617675
+1797617683
+1797617689
+1797617700
+1797617705
+1797617718
+1797617721
+1797617723
+1797617727
+1797617731
+1797617733
+1797617736
+1797617738
+1797617740
+1797617742
+1797617745
+1797617747
+1797617750
+1797617752
+1797617754
+1797617756
+1797617759
+1797617761
+1797617763
+1797617766
+1797617768
+1797617770
+1797617772
+1797617775
+1797617777
+1797617779
+1797617781
+1797617784
+1797617787
+1797617789
+1797617793
+1797617795
+1797617797
+1797617800
+1797617802
+1797617804
+1797617806
+1797617809
+1797617811
+1797617813
+1797617815
+1797617817
+1797617820
+1797617822
+1797617825
+1797617827
+1797617830
+1797617832
+1797617835
+1797617837
+1797617839
+1797617841
+1797617844
+1797617846
+1797617849
+1797617851
+1797617853
+1797617856
+1797617858
+1797617860
+1797617863
+1797617866
+1797617868
+1797617870
+1797617873
+1797617875
+1797617878
+1797617880
+1797617882
+1797617885
+1797617887
+1797617889
+1797617891
+1797617893
+1797617896
+1797617898
+1797617900
+1797617902
+1797617905
+70555     32   0.0   00:02 9D39DA08
+1797617907
+70555     32   0.0   00:05 9D39DA08
+1797617910
+70555     32   0.0   00:09 9D39DA08
+1797617916
+70555     32   0.0   00:18 9D39DA08
+1797617925
+70555 269856  37.8   00:38 9D39DA08
+1797617945
+1797617950
+1797617953
+1797617956
+1797617959
+1797617962
+1797617964
+1797617966
+71377 123200  85.2   00:03 9D39DA08
+1797617969
+71377 278192  13.4   00:05 9D39DA08
+1797617971
+71377 332432 134.4   00:08 9D39DA08
+1797617974
+71377 356496  26.3   00:10 9D39DA08
+1797617976
+71377 359280  47.6   00:13 9D39DA08
+1797617979
+71377 360416  73.7   00:15 9D39DA08
+1797617981
+71377 372688  58.5   00:17 9D39DA08
+1797617983
+1797617986
+72571  21344  84.7   00:01 9D39DA08
+1797617989
+72571 335008 119.5   00:04 9D39DA08
+1797617991
+72571 355616  38.5   00:06 9D39DA08
+1797617994
+72571 358688  58.0   00:09 9D39DA08
+1797617996
+72571 370272  79.0   00:11 9D39DA08
+1797617999
+72571 370912  71.4   00:15 9D39DA08
+1797618002
+72571 359760  49.4   00:18 9D39DA08
+1797618005
+72571 349440  43.7   00:20 9D39DA08
+1797618007
+72571 349968  37.1   00:22 9D39DA08
+1797618010
+72571 351840  61.5   00:25 9D39DA08
+1797618013
+72571 355104  60.6   00:28 9D39DA08
+1797618016
+1797618018
+73842 145936  96.7   00:02 9D39DA08
+1797618020
+73842 306976 126.6   00:05 9D39DA08
+1797618023
+73842 351584  16.7   00:07 9D39DA08
+1797618025
+73990  21552  83.4   00:02 9D39DA08
+1797618028
+73990 298496  67.5   00:04 9D39DA08
+1797618030
+1797618035
+74183 263920 123.1   00:05 9D39DA08
+1797618039
+74183 333920 149.5   00:07 9D39DA08
+1797618041
+74468   9696  22.3   00:01 9D39DA08
+1797618044
+74468 286880 104.9   00:06 9D39DA08
+1797618049
+74659  18144  85.2   00:02 9D39DA08
+1797618052
+74659 277088  50.8   00:04 9D39DA08
+1797618055
+74659 342432 130.3   00:07 9D39DA08
+1797618057
+74759  15264  48.9   00:02 9D39DA08
+1797618060
+74759 340016 108.0   00:06 9D39DA08
+1797618064
+74999  22208  86.0   00:02 9D39DA08
+1797618067
+74999 349344  86.4   00:04 9D39DA08
+1797618069
+74999 351440  19.9   00:06 9D39DA08
+1797618072
+75541  41376  93.7   00:01 9D39DA08
+1797618075
+75541 338768 120.1   00:04 9D39DA08
+1797618078
+75541 355424  14.5   00:07 9D39DA08
+1797618080
+75541 373872  71.7   00:10 9D39DA08
+1797618083
+75541 376320  41.5   00:12 9D39DA08
+1797618085
+75541 376720  73.4   00:15 9D39DA08
+1797618088
+75541 377216  58.6   00:17 9D39DA08
+1797618091
+75541 376896  24.7   00:22 9D39DA08
+1797618095
+1797618098
+76359 123040  85.5   00:04 9D39DA08
+1797618102
+76359 355360  55.0   00:07 9D39DA08
+1797618105
+76359 359056  24.1   00:09 9D39DA08
+1797618107
+76359 359696  24.2   00:11 9D39DA08
+1797618109
+76359 360528  49.2   00:14 9D39DA08
+1797618112
+76359 363600  63.4   00:16 9D39DA08
+1797618114
+76359 368096  71.4   00:18 9D39DA08
+1797618116
+76359 368304  25.0   00:20 9D39DA08
+1797618118
+76359 368528  53.4   00:22 9D39DA08
+1797618121
+76359 371408  60.4   00:25 9D39DA08
+1797618123
+76359 375088 104.3   00:27 9D39DA08
+1797618125
+76359 375664  27.4   00:29 9D39DA08
+1797618127
+76359 375728  78.6   00:32 9D39DA08
+1797618130
+76359 383568  35.6   00:34 9D39DA08
+1797618132
+76359 379760  21.7   00:36 9D39DA08
+1797618134
+76359 358544  21.2   00:38 9D39DA08
+1797618136
+76359 359904  81.2   00:40 9D39DA08
+1797618139
+76359 361392  92.2   00:43 9D39DA08
+1797618141
+76359 361008  39.2   00:45 9D39DA08
+1797618143
+76359 360816  40.0   00:47 9D39DA08
+1797618145
+76359 362320  86.8   00:49 9D39DA08
+1797618147
+76359 362336  37.9   00:52 9D39DA08
+1797618150
+76359 362256  18.9   00:54 9D39DA08
+1797618152
+76359 361536  66.5   00:56 9D39DA08
+1797618154
+76359 362112  53.9   00:58 9D39DA08
+1797618156
+76359 359312  45.3   01:01 9D39DA08
+1797618159
+76359 359136  27.0   01:03 9D39DA08
+1797618161
+76359 360176  74.4   01:05 9D39DA08
+1797618163
+76359 360688  79.5   01:07 9D39DA08
+1797618165
+76359 359728  29.9   01:09 9D39DA08
+1797618167
+76359 359712  20.5   01:11 9D39DA08
+1797618170
+76359 361072  74.2   01:14 9D39DA08
+1797618172
+76359 360352  42.6   01:16 9D39DA08
+1797618174
+76359 360064  24.5   01:18 9D39DA08
+1797618176
+76359 359632  36.1   01:20 9D39DA08
+1797618179
+76359 359632  57.7   01:23 9D39DA08
+1797618181
+76359 361968  63.4   01:25 9D39DA08
+1797618183
+76359 360352  25.3   01:27 9D39DA08
+1797618185
+76359 361168  35.7   01:29 9D39DA08
+1797618188
+76359 360128  70.4   01:32 9D39DA08
+1797618190
+76359 359264  36.9   01:34 9D39DA08
+1797618192
+76359 358896  24.5   01:36 9D39DA08
+1797618194
+76359 359008  76.0   01:38 9D39DA08
+1797618197
+76359 359040  62.8   01:41 9D39DA08
+1797618199
+76359 358976  25.0   01:43 9D39DA08
+1797618201
+76359 359392  63.8   01:45 9D39DA08
+1797618203
+76359 359024  66.1   01:47 9D39DA08
+1797618205
+76359 358672  91.9   01:50 9D39DA08
+1797618208
+76359 357008  51.7   01:52 9D39DA08
+1797618210
+76359 355872  31.2   01:54 9D39DA08
+1797618212
+76359 355808  44.3   01:57 9D39DA08
+1797618215
+76359 356064  25.2   01:59 9D39DA08
+1797618217
+76359 355376  35.0   02:01 9D39DA08
+1797618219
+76359 356512  32.9   02:04 9D39DA08
+1797618222
+76359 355856  42.1   02:06 9D39DA08
+1797618224
+76359 354816  39.6   02:08 9D39DA08
+1797618226
+76359 354656  27.2   02:11 9D39DA08
+1797618229
+76359 354464  61.3   02:13 9D39DA08
+1797618232
+76359 354336  33.6   02:16 9D39DA08
+1797618234
+76359 352944  20.7   02:18 9D39DA08
+1797618236
+76359 352896  21.1   02:20 9D39DA08
+1797618239
+76359 354208  69.7   02:23 9D39DA08
+1797618242
+76359 354032  50.2   02:26 9D39DA08
+1797618244
+76359 353232  27.2   02:28 9D39DA08
+1797618246
+76359 353200  46.3   02:31 9D39DA08
+1797618249
+76359 354400  73.1   02:33 9D39DA08
+1797618251
+76359 353888  32.5   02:35 9D39DA08
+1797618253
+76359 353824  22.8   02:38 9D39DA08
+1797618256
+76359 353648  37.8   02:40 9D39DA08
+1797618259
+76359 353632  44.5   02:44 9D39DA08
+1797618262
+76359 353200  42.3   02:46 9D39DA08
+1797618265
+76359 351472  20.9   02:52 9D39DA08
+1797618270
+76359 330640  63.3   02:56 9D39DA08
+1797618274
+76359 332240  37.8   02:59 9D39DA08
+1797618277
+76359 331520  37.6   03:01 9D39DA08
+1797618280
+76359 332864  16.9   03:04 9D39DA08
+1797618282
+76359 332864  60.0   03:06 9D39DA08
+1797618285
+76359 332384  42.4   03:09 9D39DA08
+1797618287
+76359 332240  35.4   03:11 9D39DA08
+1797618289
+76359 332144  31.7   03:14 9D39DA08
+1797618293
+76359 334016  81.7   03:17 9D39DA08
+1797618295
+76359 332432  38.2   03:19 9D39DA08
+1797618297
+76359 333216  34.9   03:22 9D39DA08
+1797618304
+76359 316768  50.4   03:29 9D39DA08
+1797618308
+76359 316784  58.5   03:32 9D39DA08
+1797618310
+76359 316208  45.6   03:34 9D39DA08
+1797618312
+76359 317504  19.5   03:36 9D39DA08
+1797618315
+76359 317552  54.0   03:39 9D39DA08
+1797618317
+76359 317040  67.9   03:41 9D39DA08
+1797618320
+76359 316944  50.4   03:46 9D39DA08
+1797618324
+76359 317920  48.9   03:48 9D39DA08
+1797618327
+76359 320320  41.3   03:51 9D39DA08
+1797618329
+1797618332
+85738  48176  40.2   00:02 9D39DA08
+1797618335
+85738 279808  91.6   00:06 9D39DA08
+1797618338
+85738 351408  25.0   00:08 9D39DA08
+1797618341
+85738 355872  16.1   00:17 9D39DA08
+1797618350
+85738 326832  11.6   00:37 9D39DA08
+1797618372
+1797618381
+1797618388
+86200 348000 102.1   00:08 9D39DA08
+1797618392
+86200 382112  34.4   00:12 9D39DA08
+1797618395
+86200 383776  21.4   00:15 9D39DA08
+1797618398
+86200 384768  33.3   00:17 9D39DA08
+1797618401
+86200 384848  31.7   00:20 9D39DA08
+1797618403
+86200 384192  29.0   00:23 9D39DA08
+1797618406
+86200 386032  27.7   00:26 9D39DA08
+1797618409
+86200 386928  40.8   00:28 9D39DA08
+1797618411
+86200 391760  32.8   00:31 9D39DA08
+1797618414
+86200 391744  47.9   00:33 9D39DA08
+1797618417
+86200 390240  23.4   00:36 9D39DA08
+1797618419
+86200 390320  30.5   00:39 9D39DA08
+1797618422
+86200 391632  50.2   00:41 9D39DA08
+1797618425
+86200 392080  30.3   00:44 9D39DA08
+1797618427
+86200 392096  59.8   00:46 9D39DA08
+1797618429
+86200 392224  33.9   00:48 9D39DA08
+1797618431
+86200 392304  47.3   00:51 9D39DA08
+1797618434
+86200 392256  44.8   00:53 9D39DA08
+1797618436
+86200 392256  39.9   00:55 9D39DA08
+1797618438
+1797618441
+88073 123376  89.2   00:02 9D39DA08
+1797618443
+88073 327920 124.5   00:05 9D39DA08
+1797618446
+88073 355344  78.2   00:07 9D39DA08
+1797618448
+88073 382912  66.9   00:09 9D39DA08
+1797618450
+88073 385504  26.0   00:11 9D39DA08
+1797618452
+88073 389200  43.8   00:13 9D39DA08
+1797618454
+88073 389488  43.9   00:16 9D39DA08
+1797618457
+88073 391008  61.1   00:19 9D39DA08
+1797618460
+88073 382112  28.6   00:22 9D39DA08
+1797618463
+88073 372544  59.7   00:24 9D39DA08
+1797618465
+88073 372720  33.8   00:26 9D39DA08
+1797618468
+88073 372720  72.2   00:29 9D39DA08
+1797618470
+88073 372144  30.5   00:31 9D39DA08
+1797618472
+88073 372816  46.5   00:34 9D39DA08
+1797618475
+88073 372288  35.5   00:36 9D39DA08
+1797618477
+88073 372944  87.3   00:38 9D39DA08
+1797618480
+88073 373136  34.5   00:41 9D39DA08
+1797618482
+88073 372368  83.8   00:44 9D39DA08
+1797618485
+88073 372512  29.5   00:46 9D39DA08
+1797618488
+88073 373184  22.3   00:49 9D39DA08
+1797618490
+88073 372560  25.5   00:51 9D39DA08
+1797618493
+88073 373232  77.1   00:54 9D39DA08
+1797618495
+88073 372688  19.4   00:57 9D39DA08
+1797618498
+88073 373360  46.8   00:59 9D39DA08
+1797618500
+88073 372784  34.3   01:01 9D39DA08
+1797618502
+88073 373472  54.2   01:04 9D39DA08
+1797618505
+88073 372848  23.5   01:06 9D39DA08
+1797618507
+1797618512
+90668 343952 107.8   00:04 9D39DA08
+1797618515
+90668 355536  51.3   00:07 9D39DA08
+1797618517
+90668 370160  48.4   00:09 9D39DA08
+1797618519
+90668 370592  27.7   00:11 9D39DA08
+1797618522
+90668 370896  31.2   00:14 9D39DA08
+1797618524
+90668 370432  50.8   00:16 9D39DA08
+1797618526
+90668 370288  19.4   00:19 9D39DA08
+1797618529
+1797618532
+1797618534
+1797618536
+1797618539
+1797618541
+1797618543
+1797618545
+1797618547
+1797618549
+1797618552
+1797618554
+1797618556
+1797618558
+1797618561
+1797618565
+1797618567
+1797618570
+1797618573
+1797618576
+1797618581
+1797618583
+1797618585
+1797618587
+1797618597
+1797618605
+1797618614
+1797618619
+1797618622
+1797618630
+1797618632
+1797618634
+1797618637
+1797618641
+1797618647
+1797618655
+1797618672
+94674     32   0.0    00:15 F8FF81EE
+1797618693
+94674     32   0.0    00:34 F8FF81EE
+1797618711
+94674     32   0.0    00:54 F8FF81EE
+1797618732
+94674     32   0.0    01:09 F8FF81EE
+1797618745
+94674     32   0.0    01:16 F8FF81EE
+1797618751
+94674     32   0.0    01:27 F8FF81EE
+1797618762
+94674 149472  72.3    01:32 F8FF81EE
+1797618767
+94674 242976  42.4    01:40 F8FF81EE
+1797618775
+94674 297584 111.8    01:45 F8FF81EE
+1797618783
+1797618791
+1797618802
+1797618805
+1797618813
+95725 284256  75.9    00:08 F8FF81EE
+1797618817
+95725 320480  24.0    00:12 F8FF81EE
+1797618820
+95725 320944  18.8    00:14 F8FF81EE
+1797618823
+95725 322640  15.6    00:19 F8FF81EE
+1797618828
+1797618836
+96224 297296  92.4    00:06 F8FF81EE
+1797618840
+96224 318928  51.3    00:09 F8FF81EE
+1797618844
+96224 317824  38.9    00:12 F8FF81EE
+1797618848
+96224 330560  51.6    00:16 F8FF81EE
+1797618850
+96224 314688  66.8    00:19 F8FF81EE
+1797618853
+96224 309888  16.9    00:24 F8FF81EE
+1797618859
+96224 306144  42.9    00:28 F8FF81EE
+1797618862
+96224 287648  60.5    00:33 F8FF81EE
+1797618868
+96224 253888  65.2    00:38 F8FF81EE
+1797618872
+1797618874
+1797618876
+1797618879
+96670 106080  30.6    00:07 F8FF81EE
+1797618881
+96670 215104  64.1    00:10 F8FF81EE
+1797618884
+96670 289376  95.5    00:12 F8FF81EE
+1797618887
+1797618889
+97119 128528  93.0    00:02 F8FF81EE
+1797618892
+97119 300624 106.0    00:04 F8FF81EE
+1797618894
+1797618898
+97463 281824 114.9    00:04 F8FF81EE
+1797618901
+97702 108480  87.9    00:01 F8FF81EE
+1797618904
+97702 300192  99.1    00:03 F8FF81EE
+1797618907
+97905 108272  85.5    00:01 F8FF81EE
+1797618909
+97905 239872  15.7    00:03 F8FF81EE
+1797618911
+97905 299184 103.9    00:05 F8FF81EE
+1797618914
+98050 105712  65.0    00:01 F8FF81EE
+1797618916
+98050 286192 102.1    00:04 F8FF81EE
+1797618919
+98295 108208  84.2    00:01 F8FF81EE
+1797618922
+98295 306608  89.5    00:04 F8FF81EE
+1797618925
+1797618928
+98629 292688 113.0    00:04 F8FF81EE
+1797618931
+98629 319472  16.5    00:06 F8FF81EE
+1797618934
+98629 339104  38.7    00:09 F8FF81EE
+1797618936
+98629 346816  83.0    00:11 F8FF81EE
+1797618939
+98629 338624  92.5    00:14 F8FF81EE
+1797618941
+98629 339632  66.0    00:16 F8FF81EE
+1797618943
+98629 337888  52.5    00:19 F8FF81EE
+1797618946
+1797618948
+99279 128656  95.6    00:01 F8FF81EE
+1797618950
+99279 298512 106.9    00:04 F8FF81EE
+1797618953
+99279 320656  76.2    00:06 F8FF81EE
+1797618955
+99279 324240  25.6    00:08 F8FF81EE
+1797618957
+99279 315424  30.6    00:10 F8FF81EE
+1797618959
+99279 316048  50.2    00:13 F8FF81EE
+1797618962
+99279 318464  48.0    00:16 F8FF81EE
+1797618965
+99279 324064  54.0    00:18 F8FF81EE
+1797618967
+99279 324768  26.8    00:21 F8FF81EE
+1797618970
+99279 324752  59.3    00:23 F8FF81EE
+1797618972
+99279 328704  53.0    00:25 F8FF81EE
+1797618974
+99279 334720  70.0    00:27 F8FF81EE
+1797618977
+99279 317200  24.6    00:30 F8FF81EE
+1797618979
+99279 308368  56.1    00:32 F8FF81EE
+1797618981
+99279 309776  55.9    00:34 F8FF81EE
+1797618983
+99279 316144  66.6    00:36 F8FF81EE
+1797618985
+99279 312928  27.9    00:39 F8FF81EE
+1797618988
+99279 313776  44.2    00:41 F8FF81EE
+1797618990
+99279 313824  53.7    00:44 F8FF81EE
+1797618993
+99279 314624  81.4    00:46 F8FF81EE
+1797618995
+99279 314320  31.7    00:48 F8FF81EE
+1797618997
+99279 317232  47.5    00:51 F8FF81EE
+1797619000
+99279 315744  71.8    00:53 F8FF81EE
+1797619002
+99279 315616  28.4    00:55 F8FF81EE
+1797619004
+99279 314688  52.4    00:58 F8FF81EE
+1797619007
+99279 314544  63.7    01:01 F8FF81EE
+1797619010
+99279 317872  62.0    01:03 F8FF81EE
+1797619013
+99279 314448  31.7    01:06 F8FF81EE
+1797619015
+99279 315104  44.9    01:10 F8FF81EE
+1797619019
+99279 315664  22.4    01:12 F8FF81EE
+1797619021
+99279 314096  22.5    01:15 F8FF81EE
+1797619024
+99279 316960  64.9    01:17 F8FF81EE
+1797619026
+99279 316976  37.6    01:19 F8FF81EE
+1797619028
+99279 315856  15.6    01:21 F8FF81EE
+1797619030
+99279 315408  54.3    01:23 F8FF81EE
+1797619032
+99279 315376  50.5    01:25 F8FF81EE
+1797619034
+99279 318416  18.2    01:28 F8FF81EE
+1797619037
+99279 314912  24.8    01:30 F8FF81EE
+1797619039
+99279 313600  84.3    01:34 F8FF81EE
+1797619043
+99279 313856  41.6    01:37 F8FF81EE
+1797619046
+99279 314368  52.3    01:39 F8FF81EE
+1797619048
+99279 313920  29.5    01:41 F8FF81EE
+1797619051
+99279 317024  35.3    01:44 F8FF81EE
+1797619054
+99279 315984  80.4    01:47 F8FF81EE
+1797619056
+99279 315744  21.8    01:49 F8FF81EE
+1797619058
+99279 314944  57.0    01:51 F8FF81EE
+1797619060
+99279 318432  32.5    01:54 F8FF81EE
+1797619063
+99279 314944  31.3    01:56 F8FF81EE
+1797619065
+99279 314928  43.8    01:59 F8FF81EE
+1797619068
+99279 315616  52.1    02:02 F8FF81EE
+1797619071
+99279 316496  35.6    02:04 F8FF81EE
+1797619073
+99279 316096  25.7    02:06 F8FF81EE
+1797619075
+99279 316016  68.5    02:08 F8FF81EE
+1797619077
+99279 319072  48.2    02:11 F8FF81EE
+1797619080
+99279 314080  22.6    02:13 F8FF81EE
+1797619082
+99279 314000  58.5    02:15 F8FF81EE
+1797619084
+99279 313712  48.5    02:17 F8FF81EE
+1797619087
+99279 316672  19.0    02:20 F8FF81EE
+1797619089
+99279 313040  18.7    02:22 F8FF81EE
+1797619091
+99279 307888  56.4    02:24 F8FF81EE
+1797619093
+99279 307792  60.6    02:27 F8FF81EE
+1797619096
+99279 309200  81.7    02:29 F8FF81EE
+1797619098
+99279 308704  22.9    02:31 F8FF81EE
+1797619100
+99279 308624  41.0    02:33 F8FF81EE
+1797619103
+99279 311552  46.3    02:36 F8FF81EE
+1797619105
+99279 309952  45.9    02:38 F8FF81EE
+1797619107
+99279 309872  35.7    02:40 F8FF81EE
+1797619109
+99279 308912  27.6    02:43 F8FF81EE
+1797619112
+99279 308704  60.7    02:45 F8FF81EE
+1797619114
+99279 311232  64.9    02:48 F8FF81EE
+1797619117
+99279 307792  28.0    02:50 F8FF81EE
+1797619119
+99279 308448  75.7    02:52 F8FF81EE
+1797619121
+99279 309248  64.8    02:54 F8FF81EE
+1797619123
+99279 308832  32.7    02:56 F8FF81EE
+1797619125
+99279 308752  40.0    02:58 F8FF81EE
+1797619128
+99279 311600  84.0    03:01 F8FF81EE
+1797619130
+99279 309776  90.0    03:03 F8FF81EE
+1797619132
+99279 308992  24.7    03:05 F8FF81EE
+1797619135
+99279 308144  65.4    03:08 F8FF81EE
+1797619137
+99279 311008  17.0    03:10 F8FF81EE
+1797619139
+99279 305264  24.2    03:12 F8FF81EE
+1797619141
+99279 305696  57.5    03:14 F8FF81EE
+1797619144
+99279 306496  62.5    03:17 F8FF81EE
+1797619146
+99279 307216  28.6    03:19 F8FF81EE
+1797619148
+99279 304368  24.1    03:21 F8FF81EE
+1797619151
+99279 302320  30.3    03:24 F8FF81EE
+1797619153
+99279 304688  65.2    03:26 F8FF81EE
+1797619155
+99279 303280  41.4    03:28 F8FF81EE
+1797619157
+99279 303120  23.9    03:30 F8FF81EE
+1797619160
+99279 305200  86.7    03:33 F8FF81EE
+1797619162
+99279 304576  30.0    03:35 F8FF81EE
+1797619164
+99279 304384  59.3    03:37 F8FF81EE
+1797619167
+ 8213   8064  12.0    00:01 F8FF81EE
+1797619169
+ 8213 202768 128.0    00:03 F8FF81EE
+1797619172
+ 8213 303520  13.1    00:06 F8FF81EE
+1797619174
+ 8213 306704   7.9    00:08 F8FF81EE
+1797619176
+ 8213 302096  30.3    00:10 F8FF81EE
+1797619178
+ 8213 302368  21.9    00:12 F8FF81EE
+1797619180
+ 8821 128368  83.9    00:01 F8FF81EE
+1797619182
+ 8821 307216  28.7    00:03 F8FF81EE
+1797619185
+ 8821 342432  83.9    00:06 F8FF81EE
+1797619187
+ 8821 352640  39.5    00:08 F8FF81EE
+1797619189
+ 8821 355616  44.7    00:11 F8FF81EE
+1797619192
+ 8821 354224  58.4    00:15 F8FF81EE
+1797619196
+ 8821 351536  18.6    00:17 F8FF81EE
+1797619198
+ 8821 353984  28.0    00:19 F8FF81EE
+1797619200
+ 8821 354528  42.6    00:21 F8FF81EE
+1797619202
+ 8821 354512  36.9    00:23 F8FF81EE
+1797619205
+ 8821 354560  47.1    00:26 F8FF81EE
+1797619207
+ 8821 354560  42.6    00:28 F8FF81EE
+1797619209
+ 8821 354928  40.6    00:30 F8FF81EE
+1797619211
+ 8821 354928  39.0    00:33 F8FF81EE
+1797619217
+ 8821 336960   7.6    00:40 F8FF81EE
+1797619222
+ 8821 331216  27.9    00:44 F8FF81EE
+1797619225
+11324 128512  90.0    00:01 F8FF81EE
+1797619228
+11324 309088  41.0    00:04 F8FF81EE
+1797619230
+11324 343632  40.2    00:06 F8FF81EE
+1797619232
+11324 347616  12.0    00:08 F8FF81EE
+1797619234
+11324 330848  10.1    00:10 F8FF81EE
+1797619236
+11324 328096  14.7    00:13 F8FF81EE
+1797619239
+11324 330112  69.4    00:15 F8FF81EE
+1797619241
+11324 330096  11.8    00:18 F8FF81EE
+1797619244
+11324 323984  12.8    00:20 F8FF81EE
+1797619246
+11324 325360  20.9    00:23 F8FF81EE
+1797619249
+11324 324656  18.4    00:25 F8FF81EE
+1797619251
+11324 326752  11.7    00:27 F8FF81EE
+1797619253
+11324 325648  13.7    00:29 F8FF81EE
+1797619255
+11324 327072  11.5    00:31 F8FF81EE
+1797619257
+11324 325552  11.1    00:33 F8FF81EE
+1797619260
+11324 327056   9.4    00:36 F8FF81EE
+1797619262
+11324 325520   8.8    00:38 F8FF81EE
+1797619264
+11324 327152   8.2    00:40 F8FF81EE
+1797619266
+11324 325728   8.5    00:42 F8FF81EE
+1797619268
+11324 326432   8.0    00:44 F8FF81EE
+1797619270
+11324 325024   8.2    00:46 F8FF81EE
+1797619273
+11324 326656  23.2    00:49 F8FF81EE
+1797619275
+11324 325136  32.4    00:51 F8FF81EE
+1797619277
+11324 326656  42.6    00:53 F8FF81EE
+1797619279
+11324 325136  17.8    00:55 F8FF81EE
+1797619282
+14453 291440 102.5    00:04 F8FF81EE
+1797619286
+14453 322272  45.6    00:07 F8FF81EE
+1797619289
+14453 328480  10.4    00:09 F8FF81EE
+1797619292
+14453 328928  20.1    00:12 F8FF81EE
+1797619294
+14453 320192  49.2    00:14 F8FF81EE
+1797619296
+14453 308288  14.4    00:16 F8FF81EE
+1797619299
+14453 306592  43.4    00:19 F8FF81EE
+1797619302
+1797619304
+1797619310
+1797619312
+1797619314
+1797619316
+1797619319
+1797619321
+1797619323
+1797619325
+1797619327

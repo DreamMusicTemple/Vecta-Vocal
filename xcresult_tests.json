@@ -1,0 +1,1092 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+      "deviceName" : "iPhone 17 Pro Max",
+      "modelName" : "iPhone 17 Pro Max",
+      "osBuildNumber" : "23C54",
+      "osVersion" : "26.2",
+      "platform" : "iOS Simulator"
+    },
+    {
+      "architecture" : "arm64",
+      "deviceId" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+      "deviceName" : "iPad Pro 13-inch (M5)",
+      "modelName" : "iPad Pro 13-inch (M5)",
+      "osBuildNumber" : "23C54",
+      "osVersion" : "26.2",
+      "platform" : "iOS Simulator"
+    },
+    {
+      "architecture" : "arm64",
+      "deviceId" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+      "deviceName" : "iPhone SE (3rd generation)",
+      "modelName" : "iPhone SE (3rd generation)",
+      "osBuildNumber" : "23C54",
+      "osVersion" : "26.2",
+      "platform" : "iOS Simulator"
+    },
+    {
+      "architecture" : "arm64",
+      "deviceId" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+      "deviceName" : "iPhone 16 Pro",
+      "modelName" : "iPhone 16 Pro",
+      "osBuildNumber" : "22G86",
+      "osVersion" : "18.6",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "4s",
+                      "durationInSeconds" : 4.342970013618469,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "4s",
+                      "durationInSeconds" : 4.3002930879592896,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "4s",
+                      "durationInSeconds" : 4.595324993133545,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "4s",
+                      "durationInSeconds" : 4.914342045783997,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.538232535123825,
+                  "name" : "testEveryFactoryPresetLoadsAndRenders()",
+                  "nodeIdentifier" : "VekturVocalTests/testEveryFactoryPresetLoadsAndRenders()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testEveryFactoryPresetLoadsAndRenders",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.075s",
+                      "durationInSeconds" : 0.075065016746521,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "0.064s",
+                      "durationInSeconds" : 0.06409597396850586,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.081s",
+                      "durationInSeconds" : 0.08063197135925293,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.096s",
+                      "durationInSeconds" : 0.09557390213012695,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.079s",
+                  "durationInSeconds" : 0.07884171605110168,
+                  "name" : "testFullStateSurvivesPropertyListRoundTrip()",
+                  "nodeIdentifier" : "VekturVocalTests/testFullStateSurvivesPropertyListRoundTrip()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testFullStateSurvivesPropertyListRoundTrip",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.53s",
+                      "durationInSeconds" : 0.5296690464019775,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "0.46s",
+                      "durationInSeconds" : 0.4554029703140259,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.51s",
+                      "durationInSeconds" : 0.5081180334091187,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.65s",
+                      "durationInSeconds" : 0.6502630710601807,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.54s",
+                  "durationInSeconds" : 0.5358632802963257,
+                  "name" : "testHighPolyphonyAndRapidMIDIStayStable()",
+                  "nodeIdentifier" : "VekturVocalTests/testHighPolyphonyAndRapidMIDIStayStable()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testHighPolyphonyAndRapidMIDIStayStable",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.12s",
+                      "durationInSeconds" : 0.12339699268341064,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "0.11s",
+                      "durationInSeconds" : 0.10683202743530273,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.11s",
+                      "durationInSeconds" : 0.10712599754333496,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.098s",
+                      "durationInSeconds" : 0.09811294078826904,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.11s",
+                  "durationInSeconds" : 0.10886698961257935,
+                  "name" : "testHostAutomationReachesTheInterface()",
+                  "nodeIdentifier" : "VekturVocalTests/testHostAutomationReachesTheInterface()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testHostAutomationReachesTheInterface",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.049s",
+                      "durationInSeconds" : 0.04892897605895996,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "0.037s",
+                      "durationInSeconds" : 0.03735697269439697,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.03s",
+                      "durationInSeconds" : 0.02965998649597168,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.038s",
+                      "durationInSeconds" : 0.038012027740478516,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.038s",
+                  "durationInSeconds" : 0.03848949074745178,
+                  "name" : "testHostFactoryPresetSelection()",
+                  "nodeIdentifier" : "VekturVocalTests/testHostFactoryPresetSelection()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testHostFactoryPresetSelection",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.21s",
+                      "durationInSeconds" : 0.21047699451446533,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "0.19s",
+                      "durationInSeconds" : 0.18872201442718506,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.15s",
+                      "durationInSeconds" : 0.14732694625854492,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.18s",
+                      "durationInSeconds" : 0.18426907062530518,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.18s",
+                  "durationInSeconds" : 0.18269875645637512,
+                  "name" : "testInstrumentPlaysAChordPolyphonically()",
+                  "nodeIdentifier" : "VekturVocalTests/testInstrumentPlaysAChordPolyphonically()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testInstrumentPlaysAChordPolyphonically",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.031s",
+                      "durationInSeconds" : 0.031158089637756348,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "0.029s",
+                      "durationInSeconds" : 0.02861201763153076,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.028s",
+                      "durationInSeconds" : 0.028155922889709473,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.045s",
+                      "durationInSeconds" : 0.044679999351501465,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.033s",
+                  "durationInSeconds" : 0.03315150737762451,
+                  "name" : "testInterfaceChangeReachesTheEngine()",
+                  "nodeIdentifier" : "VekturVocalTests/testInterfaceChangeReachesTheEngine()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testInterfaceChangeReachesTheEngine",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.6s",
+                      "durationInSeconds" : 0.6041361093521118,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "0.66s",
+                      "durationInSeconds" : 0.6622780561447144,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.64s",
+                      "durationInSeconds" : 0.6423640251159668,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.64s",
+                      "durationInSeconds" : 0.638482928276062,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.64s",
+                  "durationInSeconds" : 0.6368152797222137,
+                  "name" : "testNotesReleaseAndVoicesFree()",
+                  "nodeIdentifier" : "VekturVocalTests/testNotesReleaseAndVoicesFree()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testNotesReleaseAndVoicesFree",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.034s",
+                      "durationInSeconds" : 0.0341719388961792,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "0.035s",
+                      "durationInSeconds" : 0.03547799587249756,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.043s",
+                      "durationInSeconds" : 0.0426030158996582,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.024s",
+                      "durationInSeconds" : 0.023884057998657227,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.034s",
+                  "durationInSeconds" : 0.03403425216674805,
+                  "name" : "testParameterTreeIsComplete()",
+                  "nodeIdentifier" : "VekturVocalTests/testParameterTreeIsComplete()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testParameterTreeIsComplete",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.58s",
+                      "durationInSeconds" : 0.5778450965881348,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "0.48s",
+                      "durationInSeconds" : 0.4795109033584595,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.55s",
+                      "durationInSeconds" : 0.553068995475769,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.5s",
+                      "durationInSeconds" : 0.5036370754241943,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.53s",
+                  "durationInSeconds" : 0.5285155177116394,
+                  "name" : "testPresetSaveRenameDuplicateDeleteAndRapidUse()",
+                  "nodeIdentifier" : "VekturVocalTests/testPresetSaveRenameDuplicateDeleteAndRapidUse()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testPresetSaveRenameDuplicateDeleteAndRapidUse",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.69s",
+                      "durationInSeconds" : 0.6892200708389282,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "0.62s",
+                      "durationInSeconds" : 0.6212739944458008,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.62s",
+                      "durationInSeconds" : 0.6203019618988037,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.8s",
+                      "durationInSeconds" : 0.8009769916534424,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.68s",
+                  "durationInSeconds" : 0.6829432547092438,
+                  "name" : "testRenderSpeed()",
+                  "nodeIdentifier" : "VekturVocalTests/testRenderSpeed()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testRenderSpeed",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.18s",
+                      "durationInSeconds" : 0.18146300315856934,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "0.15s",
+                      "durationInSeconds" : 0.15052199363708496,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.14s",
+                      "durationInSeconds" : 0.14336001873016357,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "0.22s",
+                      "durationInSeconds" : 0.21641802787780762,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.17s",
+                  "durationInSeconds" : 0.17294076085090637,
+                  "name" : "testStandaloneEffectVersionSoundsWithSilentInput()",
+                  "nodeIdentifier" : "VekturVocalTests/testStandaloneEffectVersionSoundsWithSilentInput()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests/testStandaloneEffectVersionSoundsWithSilentInput",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "VekturVocalTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests/VekturVocalTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "VekturVocalTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Passed"
+        },
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "children" : [
+                        {
+                          "name" : "VekturVocalUITests.swift:14: Failed to get background assertion for target app with pid 41013: Timed out while acquiring background assertion.",
+                          "nodeType" : "Failure Message"
+                        }
+                      ],
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "24s",
+                      "durationInSeconds" : 24.11328101158142,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Failed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "24s",
+                      "durationInSeconds" : 24.06021797657013,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "26s",
+                      "durationInSeconds" : 26.100165963172913,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "19s",
+                      "durationInSeconds" : 19.78067409992218,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "23s",
+                  "durationInSeconds" : 23.51358476281166,
+                  "name" : "testBackgroundAndReturn()",
+                  "nodeIdentifier" : "VekturVocalUITests/testBackgroundAndReturn()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testBackgroundAndReturn",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                },
+                {
+                  "children" : [
+                    {
+                      "children" : [
+                        {
+                          "name" : "VekturVocalUITests.swift:14: Failed to get background assertion for target app with pid 41538: Timed out while acquiring background assertion.",
+                          "nodeType" : "Failure Message"
+                        }
+                      ],
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "25s",
+                      "durationInSeconds" : 25.418413996696472,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Failed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "41s",
+                      "durationInSeconds" : 41.70342206954956,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "47s",
+                      "durationInSeconds" : 47.67584002017975,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "32s",
+                      "durationInSeconds" : 32.05619502067566,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "36s",
+                  "durationInSeconds" : 36.71346777677536,
+                  "name" : "testEveryPageOpens()",
+                  "nodeIdentifier" : "VekturVocalUITests/testEveryPageOpens()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testEveryPageOpens",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 15s",
+                      "durationInSeconds" : 75.53745102882385,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "54s",
+                      "durationInSeconds" : 54.139342069625854,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 9s",
+                      "durationInSeconds" : 69.40152406692505,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "55s",
+                      "durationInSeconds" : 55.366894006729126,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "1m 3s",
+                  "durationInSeconds" : 63.61130279302597,
+                  "name" : "testLaunchPerformance()",
+                  "nodeIdentifier" : "VekturVocalUITests/testLaunchPerformance()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testLaunchPerformance",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "31s",
+                      "durationInSeconds" : 31.63958501815796,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "21s",
+                      "durationInSeconds" : 21.309791922569275,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "28s",
+                      "durationInSeconds" : 28.133862018585205,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "25s",
+                      "durationInSeconds" : 25.14160704612732,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "26s",
+                  "durationInSeconds" : 26.55621150135994,
+                  "name" : "testPresetsMenuOpensAndCloses()",
+                  "nodeIdentifier" : "VekturVocalUITests/testPresetsMenuOpensAndCloses()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testPresetsMenuOpensAndCloses",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "3m 14s",
+                      "durationInSeconds" : 194.49214601516724,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "3m 39s",
+                      "durationInSeconds" : 219.7658109664917,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "4m 32s",
+                      "durationInSeconds" : 272.1163400411606,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "3m 52s",
+                      "durationInSeconds" : 232.17764699459076,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "3m 49s",
+                  "durationInSeconds" : 229.63798600435257,
+                  "name" : "testRapidTabSwitchingAndKeyboardToggle()",
+                  "nodeIdentifier" : "VekturVocalUITests/testRapidTabSwitchingAndKeyboardToggle()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testRapidTabSwitchingAndKeyboardToggle",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "28s",
+                      "durationInSeconds" : 28.056522011756897,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "13s",
+                      "durationInSeconds" : 13.067738056182861,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "34s",
+                      "durationInSeconds" : 34.33420491218567,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "51s",
+                      "durationInSeconds" : 51.10812997817993,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "31s",
+                  "durationInSeconds" : 31.64164873957634,
+                  "name" : "testRotation()",
+                  "nodeIdentifier" : "VekturVocalUITests/testRotation()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testRotation",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 32s",
+                      "durationInSeconds" : 92.79029893875122,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "44s",
+                      "durationInSeconds" : 44.9528169631958,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 16s",
+                      "durationInSeconds" : 76.48436605930328,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "children" : [
+                        {
+                          "name" : "VekturVocalUITests.swift:103: XCTAssertTrue failed - Dream Music Temple not found in About",
+                          "nodeType" : "Failure Message"
+                        }
+                      ],
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "59s",
+                      "durationInSeconds" : 59.49274504184723,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Failed"
+                    }
+                  ],
+                  "duration" : "1m 8s",
+                  "durationInSeconds" : 68.43005675077438,
+                  "name" : "testSettingsAboutAndPrivacy()",
+                  "nodeIdentifier" : "VekturVocalUITests/testSettingsAboutAndPrivacy()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testSettingsAboutAndPrivacy",
+                  "nodeType" : "Test Case",
+                  "result" : "Failed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 23s",
+                      "durationInSeconds" : 83.20187699794769,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "56s",
+                      "durationInSeconds" : 56.08108997344971,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 51s",
+                      "durationInSeconds" : 111.860524892807,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "1m 8s",
+                      "durationInSeconds" : 68.54608201980591,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "1m 19s",
+                  "durationInSeconds" : 79.92239347100258,
+                  "name" : "testSettingsOpensAndClosesRepeatedly()",
+                  "nodeIdentifier" : "VekturVocalUITests/testSettingsOpensAndClosesRepeatedly()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testSettingsOpensAndClosesRepeatedly",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "29s",
+                      "durationInSeconds" : 29.739878058433533,
+                      "name" : "iPad Pro 13-inch (M5)",
+                      "nodeIdentifier" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 18.6",
+                      "duration" : "20s",
+                      "durationInSeconds" : 20.27409303188324,
+                      "name" : "iPhone 16 Pro",
+                      "nodeIdentifier" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "29s",
+                      "durationInSeconds" : 29.733901977539062,
+                      "name" : "iPhone 17 Pro Max",
+                      "nodeIdentifier" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    },
+                    {
+                      "details" : "iOS Simulator 26.2",
+                      "duration" : "22s",
+                      "durationInSeconds" : 22.197669982910156,
+                      "name" : "iPhone SE (3rd generation)",
+                      "nodeIdentifier" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+                      "nodeType" : "Device",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "25s",
+                  "durationInSeconds" : 25.486385762691498,
+                  "name" : "testVoiceLayersCanBeSelected()",
+                  "nodeIdentifier" : "VekturVocalUITests/testVoiceLayersCanBeSelected()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testVoiceLayersCanBeSelected",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "VekturVocalUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Failed"
+            }
+          ],
+          "name" : "VekturVocalUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Failed"
+        }
+      ],
+      "name" : "VekturVocal_iOS",
+      "nodeType" : "Test Plan",
+      "result" : "Failed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

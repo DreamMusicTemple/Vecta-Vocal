@@ -1,0 +1,143 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "5E16571E-2A89-4AE3-B9BE-177879F4FA77",
+        "deviceName" : "iPad Pro 13-inch (M5)",
+        "modelName" : "iPad Pro 13-inch (M5)",
+        "osBuildNumber" : "23C54",
+        "osVersion" : "26.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 2,
+      "passedTests" : 19,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    },
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "F8FF81EE-FF5B-4F64-8A35-22F7F7C31D53",
+        "deviceName" : "iPhone 16 Pro",
+        "modelName" : "iPhone 16 Pro",
+        "osBuildNumber" : "22G86",
+        "osVersion" : "18.6",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 0,
+      "passedTests" : 21,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    },
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "6FD57681-7F37-4D5C-A775-3586DD2CBB88",
+        "deviceName" : "iPhone 17 Pro Max",
+        "modelName" : "iPhone 17 Pro Max",
+        "osBuildNumber" : "23C54",
+        "osVersion" : "26.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 0,
+      "passedTests" : 21,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    },
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "9D39DA08-3FFF-4766-BBDA-E978A907991C",
+        "deviceName" : "iPhone SE (3rd generation)",
+        "modelName" : "iPhone SE (3rd generation)",
+        "osBuildNumber" : "23C54",
+        "osVersion" : "26.2",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 20,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "VekturVocal_iOS · Built with macOS 15.8.3",
+  "expectedFailures" : 0,
+  "failedTests" : 3,
+  "finishTime" : 1797615698.828,
+  "passedTests" : 18,
+  "result" : "Failed",
+  "skippedTests" : 0,
+  "startTime" : 1797615619.327,
+  "statistics" : [
+    {
+      "subtitle" : "84 test runs",
+      "title" : "21 tests ran on 4 devices"
+    },
+    {
+      "subtitle" : "4 test runs",
+      "title" : "1 test collected performance metrics"
+    }
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "Failed to get background assertion for target app with pid 41013: Timed out while acquiring background assertion.",
+      "targetName" : "VekturVocalUITests",
+      "testIdentifier" : 13,
+      "testIdentifierString" : "VekturVocalUITests/testBackgroundAndReturn()",
+      "testIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testBackgroundAndReturn",
+      "testName" : "testBackgroundAndReturn()"
+    },
+    {
+      "failureText" : "Failed to get background assertion for target app with pid 41538: Timed out while acquiring background assertion.",
+      "targetName" : "VekturVocalUITests",
+      "testIdentifier" : 14,
+      "testIdentifierString" : "VekturVocalUITests/testEveryPageOpens()",
+      "testIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testEveryPageOpens",
+      "testName" : "testEveryPageOpens()"
+    },
+    {
+      "failureText" : "XCTAssertTrue failed - Dream Music Temple not found in About",
+      "targetName" : "VekturVocalUITests",
+      "testIdentifier" : 19,
+      "testIdentifierString" : "VekturVocalUITests/testSettingsAboutAndPrivacy()",
+      "testIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/VekturVocalUITests/testSettingsAboutAndPrivacy",
+      "testName" : "testSettingsAboutAndPrivacy()"
+    }
+  ],
+  "title" : "Test - VekturVocal_iOS",
+  "topInsights" : [
+    {
+      "category" : "Failure Distribution",
+      "impact" : "66% of failures",
+      "text" : "2 tests failed on iPad Pro 13-inch (M5)"
+    },
+    {
+      "category" : "Longest Test Runs",
+      "impact" : "59% of duration",
+      "text" : "1 longest test run with outlier durations exceeding 4.59s (three standard deviations)"
+    },
+    {
+      "category" : "Longest Test Runs",
+      "impact" : "61% of duration",
+      "text" : "1 longest test run with outlier durations exceeding 4.28s (three standard deviations)"
+    }
+  ],
+  "totalTestCount" : 21
+}

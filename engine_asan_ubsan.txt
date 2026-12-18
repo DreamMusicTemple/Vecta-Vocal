@@ -1,0 +1,107 @@
+engine_formant         peak  0.371  rms  0.085  finite    26.5x realtime
+engine_articulatory    peak  0.440  rms  0.045  finite     9.5x realtime
+engine_fof             peak  0.304  rms  0.081  finite    29.1x realtime
+engine_vocoder         peak  0.330  rms  0.064  finite    25.1x realtime
+full_stack             peak  0.879  rms  0.209  finite     2.3x realtime
+reverb_0               peak  0.332  rms  0.059  finite    35.2x realtime
+reverb_1               peak  0.490  rms  0.074  finite    36.6x realtime
+reverb_2               peak  0.432  rms  0.073  finite    34.3x realtime
+reverb_3               peak  0.397  rms  0.068  finite    29.9x realtime
+reverb_4               peak  0.380  rms  0.057  finite    36.3x realtime
+reverb_5               peak  0.890  rms  0.151  finite    36.6x realtime
+rate_96k               peak  0.430  rms  0.063  finite     9.0x realtime
+fx_chorus_I            peak  0.491  rms  0.076  finite    27.9x realtime
+fx_chorus_I_II         peak  0.393  rms  0.076  finite    33.0x realtime
+fx_spectral_blur       peak  0.148  rms  0.034  finite    12.6x realtime
+fx_spectral_shift      peak  0.279  rms  0.053  finite    13.0x realtime
+fx_spectral_robot      peak  0.122  rms  0.019  finite    12.4x realtime
+fx_spectral_whisper    peak  0.279  rms  0.038  finite    10.6x realtime
+fx_spectral_gate       peak  0.375  rms  0.078  finite     8.0x realtime
+fx_granular            peak  0.164  rms  0.028  finite    14.8x realtime
+fx_granular_down       peak  0.291  rms  0.022  finite    27.1x realtime
+fx_glitch              peak  0.476  rms  0.073  finite    30.2x realtime
+fx_haas                peak  0.441  rms  0.083  finite    29.2x realtime
+fx_spectral_freeze     peak  0.099  rms  0.029  finite     9.3x realtime
+fx_all_reversed        peak  0.518  rms  0.050  finite     6.3x realtime
+chain reorder changes output   yes (max diff 0.221)
+latch: held after release 1, new chord 2, after latch off 0
+bend: layer off 660 Hz, layer on 1240 Hz
+vocoder from input: silent 0.0000, noise 0.0501
+audio input through the chain: peak 0.220
+scale lock: blocked 0, snapped 1, after release 0, 46 scales
+mic_1                  peak  0.584  rms  0.242  finite    22.6x realtime
+mic_2                  peak  0.571  rms  0.239  finite    22.7x realtime
+mic_3                  peak  0.531  rms  0.202  finite    30.4x realtime
+mic_4                  peak  0.529  rms  0.204  finite    23.4x realtime
+mic_5                  peak  0.300  rms  0.138  finite    29.3x realtime
+mic_6                  peak  0.538  rms  0.212  finite    29.1x realtime
+mic_7                  peak  0.549  rms  0.215  finite    31.0x realtime
+mic_8                  peak  0.383  rms  0.166  finite    32.9x realtime
+mic_9                  peak  0.186  rms  0.082  finite    25.4x realtime
+mic_10                 peak  0.455  rms  0.164  finite    32.4x realtime
+mic_11                 peak  0.430  rms  0.195  finite    24.0x realtime
+mic_12                 peak  0.600  rms  0.247  finite    25.1x realtime
+mic_13                 peak  0.365  rms  0.171  finite    25.1x realtime
+spk_1                  peak  0.552  rms  0.217  finite    26.2x realtime
+spk_2                  peak  0.516  rms  0.209  finite    29.6x realtime
+spk_3                  peak  0.555  rms  0.212  finite    26.9x realtime
+spk_4                  peak  0.526  rms  0.238  finite    20.0x realtime
+spk_5                  peak  0.293  rms  0.135  finite    29.0x realtime
+spk_6                  peak  0.238  rms  0.106  finite    22.8x realtime
+spk_7                  peak  0.648  rms  0.287  finite    29.1x realtime
+spk_8                  peak  0.138  rms  0.060  finite    21.0x realtime
+spk_9                  peak  0.654  rms  0.291  finite    13.2x realtime
+spk_10                 peak  0.498  rms  0.213  finite    24.9x realtime
+spk_11                 peak  0.641  rms  0.267  finite    19.6x realtime
+spk_12                 peak  0.625  rms  0.256  finite    26.9x realtime
+spk_13                 peak  0.190  rms  0.085  finite    19.8x realtime
+spk_14                 peak  0.649  rms  0.188  finite    21.3x realtime
+arp up: 16 note starts in 2 s (expect about 16)
+arp chord: 3 voices, after release 0
+arp at 60 BPM: 9 note starts in 2 s (expect about 8)
+vectors: layer 2 at opposite corner 0.0000, at its own corner 0.0890
+vector record: state 3, 64 points over 4 beats, playback x 0.27 0.52 0.77 0.02
+vector restore: 64 points, state 3, x after 1 s 0.52
+lfo cycles in 8 s: 1 3 16 47 7 23 (expect 2 4 16 48 8 24)
+lfo sync 1/16 at 120 BPM: 7 cycles per second (expect 8)
+lfo hold: start -0.99, after 1 s 1.00, later 1.00
+lfo sample & hold at 4 Hz: 5 steps in 1 s
+custom table: start -1.00, middle 0.30 (bent above 0), end 1.00
+custom lfo range -0.98 to 1.00
+mod wire on master: level swing x1.05 without, x11.15 with
+wire to a switch kept: 0; wire 4: source 9 -> 107 amount 0.7
+midi learn: counter 0->1 cc 21 val 64; breath 0.15, 127 -> 1.00, 0 -> 0.00, unlearned stays 0.00; delay 64 -> 144 ms
+master frequency: A3 at 220.0 / 216.0 / 222.0 Hz (expect 220 / 216 / 222)
+clip text round trip: same
+lyrics-only clip gets spoken notes: 6 notes, 1 bars
+singer voice  0: rms 0.049 peak 0.665 finite
+singer voice  1: rms 0.066 peak 0.686 finite
+singer voice  2: rms 0.060 peak 0.603 finite
+singer voice  3: rms 0.051 peak 0.646 finite
+singer voice  4: rms 0.071 peak 0.635 finite
+singer voice  5: rms 0.076 peak 0.730 finite
+singer voice  6: rms 0.061 peak 0.803 finite
+singer voice  7: rms 0.065 peak 0.810 finite
+singer voice  8: rms 0.064 peak 0.858 finite
+singer voice  9: rms 0.039 peak 0.658 finite
+singer voice 10: rms 0.071 peak 0.795 finite
+singer voice 11: rms 0.074 peak 0.890 finite
+singer pitch A3 220.0 Hz (expect 220); high/low energy: ah -20.0 dB, ee -11.7 dB
+clip launch next beat: first sound at 0.500 s (expect about 0.5 s)
+clip launch next bar: first sound at 2.001 s (expect about 2.0 s)
+follow host: before play 0.0000, playing 0.771 (clip at beat 3.02), transport stopped 0.00000
+keys sing: on 0.652, after release 0.00000, layer voices 0
+key zones: low key L/R 42227131522.03, high key L/R 0.00 (expect left, then right)
+chord generator: deterministic, full length, ends home; A minor, 8 bars: Am F Dm Em Am F Em Am | dense i: Am13, IV sus4 9th: Fmaj9sus4
+voice leading I-IV-V-I: 11 semitones of movement in total (expect 12 or fewer)
+chord player: chords at each half bar 0 0 1 1 2 2 3 3, up to 8 voices, peak 0.55
+chords stopped: tail 0.00000, voices 0
+vocoder carrier 0: rms 0.075 finite
+vocoder carrier 1: rms 0.067 finite
+vocoder carrier 2: rms 0.096 finite
+vocoder carrier 3: rms 0.071 finite
+vocoder carrier 4: rms 0.048 finite
+tuning and polyphony as parameters: yes
+tail after release      0, active voices 0
+ALL CHECKS PASSED
+exit=0
