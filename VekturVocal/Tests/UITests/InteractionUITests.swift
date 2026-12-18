@@ -54,7 +54,12 @@ final class InteractionUITests: XCTestCase {
             if e.exists && e.frame.maxY < app.windows.firstMatch.frame.midY { app.swipeDown(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
             n += 1
         }
-        if !(e.exists && e.isHittable) { XCTFail("\(name) never became touchable"); return false }
+        if !(e.exists && e.isHittable) {
+            let tree = XCTAttachment(string: "\(name)\nexists=\(e.exists) frame=\(e.exists ? "\(e.frame)" : "-")\n\n" + app.debugDescription)
+            tree.name = "tree-\(name)"; tree.lifetime = .keepAlways; add(tree)
+            shot("unreachable-\(name)")
+            XCTFail("\(name) never became touchable"); return false
+        }
         return true
     }
 
@@ -113,13 +118,14 @@ final class InteractionUITests: XCTestCase {
     func testChordsPage() {
         tab("CHORDS")
         shot("chords-before")
-        let generate = any("label ==[c] %@", "Generate").firstMatch
+        let generate = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Generate")).firstMatch
         if reveal(generate, "Generate") { generate.tap() }
-        let play = any("label ==[c] %@", "Play").firstMatch
+        let play = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Play")).firstMatch
         if reveal(play, "Chords Play") {
             play.tap()
-            XCTAssertTrue(any("label ==[c] %@", "Stop").firstMatch.waitForExistence(timeout: 3), "chords Play did not start")
-            any("label ==[c] %@", "Stop").firstMatch.tap()
+            let stop = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Stop")).firstMatch
+            XCTAssertTrue(stop.waitForExistence(timeout: 3), "chords Play did not start")
+            if stop.exists { stop.tap() }
         }
         for name in ["Density", "Humanise", "Naturalise", "Legato smoother", "Octave"] {
             app.swipeDown(velocity: .fast)
@@ -157,7 +163,7 @@ final class InteractionUITests: XCTestCase {
 
     func testVekturRecordAndPlay() {
         tab(app.buttons["VEKTURS"].exists ? "VEKTURS" : "VECTORS")
-        let record = any("label BEGINSWITH %@", "Record ").matching(NSPredicate(format: "label CONTAINS %@", "bars")).firstMatch
+        let record = app.buttons.matching(NSPredicate(format: "label ENDSWITH %@", "of vector movement")).firstMatch
         guard reveal(record, "Record") else { return }
         shot("vekturs-before")
         record.tap()
@@ -172,10 +178,11 @@ final class InteractionUITests: XCTestCase {
         }
         shot("vekturs-recording")
         if stopRec.exists { stopRec.tap() }
-        let play = any("label ==[c] %@", "Play").firstMatch
+        let play = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Play")).firstMatch
         if reveal(play, "Vektur Play") {
             play.tap()
-            XCTAssertTrue(any("label ==[c] %@", "Stop").firstMatch.waitForExistence(timeout: 3), "Play did not start the loop")
+            XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Stop")).firstMatch.waitForExistence(timeout: 3),
+                          "Play did not start the loop")
         }
         shot("vekturs-after")
     }
