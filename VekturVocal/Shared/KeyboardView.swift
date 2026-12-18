@@ -16,7 +16,7 @@ struct KeyboardView: View {
     }
 
     @State private var octave = 3          // lowest key is C of this octave (C3 = MIDI 48)
-    @State private var activeNote: Int?
+    @State private var activeNotes: Set<Int> = []
 
     private var bridge: VVEngineBridge { store.audioUnit.bridge }
     private static let whiteSteps = [0, 2, 4, 5, 7, 9, 11]
@@ -55,7 +55,7 @@ struct KeyboardView: View {
                     HStack(spacing: 0) {
                         ForEach(0..<whiteCount, id: \.self) { index in
                             let note = whiteNote(index)
-                            KeyFace(black: false, note: note, active: activeNote == note,
+                            KeyFace(black: false, note: note, active: activeNotes.contains(note),
                                     inScale: (mask >> UInt16(note % 12)) & 1 == 1, root: note % 12 == root, blocking: blocking)
                                 .padding(.horizontal, 0.5)
                         }
@@ -63,7 +63,7 @@ struct KeyboardView: View {
                     ForEach(0..<whiteCount, id: \.self) { index in
                         if let semitone = Self.blackAfterWhite[index % 7], index < whiteCount - 1 {
                             let note = (octave + 1) * 12 + (index / 7) * 12 + semitone
-                            KeyFace(black: true, note: note, active: activeNote == note,
+                            KeyFace(black: true, note: note, active: activeNotes.contains(note),
                                     inScale: (mask >> UInt16(note % 12)) & 1 == 1, root: note % 12 == root, blocking: blocking)
                                 .frame(width: keyWidth * 0.6, height: geo.size.height * 0.58)
                                 .offset(x: keyWidth * (CGFloat(index) + 0.7), y: 0)
@@ -71,19 +71,15 @@ struct KeyboardView: View {
                     }
                 }
                 .contentShape(Rectangle())
+                #if os(iOS)
+                .overlay(MultiTouchSurface { points in play(points, size: geo.size, whiteCount: whiteCount) })
+                #else
                 .gesture(
                     DragGesture(minimumDistance: 0)
-                        .onChanged { g in
-                            let note = noteAt(g.location, size: geo.size, whiteCount: whiteCount)
-                            if note != activeNote {
-                                if let old = activeNote { bridge.sendMIDIStatus(0x80, data1: UInt8(clamping: old), data2: 0) }
-                                let velocity = 50 + Int(70 * max(0, min(1, g.location.y / max(1, geo.size.height))))
-                                bridge.sendMIDIStatus(0x90, data1: UInt8(clamping: note), data2: UInt8(clamping: velocity))
-                                activeNote = note
-                            }
-                        }
+                        .onChanged { g in play([g.location], size: geo.size, whiteCount: whiteCount) }
                         .onEnded { _ in release() }
                 )
+                #endif
             }
         }
         .padding(8)
@@ -120,9 +116,25 @@ struct KeyboardView: View {
         return whiteNote(min(whiteCount - 1, Int(x / keyWidth)))
     }
 
+    /// Every finger on the keys plays its own note; notes no longer touched are released.
+    private func play(_ points: [CGPoint], size: CGSize, whiteCount: Int) {
+        var now: [Int: Int] = [:]   // note -> velocity
+        for p in points {
+            let note = noteAt(p, size: size, whiteCount: whiteCount)
+            now[note] = 50 + Int(70 * max(0, min(1, p.y / max(1, size.height))))
+        }
+        for old in activeNotes where now[old] == nil {
+            bridge.sendMIDIStatus(0x80, data1: UInt8(clamping: old), data2: 0)
+        }
+        for (note, velocity) in now where !activeNotes.contains(note) {
+            bridge.sendMIDIStatus(0x90, data1: UInt8(clamping: note), data2: UInt8(clamping: velocity))
+        }
+        activeNotes = Set(now.keys)
+    }
+
     private func release() {
-        if let old = activeNote { bridge.sendMIDIStatus(0x80, data1: UInt8(clamping: old), data2: 0) }
-        activeNote = nil
+        for old in activeNotes { bridge.sendMIDIStatus(0x80, data1: UInt8(clamping: old), data2: 0) }
+        activeNotes = []
     }
 
     private func shift(_ direction: Int) {
@@ -262,3 +274,33 @@ private struct Wheel: View {
 private extension Comparable {
     func clamped(_ lo: Self, _ hi: Self) -> Self { min(max(self, lo), hi) }
 }
+
+#if os(iOS)
+
+/// Reports the positions of every finger on the keys (SwiftUI's DragGesture follows only one).
+struct MultiTouchSurface: UIViewRepresentable {
+    var onChange: ([CGPoint]) -> Void
+
+    func makeUIView(context: Context) -> TouchView {
+        let view = TouchView()
+        view.isMultipleTouchEnabled = true
+        view.backgroundColor = .clear
+        view.onChange = onChange
+        return view
+    }
+
+    func updateUIView(_ view: TouchView, context: Context) { view.onChange = onChange }
+
+    final class TouchView: UIView {
+        var onChange: (([CGPoint]) -> Void)?
+        private var live = Set<UITouch>()
+
+        override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { live.formUnion(touches); report() }
+        override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) { report() }
+        override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { live.subtract(touches); report() }
+        override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { live.subtract(touches); report() }
+
+        private func report() { onChange?(live.map { $0.location(in: self) }) }
+    }
+}
+#endif
