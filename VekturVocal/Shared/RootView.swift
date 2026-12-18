@@ -164,6 +164,9 @@ public struct RootView: View {
                 }
             }
             .clipped()
+            // Decoration only. A stretched theme image makes this ZStack, and the colour in it, larger than the
+            // bar; .clipped() hides the overflow but does not stop it taking touches meant for the page below.
+            .allowsHitTesting(false)
         }
         .overlay(Rectangle().fill(Theme.border).frame(height: 1), alignment: .bottom)
     }

@@ -83,7 +83,7 @@ struct KeyboardView: View {
             }
         }
         .padding(8)
-        .background(ZStack { LinearGradient(colors: [Theme.panelTop, Theme.panel], startPoint: .top, endPoint: .bottom); ThemeArtLayer() }.clipped())
+        .background(ZStack { LinearGradient(colors: [Theme.panelTop, Theme.panel], startPoint: .top, endPoint: .bottom); ThemeArtLayer() }.clipped().allowsHitTesting(false))   // decoration only: see RootView.topBar
         .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.edge.opacity(0.7), lineWidth: Theme.edgeWidth))
         .clipShape(RoundedRectangle(cornerRadius: Theme.radius))
         .onDisappear { release() }

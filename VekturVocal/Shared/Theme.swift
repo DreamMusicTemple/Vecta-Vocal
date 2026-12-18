@@ -294,7 +294,9 @@ struct Panel<Content: View>: View {
 struct PanelFace: View {
     @Environment(\.themeArt) private var art
 
-    var body: some View {
+    var body: some View { face.allowsHitTesting(false) }   // decoration only: a stretched image must not take touches
+
+    private var face: some View {
         ZStack {
             LinearGradient(colors: [Theme.panelTop, Theme.panel], startPoint: .top, endPoint: .bottom)
             if ThemeModel.shared.style == .mecha {
@@ -398,7 +400,9 @@ struct BlueprintGrid: View {
 /// The page behind the panels: the blueprint sheet, or the manga art for the robot theme, otherwise the plain background.
 struct ThemeBackdrop: View {
     @Environment(\.themeArt) private var art
-    var body: some View {
+    var body: some View { backdrop.allowsHitTesting(false) }   // decoration only
+
+    @ViewBuilder private var backdrop: some View {
         switch ThemeModel.shared.style {
         case .blueprint:
             ZStack {
