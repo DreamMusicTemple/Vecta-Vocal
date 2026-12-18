@@ -50,8 +50,13 @@ final class InteractionUITests: XCTestCase {
     private func reveal(_ e: XCUIElement, _ name: String) -> Bool {
         var n = 0
         // above the visible area: scroll back; below it: scroll on
+        // Scroll with a finger on the page's left margin, so the swipe never lands on a pad or a dial.
+        let win = app.windows.firstMatch
+        let top = win.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.35))
+        let bottom = win.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.65))
         while !(e.exists && e.isHittable) && n < 16 {
-            if e.exists && e.frame.maxY < app.windows.firstMatch.frame.midY { app.swipeDown(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
+            if e.exists && e.frame.maxY < win.frame.midY { top.press(forDuration: 0.01, thenDragTo: bottom) }
+            else { bottom.press(forDuration: 0.01, thenDragTo: top) }
             n += 1
         }
         if !(e.exists && e.isHittable) {
@@ -120,12 +125,14 @@ final class InteractionUITests: XCTestCase {
         shot("chords-before")
         let generate = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Generate")).firstMatch
         if reveal(generate, "Generate") { generate.tap() }
-        let play = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Play")).firstMatch
-        if reveal(play, "Chords Play") {
-            play.tap()
-            let stop = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Stop")).firstMatch
-            XCTAssertTrue(stop.waitForExistence(timeout: 3), "chords Play did not start")
-            if stop.exists { stop.tap() }
+        // Generate may start playback, so the transport button reads Play or Stop: check that a tap flips it.
+        let transport = app.buttons.matching(NSPredicate(format: "label ==[c] 'Play' OR label ==[c] 'Stop'")).firstMatch
+        if reveal(transport, "Chords Play/Stop") {
+            let before = transport.label
+            transport.tap()
+            let flipped = app.buttons.matching(NSPredicate(format: "label ==[c] %@", before.lowercased() == "play" ? "Stop" : "Play")).firstMatch
+            XCTAssertTrue(flipped.waitForExistence(timeout: 3), "chords \(before) did not respond")
+            if flipped.exists { flipped.tap() }
         }
         for name in ["Density", "Humanise", "Naturalise", "Legato smoother", "Octave"] {
             app.swipeDown(velocity: .fast)
