@@ -99,10 +99,15 @@ final class VekturVocalUITests: XCTestCase {
         while !(privacy.exists && privacy.isHittable) && swipes < 40 { app.swipeUp(); swipes += 1 }
         XCTAssertTrue(privacy.exists, "Privacy Policy link not found in Settings")
         for text in ["dreammusictemple.github.io/privacy.html", "dreammusictemple.github.io/vektur-vocal.html",
-                     "DMTcymatics@humanoid.net", "Dream Music Temple", "collects no data"] {
+                     "DMTcymatics@humanoid.net", "Dream Music Temple"] {
             XCTAssertTrue(element(containing: text).exists, "\(text) not found in About")
         }
-        app.swipeUp(); app.swipeUp()
+        // The list loads rows as they scroll into view: the privacy statement is the last section.
+        let statement = element(containing: "collects no data")
+        swipes = 0
+        while !statement.exists && swipes < 10 { app.swipeUp(); swipes += 1 }
+        XCTAssertTrue(statement.exists, "privacy statement not found in About")
+        XCTAssertTrue(element(containing: "front camera only when you switch on Follow face").exists)
         shot("06-about-privacy")
         // The link opens in Safari.
         element(containing: "Privacy Policy").tap()
