@@ -527,7 +527,7 @@ struct FlowLayout: Layout {
         for view in subviews {
             let size = view.sizeThatFits(.unspecified)
             if x > bounds.minX && x + size.width > bounds.maxX { x = bounds.minX; y += rowHeight + spacing; rowHeight = 0 }
-            view.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
+            view.place(at: CGPoint(x: x, y: y), anchor: .topLeading, proposal: ProposedViewSize(size))
             x += size.width + spacing
             rowHeight = max(rowHeight, size.height)
         }
@@ -549,7 +549,7 @@ struct MasonryLayout: Layout {
         let result = arrange(width: bounds.width, subviews: subviews)
         for (view, frame) in zip(subviews, result.frames) {
             view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY),
-                       proposal: ProposedViewSize(width: frame.width, height: frame.height))
+                       anchor: .topLeading, proposal: ProposedViewSize(width: frame.width, height: frame.height))
         }
     }
 

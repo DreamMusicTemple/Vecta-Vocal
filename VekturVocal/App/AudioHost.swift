@@ -49,6 +49,9 @@ final class AudioHost: ObservableObject {
 
     private var engine = AVAudioEngine()
     private var unit: AVAudioUnit?
+    /// Feeds silence into the unit while Live input is off. The standalone app runs the effect version, and
+    /// AVAudioEngine does not render an effect node whose input is not connected.
+    private var silence: AVAudioSourceNode?
     private var midi: MIDIInput?
     private var observers: [NSObjectProtocol] = []
     private var started = false
@@ -150,15 +153,34 @@ final class AudioHost: ObservableObject {
             guard inputFormat.channelCount > 0, inputFormat.sampleRate > 0 else {
                 liveInput = false
                 notice = "No audio input is available on this device."
+                connectSilence(to: unit, rate: rate)
                 engine.prepare()
                 try engine.start()
                 return
             }
             let mono = AVAudioFormat(standardFormatWithSampleRate: inputFormat.sampleRate, channels: 1)
             engine.connect(engine.inputNode, to: unit, format: mono)
+        } else {
+            connectSilence(to: unit, rate: rate)
         }
         engine.prepare()
         try engine.start()
+    }
+
+    private func connectSilence(to unit: AVAudioUnit, rate: Double) {
+        if silence == nil || silence?.engine !== engine {
+            let node = AVAudioSourceNode { _, _, frameCount, bufferList -> OSStatus in
+                for buffer in UnsafeMutableAudioBufferListPointer(bufferList) {
+                    if let data = buffer.mData { memset(data, 0, Int(buffer.mDataByteSize)) }
+                }
+                return noErr
+            }
+            engine.attach(node)
+            silence = node
+        }
+        guard let silence, let mono = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1) else { return }
+        engine.disconnectNodeOutput(silence)
+        engine.connect(silence, to: unit, format: mono)
     }
 
     private func restartIfNeeded() {
