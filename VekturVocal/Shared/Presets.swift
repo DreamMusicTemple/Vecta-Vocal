@@ -149,7 +149,7 @@ public final class PresetStore: ObservableObject {
     public func reload() {
         userPresets = readPresets(in: PresetBank.user).sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         // Edited factory presets are stored as overrides with the same id.
-        let overrides = Dictionary(uniqueKeysWithValues: readPresets(in: PresetBank.factory).map { ($0.id, $0) })
+        let overrides = Dictionary(readPresets(in: PresetBank.factory).map { ($0.id, $0) }, uniquingKeysWith: { a, b in a.modified >= b.modified ? a : b })
         factoryPresets = FactoryPresets.all.map { overrides[$0.id] ?? $0 }
     }
 

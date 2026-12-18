@@ -69,7 +69,7 @@ Engine::Engine() {
     for (int l = 0; l < kNumLfos; ++l) { lfoOut_[l].store(0); pendTableFlag_[l].store(0); lfo_[l].seed(0x51F0u + 977u * (uint32_t)l); }
     for (int i = 0; i < 16; ++i) { bend_[i] = 0; pressure_[i] = 0; timbre_[i] = 0.5f; monoStack_[i] = 0; }
     for (auto& s : seq_) s.store(0, std::memory_order_relaxed);
-    std::memset(specRing_, 0, sizeof(specRing_));
+    for (auto& v : specRing_) v.store(0.f, std::memory_order_relaxed);
     std::memset(queue_, 0, sizeof(queue_));
     (void)ranges();
     for (int c = 0; c < kMaxClips; ++c) {
@@ -470,7 +470,7 @@ void Engine::renderBlock(float* L, float* R, int n, const float* inL, const floa
     int ready = 1;
     if (pendPath_.compare_exchange_strong(ready, 2, std::memory_order_acquire)) {
         const int np = pendPoints_;
-        for (int i = 0; i < np; ++i) { vec_.px[i] = pendXY_[2 * i]; vec_.py[i] = pendXY_[2 * i + 1]; }
+        for (int i = 0; i < np; ++i) { vec_.px[i].store(pendXY_[2 * i], std::memory_order_relaxed); vec_.py[i].store(pendXY_[2 * i + 1], std::memory_order_relaxed); }
         vec_.points = np;
         vec_.lengthBeats = np > 1 ? pendLen_ : 0;
         vec_.startBeat = 0;   // a restored loop lines up with bar 1 of the host
@@ -796,10 +796,10 @@ void Engine::renderBlock(float* L, float* R, int n, const float* inL, const floa
         if (!(L[i] == L[i]) || !(R[i] == R[i]) || std::fabs(L[i]) > 64.f || std::fabs(R[i]) > 64.f) { bad = true; L[i] = R[i] = 0; }
         L[i] = clampf(L[i], -4.f, 4.f); R[i] = clampf(R[i], -4.f, 4.f);
         pl = std::max(pl, std::fabs(L[i])); pr = std::max(pr, std::fabs(R[i]));
-        specRing_[w & (kSpecRing - 1)] = 0.5f * (L[i] + R[i]);
+        specRing_[w & (kSpecRing - 1)].store(0.5f * (L[i] + R[i]), std::memory_order_relaxed);
         ++w;
     }
-    specW_.store(w, std::memory_order_relaxed);
+    specW_.store(w, std::memory_order_release);
     if (bad) {   // should never happen; recover silently rather than pass garbage to the host
         mic_.reset(); pop_.reset(); deEss_.reset(); eq_.reset(); delay_.reset(); reverb_.reset(); limiter_.reset();
         chorus_.reset(); spectral_.reset(); granular_.reset(); glitch_.reset(); haas_.reset(); speaker_.reset();
@@ -815,10 +815,10 @@ void Engine::renderBlock(float* L, float* R, int n, const float* inL, const floa
 
 void Engine::getSpectrum(float* outDb, int bins) {
     static thread_local float re[kFftSize], im[kFftSize];
-    const uint32_t w = specW_.load(std::memory_order_relaxed);
+    const uint32_t w = specW_.load(std::memory_order_acquire);
     for (int i = 0; i < kFftSize; ++i) {
         const float win = 0.5f - 0.5f * std::cos(kTwoPi * (float)i / (float)(kFftSize - 1));
-        re[i] = specRing_[(w - (uint32_t)kFftSize + (uint32_t)i) & (kSpecRing - 1)] * win;
+        re[i] = specRing_[(w - (uint32_t)kFftSize + (uint32_t)i) & (kSpecRing - 1)].load(std::memory_order_relaxed) * win;
         im[i] = 0;
     }
     fft(re, im, kFftSize);
@@ -840,12 +840,14 @@ void Engine::getSpectrum(float* outDb, int bins) {
     }
 }
 
+// Main thread: the curve of the stored settings (what the dials show). eff_ belongs to the audio thread.
 void Engine::eqResponse(const float* freqs, float* outDb, int n) const {
     const float sr = (float)sr_;
     BiquadCoef c[6];
-    const bool on = gp(G_EqOn) > 0.5f;
+    auto sp = [this](int g) { return p(globalIndex(g)); };
+    const bool on = sp(G_EqOn) > 0.5f;
     for (int b = 0; b < 6; ++b)
-        Equaliser::design(c[b], b, gp(G_Eq1Freq + b * 3), gp(G_Eq1Gain + b * 3), gp(G_Eq1Q + b * 3), sr);
+        Equaliser::design(c[b], b, sp(G_Eq1Freq + b * 3), sp(G_Eq1Gain + b * 3), sp(G_Eq1Q + b * 3), sr);
     for (int i = 0; i < n; ++i) {
         float m = 1;
         if (on) for (int b = 0; b < 6; ++b) m *= c[b].magnitude(std::min(freqs[i], sr * 0.49f), sr);
@@ -864,8 +866,8 @@ int Engine::vectorPath(float* xy, int maxPoints, double* lengthBeats) const {
         if (lengthBeats) *lengthBeats = pendLen_;
         return n;
     }
-    const int n = std::min(maxPoints, vec_.points);
-    for (int i = 0; i < n; ++i) { xy[2 * i] = vec_.px[i]; xy[2 * i + 1] = vec_.py[i]; }
+    const int n = std::min(maxPoints, vec_.points.load());
+    for (int i = 0; i < n; ++i) { xy[2 * i] = vec_.px[i].load(std::memory_order_relaxed); xy[2 * i + 1] = vec_.py[i].load(std::memory_order_relaxed); }
     if (lengthBeats) *lengthBeats = vec_.lengthBeats;
     return n;
 }

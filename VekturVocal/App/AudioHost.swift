@@ -11,6 +11,8 @@ import AVFoundation
 import Combine
 #if os(iOS)
 import UIKit
+#else
+import AppKit
 #endif
 
 /// Everything the interface needs once the audio unit exists.
@@ -56,6 +58,8 @@ final class AudioHost: ObservableObject {
     private var observers: [NSObjectProtocol] = []
     private var started = false
     private var interrupted = false
+    /// Stopped because the app went to the background with nothing to play; only returning to the app restarts it.
+    private var pausedInBackground = false
 
     func start() {
         guard !started else { return }
@@ -83,6 +87,7 @@ final class AudioHost: ObservableObject {
                     audioUnit?.bridge.sendMIDIStatus(status, data1: data1, data2: data2)
                 }
                 self.observeChanges()
+                self.restoreState(into: audioUnit)
                 self.session = AppSession(audioUnit: audioUnit, liveInput: self.liveModel)
             }
         }
@@ -183,8 +188,51 @@ final class AudioHost: ObservableObject {
         engine.connect(silence, to: unit, format: mono)
     }
 
+    // MARK: Session state
+
+    /// The standalone app keeps the sound you were playing (every setting, clips, chords, wires and learned
+    /// controllers) between launches. Hosts do this for the plug-in through fullState.
+    private static var stateURL: URL? {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
+            .appendingPathComponent("VekturVocal", isDirectory: true)
+            .appendingPathComponent("Session.plist")
+    }
+
+    func saveState() {
+        guard let audioUnit = unit?.auAudioUnit, let url = Self.stateURL, let state = audioUnit.fullState else { return }
+        do {
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            let data = try PropertyListSerialization.data(fromPropertyList: state, format: .binary, options: 0)
+            try data.write(to: url, options: .atomic)
+        } catch {
+            // Not fatal: the next launch starts from the default sound.
+        }
+    }
+
+    private func restoreState(into audioUnit: AUAudioUnit) {
+        guard let url = Self.stateURL, let data = try? Data(contentsOf: url),
+              let state = (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any] else { return }
+        audioUnit.fullState = state
+    }
+
+    #if os(iOS)
+    /// In the background the engine keeps running only while it has something to do: notes or a clip or chords
+    /// sounding, live input on, or a MIDI controller connected. Otherwise it stops, so a silent synth does not
+    /// keep the audio hardware and the CPU busy. It starts again when the app returns.
+    private func pauseIfIdle() {
+        guard let audioUnit = unit?.auAudioUnit as? VectaVocalAudioUnit, engine.isRunning else { return }
+        let bridge = audioUnit.bridge
+        let busy = liveInput || bridge.activeVoices > 0 || bridge.playingClip >= 0 || bridge.chordsPlaying
+            || MIDIInput.hasExternalSources()
+        guard !busy else { return }
+        engine.stop()
+        pausedInBackground = true
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+    #endif
+
     private func restartIfNeeded() {
-        guard unit != nil, !interrupted, !engine.isRunning else { return }
+        guard unit != nil, !interrupted, !pausedInBackground, !engine.isRunning else { return }
         do { try rebuild() } catch { notice = "Audio could not restart: \(error.localizedDescription)" }
     }
 
@@ -193,7 +241,7 @@ final class AudioHost: ObservableObject {
     private func observeChanges() {
         let center = NotificationCenter.default
         observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main) { [weak self] note in
-            guard let self, (note.object as? AVAudioEngine) === self.engine else { return }
+            guard let self, (note.object as? AVAudioEngine) === self.engine, !self.pausedInBackground else { return }
             try? self.rebuild()
         })
         #if os(iOS)
@@ -227,7 +275,22 @@ final class AudioHost: ObservableObject {
             self?.recoverFromMediaReset()
         })
         observers.append(center.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.pausedInBackground = false
             self?.restartIfNeeded()
+        })
+        observers.append(center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.saveState()
+            self?.pauseIfIdle()
+        })
+        observers.append(center.addObserver(forName: UIApplication.willTerminateNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.saveState()
+        })
+        #else
+        observers.append(center.addObserver(forName: NSApplication.willResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.saveState()
+        })
+        observers.append(center.addObserver(forName: NSApplication.willTerminateNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.saveState()
         })
         #endif
     }

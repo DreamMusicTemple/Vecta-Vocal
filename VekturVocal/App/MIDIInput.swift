@@ -25,6 +25,24 @@ final class MIDIInput {
         if client != 0 { MIDIClientDispose(client) }
     }
 
+    /// True when a MIDI controller or another app is offering MIDI. The built-in network session (always
+    /// present on iOS, used by no one until it is set up) does not count.
+    static func hasExternalSources() -> Bool {
+        for index in 0..<MIDIGetNumberOfSources() {
+            let source = MIDIGetSource(index)
+            var offline: Int32 = 0
+            if MIDIObjectGetIntegerProperty(source, kMIDIPropertyOffline, &offline) == noErr, offline != 0 { continue }
+            var entity = MIDIEntityRef(), device = MIDIDeviceRef()
+            if MIDIEndpointGetEntity(source, &entity) == noErr, MIDIEntityGetDevice(entity, &device) == noErr {
+                var owner: Unmanaged<CFString>?
+                if MIDIObjectGetStringProperty(device, kMIDIPropertyDriverOwner, &owner) == noErr,
+                   let name = owner?.takeRetainedValue() as String?, name == "com.apple.AppleMIDIRTPDriver" { continue }
+            }
+            return true
+        }
+        return false
+    }
+
     private func connectAll() {
         for index in 0..<MIDIGetNumberOfSources() {
             MIDIPortConnectSource(port, MIDIGetSource(index), nil)   // connecting twice is harmless

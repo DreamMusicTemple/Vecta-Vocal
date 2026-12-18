@@ -243,7 +243,7 @@ private:
 
     std::atomic<float> peakL_{0}, peakR_{0};
     std::atomic<int> activeVoices_{0};
-    float specRing_[kSpecRing];
+    std::atomic<float> specRing_[kSpecRing];   // written by the audio thread, read by getSpectrum on the main thread
     std::atomic<uint32_t> specW_{0};
 
     // multi-producer / single-consumer MIDI queue

@@ -3,6 +3,7 @@
 // Both run on beats from the engine's transport, so they follow the host tempo (or the standalone Tempo).
 // Fixed-size storage only; nothing here allocates.
 #pragma once
+#include <atomic>
 #include "VVCommon.hpp"
 
 namespace vv {
@@ -187,9 +188,10 @@ public:
     enum { kPerBeat = 16, kMaxPoints = 16 * 4 * 16 };
     enum State { Idle = 0, Armed = 1, Recording = 2, Playing = 3 };
 
-    float px[kMaxPoints], py[kMaxPoints];
-    int points = 0;            // recorded points (0 = nothing recorded)
-    double lengthBeats = 0;    // loop length
+    // The path is atomic because the interface reads it (to draw it and to save it) while the audio thread records.
+    std::atomic<float> px[kMaxPoints], py[kMaxPoints];
+    std::atomic<int> points{0};           // recorded points (0 = nothing recorded)
+    std::atomic<double> lengthBeats{0};   // loop length
     double startBeat = 0;      // transport beat the loop starts on
     int state = Idle;
     int pendingBars = 4;
@@ -212,7 +214,8 @@ public:
         if (state == Recording) {
             const int target = (int)std::min((double)kMaxPoints, lengthBeats * kPerBeat);
             const int upto = (int)std::floor((b1 - startBeat) * kPerBeat);
-            while (points < upto && points < target) { px[points] = x; py[points] = y; ++points; }
+            int k = points.load(std::memory_order_relaxed);
+            while (k < upto && k < target) { px[k].store(x, std::memory_order_relaxed); py[k].store(y, std::memory_order_relaxed); points.store(++k, std::memory_order_release); }
             if (points >= target) { points = target; state = Playing; }
             return;
         }
@@ -220,10 +223,13 @@ public:
             double pos = std::fmod(b0 - startBeat, lengthBeats);
             if (pos < 0) pos += lengthBeats;
             const double f = pos * kPerBeat;
-            const int i0 = (int)f % points, i1 = (i0 + 1) % points;
+            const int np = points.load(std::memory_order_relaxed);
+            const int i0 = (int)f % np, i1 = (i0 + 1) % np;
             const float t = (float)(f - std::floor(f));
-            outX = px[i0] + (px[i1] - px[i0]) * t;
-            outY = py[i0] + (py[i1] - py[i0]) * t;
+            const float x0 = px[i0].load(std::memory_order_relaxed), x1 = px[i1].load(std::memory_order_relaxed);
+            const float y0 = py[i0].load(std::memory_order_relaxed), y1 = py[i1].load(std::memory_order_relaxed);
+            outX = x0 + (x1 - x0) * t;
+            outY = y0 + (y1 - y0) * t;
         }
     }
 };

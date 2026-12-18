@@ -1,6 +1,11 @@
 // Vektur Vocal - settings: quality, audio input, display, MIDI, user manual, about
 // Dream Music Temple
 import SwiftUI
+#if os(iOS)
+import UIKit
+#else
+import AppKit
+#endif
 
 struct SettingsView: View {
     let audioUnit: VectaVocalAudioUnit
@@ -157,11 +162,30 @@ struct SettingsView: View {
 
                 Section("About") {
                     LabeledContent("Product", value: "Vektur Vocal")
-                    LabeledContent("Developer", value: "Dream Music Temple")
-                    LabeledContent("Factory presets", value: "DMT CYMATICS")
                     LabeledContent("Version", value: version)
                     LabeledContent("Format", value: format)
+                    LabeledContent("Developer", value: "Dream Music Temple")
+                    LabeledContent("Sound design and presets", value: "DMT Cymatics")
                 }
+
+                Section {
+                    AboutLink(title: "Email", value: "DMTcymatics@humanoid.net",
+                              url: URL(string: "mailto:DMTcymatics@humanoid.net?subject=Vektur%20Vocal"), canOpen: !isPlugin)
+                    AboutLink(title: "Website", value: "dreammusictemple.github.io/vektur-vocal.html",
+                              url: URL(string: "https://dreammusictemple.github.io/vektur-vocal.html"), canOpen: !isPlugin)
+                    AboutLink(title: "Privacy Policy", value: "dreammusictemple.github.io/privacy.html",
+                              url: URL(string: "https://dreammusictemple.github.io/privacy.html"), canOpen: !isPlugin)
+                } header: {
+                    Text("Contact & support")
+                } footer: {
+                    Text("Bug reports are easiest to fix if you include your device, iOS version, host app and the preset you were using.")
+                }
+
+                Section("Privacy") {
+                    Text("Vektur Vocal collects no data. No accounts, no ads, no tracking, and it works fully offline. Audio is processed on your device only.")
+                    Text("The microphone is used only when you switch on Live input, and the front camera only when you switch on Follow face. Camera images and face data are processed on your device and are never recorded, stored or sent anywhere.")
+                }
+                .font(.system(size: 13))
             }
             .navigationTitle("Settings")
             .toolbar {
@@ -203,4 +227,38 @@ private struct ThemeSwatch: View {
         .accessibilityHidden(true)
     }
     private func dot(_ c: Color) -> some View { Circle().fill(c).frame(width: 7, height: 7) }
+}
+
+/// A contact or web link. Plug-ins cannot open links from inside a host, so there the row offers Copy instead.
+private struct AboutLink: View {
+    let title: String
+    let value: String
+    let url: URL?
+    let canOpen: Bool
+    @State private var copied = false
+
+    var body: some View {
+        if canOpen, let url {
+            Link(destination: url) {
+                LabeledContent(title) { Text(value).lineLimit(1).truncationMode(.middle) }
+            }
+            .accessibilityHint("Opens \(value)")
+        } else {
+            LabeledContent(title) {
+                HStack(spacing: 8) {
+                    Text(value).lineLimit(1).truncationMode(.middle).textSelection(.enabled)
+                    Button(copied ? "Copied" : "Copy") {
+                        #if os(iOS)
+                        UIPasteboard.general.string = value
+                        #else
+                        NSPasteboard.general.clearContents()
+                        NSPasteboard.general.setString(value, forType: .string)
+                        #endif
+                        copied = true
+                    }
+                    .buttonStyle(.borderless)
+                }
+            }
+        }
+    }
 }

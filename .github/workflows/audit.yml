@@ -1,0 +1,131 @@
+name: Audit
+
+# Builds and tests on a GitHub Mac: device builds of the app and the plug-in (warnings collected), engine tests
+# under Address, Undefined Behaviour and Thread Sanitizers, unit and interface tests in iPhone and iPad simulators
+# with screenshots, memory and CPU sampling. Results are published to the ci-results branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit]
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          mkdir -p results
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          {
+            echo "Selected: $X"; echo; echo "Installed:"; ls -d /Applications/Xcode*.app; echo
+            xcodebuild -version; echo; xcodebuild -showsdks; echo
+            xcrun simctl list runtimes; echo; sw_vers
+          } > results/toolchain.txt 2>&1
+          brew install xcodegen >/dev/null 2>&1
+          cd VekturVocal && xcodegen generate > ../results/xcodegen.txt 2>&1
+
+      - name: Engine tests with sanitizers
+        continue-on-error: true
+        run: |
+          cd VekturVocal/Tests
+          R=$GITHUB_WORKSPACE/results
+          clang++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -Wall -Wextra \
+            -I../DSP render_test.cpp ../DSP/VVEngine.cpp ../DSP/VVParams.cpp -o /tmp/render_asan > $R/engine_asan_build.txt 2>&1
+          mkdir -p /tmp/wav && (cd /tmp/wav && /tmp/render_asan) > $R/engine_asan_ubsan.txt 2>&1; echo "exit=$?" >> $R/engine_asan_ubsan.txt
+          clang++ -std=c++17 -O1 -g -fsanitize=thread -Wall -Wextra \
+            -I../DSP thread_stress_test.cpp ../DSP/VVEngine.cpp ../DSP/VVParams.cpp -o /tmp/thread_tsan > $R/engine_tsan_build.txt 2>&1
+          /tmp/thread_tsan 20 > $R/engine_tsan.txt 2>&1; echo "exit=$?" >> $R/engine_tsan.txt
+          clang++ -std=c++17 -O2 -I../DSP render_test.cpp ../DSP/VVEngine.cpp ../DSP/VVParams.cpp -o /tmp/render_o2
+          (cd /tmp/wav && /tmp/render_o2) > $R/engine_speed.txt 2>&1
+
+      - name: Device builds (Release) - app with plug-in, and plug-in alone
+        run: |
+          R=$GITHUB_WORKSPACE/results
+          for S in VekturVocal_iOS VekturVocalAU_iOS; do
+            xcodebuild clean build -project VekturVocal/VekturVocal.xcodeproj -scheme $S -configuration Release \
+              -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO > $R/build_$S.log 2>&1
+            echo "$S exit=$?" >> $R/build_summary.txt
+          done
+          cat $R/build_*.log | grep -E ': (warning|error):' | sed "s|$GITHUB_WORKSPACE/||" | sort -u > $R/warnings.txt || true
+          wc -l < $R/warnings.txt >> $R/build_summary.txt
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -path '*Release-iphoneos/Vektur Vocal.app' -maxdepth 6 | head -1)
+          if [ -n "$APP" ]; then
+            { echo "== app Info.plist"; plutil -p "$APP/Info.plist"; echo "== plug-in Info.plist"; plutil -p "$APP/PlugIns/VekturVocalAU.appex/Info.plist";
+              echo "== bundle"; find "$APP" -maxdepth 2 | sed "s|$APP||"; du -sh "$APP"; } > $R/bundle.txt 2>&1
+          fi
+
+      - name: Pick simulators
+        run: |
+          python3 - <<'PY' > sims.env
+          import json, subprocess, re
+          d = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))["devices"]
+          def ver(rt):
+              m = re.search(r"iOS-(\d+)-(\d+)", rt); return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+          rts = sorted([r for r in d if "iOS" in r], key=ver, reverse=True)
+          def pick(prefs, runtimes):
+              for rt in runtimes:
+                  for p in prefs:
+                      for dev in d[rt]:
+                          if dev["name"].startswith(p): return dev["udid"], dev["name"], rt.split(".")[-1]
+              return None
+          newest = rts[:1]
+          big   = pick(["iPhone 17 Pro Max", "iPhone 16 Pro Max", "iPhone 17 Pro", "iPhone 16 Pro", "iPhone"], newest)
+          small = pick(["iPhone SE", "iPhone 16e", "iPhone 17e", "iPhone 13 mini", "iPhone 16", "iPhone 17"], newest)
+          ipad  = pick(["iPad Pro 13", "iPad Pro (12.9", "iPad Air 13", "iPad Pro", "iPad"], newest)
+          older = pick(["iPhone"], rts[1:]) if len(rts) > 1 else None
+          for k, v in [("BIG", big), ("SMALL", small), ("IPAD", ipad), ("OLDER", older)]:
+              if v: print(f'{k}_ID={v[0]}\n{k}_NAME="{v[1]} ({v[2]})"')
+          PY
+          cat sims.env | tee results/simulators.txt
+
+      - name: Unit and interface tests
+        continue-on-error: true
+        run: |
+          set -a; . ./sims.env; set +a
+          R=$GITHUB_WORKSPACE/results
+          # sample memory and CPU of every simulator copy of the app while the tests run
+          ( while true; do date +%s; ps -Ao pid,rss,pcpu,etime,args | grep '[V]ektur Vocal.app/Vektur Vocal' | sed -E 's|/Users/.*/Devices/([0-9A-F-]{8}).*|\1|'; sleep 2; done ) > $R/ps_samples.txt 2>&1 &
+          SAMPLER=$!
+          DESTS="-destination id=$BIG_ID -destination id=$IPAD_ID"
+          [ -n "$SMALL_ID" ] && [ "$SMALL_ID" != "$BIG_ID" ] && DESTS="$DESTS -destination id=$SMALL_ID"
+          [ -n "$OLDER_ID" ] && DESTS="$DESTS -destination id=$OLDER_ID"
+          xcodebuild test -project VekturVocal/VekturVocal.xcodeproj -scheme VekturVocal_iOS $DESTS \
+            -resultBundlePath /tmp/tests.xcresult -parallel-testing-enabled NO > $R/tests.log 2>&1
+          echo "exit=$?" > $R/tests_exit.txt
+          kill $SAMPLER || true
+          grep -E "Test Case .*(passed|failed)|error:|RENDER_SPEED|UI_STRESS|Executed|TEST (SUCCEEDED|FAILED)|Testing failed|Test session results" $R/tests.log | sed "s|$GITHUB_WORKSPACE/||" > $R/tests_summary.txt || true
+
+      - name: Export results
+        if: always()
+        run: |
+          R=$GITHUB_WORKSPACE/results
+          if [ -d /tmp/tests.xcresult ]; then
+            xcrun xcresulttool get test-results summary --path /tmp/tests.xcresult > $R/xcresult_summary.json 2>&1 || true
+            xcrun xcresulttool get test-results tests --path /tmp/tests.xcresult > $R/xcresult_tests.json 2>&1 || true
+            mkdir -p /tmp/att && xcrun xcresulttool export attachments --path /tmp/tests.xcresult --output-path /tmp/att > /dev/null 2>&1 || true
+            mkdir -p $R/screens
+            [ -f /tmp/att/manifest.json ] && cp /tmp/att/manifest.json $R/screens/
+            for f in /tmp/att/*; do
+              case "$f" in *.png|*.jpg|*.jpeg|*.heic) sips -s format jpeg -s formatOptions 70 -Z 1100 "$f" --out "$R/screens/$(basename "${f%.*}").jpg" > /dev/null 2>&1 ;; esac
+            done
+          fi
+          # crash reports from the simulators
+          mkdir -p $R/crashes
+          find ~/Library/Logs/DiagnosticReports -newer sims.env \( -name '*Vektur*' -o -name '*VekturVocal*' \) -exec cp {} $R/crashes/ \; 2>/dev/null || true
+
+      - name: Publish to ci-results branch
+        if: always()
+        run: |
+          cd results
+          echo "$GITHUB_SHA" > commit.txt
+          git init -q && git checkout -q -b ci-results
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Audit results for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-results

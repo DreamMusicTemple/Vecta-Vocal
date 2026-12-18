@@ -74,10 +74,52 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES
 
+
+  # Tests (iOS Simulator)
+  VekturVocalTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/UnitTests
+    dependencies:
+      - target: VekturVocal_iOS
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.vektur.vocal.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Vektur Vocal.app/Vektur Vocal"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        ENABLE_HARDENED_RUNTIME: NO
+  VekturVocalUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/UITests
+    dependencies:
+      - target: VekturVocal_iOS
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.vektur.vocal.uitests
+        TEST_TARGET_NAME: VekturVocal_iOS
+        SWIFT_OBJC_BRIDGING_HEADER: ""
+        ENABLE_HARDENED_RUNTIME: NO
+
 schemes:
   VekturVocal_iOS:
     build:
       targets:
         VekturVocal_iOS: all
+        VekturVocalTests: [test]
+        VekturVocalUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - VekturVocalTests
+        - VekturVocalUITests
     archive:
       config: Release
+  VekturVocalAU_iOS:
+    build:
+      targets:
+        VekturVocalAU_iOS: all
