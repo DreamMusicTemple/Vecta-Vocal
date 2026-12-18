@@ -1,0 +1,386 @@
+[
+  {
+    "title": "1. Welcome",
+    "sections": [
+      {
+        "title": "What Vektur Vocal is",
+        "body": "Vektur Vocal is a vocal synthesiser by Dream Music Temple. It sings vowel sounds from four layers, each using its own kind of vocal synthesis, sings or speaks words you type (with twelve male, female, child and robot voices, a piano roll and launchable clips), and sends them through a studio chain of microphone and speaker models, dynamics, an equaliser and creative effects that you can put in any order. An advanced arpeggiator and a Vectors pad that blends the four layers (with a tempo-synced movement recorder) are built in, and six interface designs are available in Settings.\n\nIt comes in three forms, all installed together:\n• The Vektur Vocal app, which plays on its own on iPhone, iPad and Mac.\n• Vektur Vocal, an Audio Unit (AUv3) instrument for hosts such as Logic Pro, GarageBand, AUM, Cubasis and Loopy Pro.\n• Vektur Vocal FX, an Audio Unit (AUv3) music effect. It takes audio from a track, passes it through the studio chain, and lets Vocoder layers sing with that audio while you play notes."
+      },
+      {
+        "title": "Quick start",
+        "body": "1. Press a key on the on-screen keyboard, or play a MIDI keyboard.\n2. Step through sounds with the arrows either side of the preset name. Tap the name to open the preset browser.\n3. On the Voice page, drag the dot on the vowel pad to change the vowel.\n4. Turn any knob by dragging up or down on it. Double tap a knob to return it to its default. On a Mac you can also use the scroll wheel; with VoiceOver, swipe up or down."
+      },
+      {
+        "title": "The screen",
+        "body": "The top bar holds the name, the preset selector, the eight page tabs (Layers, Voice, Sing, Chords, Vectors, Mod, Studio, FX), the Hide keys button, the voice counter and the Settings button (gear). Hide keys hides the performance strip and keyboard to give the pages more room; press Show keys to bring them back.\n\nBelow the pages is the performance strip: pitch bend wheel, mod wheel, Latch, the per-layer bend switches, octave buttons and the keyboard. The keyboard button in the top bar shows or hides the strip.\n\nEvery page reflows to fit the window, from an iPhone held upright to a full Mac screen or a narrow window in a host."
+      }
+    ]
+  },
+  {
+    "title": "2. Playing",
+    "sections": [
+      {
+        "title": "Keyboard",
+        "body": "Touch or click a key to play it. Slide across the keys to play a run. Playing lower on a key plays louder.\n\nThe − and + buttons move the keyboard down or up an octave; the note name between them shows the lowest C.\n\nThe keys show the current scale: keys in the scale carry a blue strip and the key note a pink strip. When Scale lock is set to Block, keys outside the scale are shaded with lines because they will not play."
+      },
+      {
+        "title": "Latch",
+        "body": "With Latch on, notes keep sounding after you let go. Play a new chord and it replaces the held one. Switch Latch off to release everything you are no longer holding. Latch also works with notes from a MIDI controller or a host track."
+      },
+      {
+        "title": "Pitch bend wheel",
+        "body": "Drag the Bend wheel up or down to bend the pitch; it springs back to the centre when you let go. The bend range is set by Bend on the Voice page (0 to 48 semitones).\n\nThe four small switches L1 to L4 under Latch choose which layers follow the wheel. For example, bend only layer 1 while layer 2 holds the original note. The same switch appears as Pitch bend in each layer's Pitch panel."
+      },
+      {
+        "title": "Mod wheel",
+        "body": "The Mod wheel adds vibrato on top of the vibrato depth set on the Voice page. It stays where you leave it."
+      }
+    ]
+  },
+  {
+    "title": "3. Layers page",
+    "sections": [
+      {
+        "title": "Layer mixer",
+        "body": "The four cards at the top are the layers. Each has an engine selector, an On switch and a Level knob. Tap the coloured tag (L1 to L4) or the card to edit that layer below. Each layer keeps its own colour on every page.\n\nEvery note you play sounds on every layer that is switched on, so four layers cost four times the processing of one."
+      },
+      {
+        "title": "Engines",
+        "body": "• Formant: a glottal source through five vowel filters. Clear, light on the processor, the best starting point.\n• Articulatory: a physical model of the vocal tract as a tube whose shape follows the vowel pad. The most natural and the heaviest on the processor.\n• FOF Grain: short pulses ring a bank of formant resonators, the classic synthetic choir.\n• Vocoder: a saw or pulse carrier through a filter bank. Its voice comes from the vowel model, or from audio input (see Vocoder voice from)."
+      },
+      {
+        "title": "Shaping",
+        "body": "Formant moves the vowel colour up or down without changing the note (±12 semitones).\nThroat sets the size of the singer, from a child (0.5) to a giant (2.5).\nBreath adds air and aspiration.\nTense moves from a soft, dark voice to a pressed, bright one. Velocity and pressure also add tension.\nNasal adds a nasal resonance.\n\nThe two shape knobs change with the engine:\n• Formant: Resonance (how sharp the formants are) and Presence (energy in the upper formants).\n• Articulatory: Tongue (0 is a relaxed tube, 1 exaggerates the vowel shape) and Lip round.\n• FOF Grain: Skirt (softness of each pulse) and Grain decay.\n• Vocoder: Bands (6 to 24 filters) and Carrier (saw, then pulse, then added noise for consonant-like hiss).\n\nVocoder voice from (Vocoder engine only): Vowel model uses the vowel pad; Audio input uses the sound coming into Vektur Vocal FX, or Live input in the app; with no incoming audio it falls back to the vowel model. The keys still choose the notes."
+      },
+      {
+        "title": "Tone and envelope",
+        "body": "Low cut and High cut filter the layer before it is mixed. Drive adds saturation. Pan places the layer left or right. Spread fans successive notes across the stereo field.\n\nAttack, Decay, Sustain and Release shape the loudness of each note from key press to after release."
+      },
+      {
+        "title": "Autotune",
+        "body": "Each layer has its own Autotune switch. It pulls the pitch to the nearest note of the key and scale (set on the Voice page and shared by all layers).\nSpeed is how quickly it corrects: 0 ms gives the hard, stepped effect, especially with glide or pitch bend; 50 to 150 ms sounds natural.\nHumanise adds the small pitch drift of a real singer. With Autotune on, that drift is corrected at the chosen speed."
+      },
+      {
+        "title": "Pitch",
+        "body": "Octave, Semitone and Fine transpose the layer. Pitch bend switches whether this layer follows the bend wheel and MIDI pitch bend."
+      },
+      {
+        "title": "Extra voices",
+        "body": "Each layer has two voices above (Up 1, Up 2) and two below (Down 1, Down 2), sung by the same engine.\nOct and 5th set the interval to an octave or a fifth; press again for two octaves or an octave and a fifth. The interval knob sets any distance from 0 to 36 semitones. Fine detunes in cents for a thicker sound. Level sets the volume.\nWith Autotune on, the extra voices also snap to the scale, so they follow the key instead of staying strictly parallel."
+      },
+      {
+        "title": "Key zones",
+        "body": "On the Layers page, Key zones lets each layer play only a range of keys, to split the keyboard: a bass voice on the left hand and a choir on the right, or four layers each with an octave. Switch Key zones on, then drag the ends of a layer's bar (or its middle to move it), or use Lowest key and Highest key. Full range, Split at C4 and Four zones set common splits. Zones are saved with the preset."
+      },
+      {
+        "title": "Pro vocoder",
+        "body": "When a layer's engine is Vocoder, its vocoder panel appears. Voice from: the vowel model or the audio input. Bands: Shape A, or 8, 12, 16, 20 or 24. Carrier: Shape B (a blend of saw, pulse and noise), Saw, Pulse, Supersaw (seven detuned saws) or Noise (whispering). Attack and Release: how fast the bands follow the voice. Band width: narrow bands ring, wide ones blend. Formant: moves the voice up or down without changing the notes. Sibilance: adds back S and T sounds. Emphasis: lifts the upper bands for clarity. Freeze: holds the spectrum each note starts with."
+      }
+    ]
+  },
+  {
+    "title": "4. Voice page",
+    "sections": [
+      {
+        "title": "Vowel pad",
+        "body": "Choose a layer with L1 to L4, then drag the dot. Left to right moves the tongue from front to back; top to bottom opens the mouth. I, E, A, O and U mark where those vowels sit, and the space between them blends smoothly. Each layer keeps its own vowel.\n\nFollow face (iPhone and iPad app only) lets this layer take its vowel from your mouth while face control runs."
+      },
+      {
+        "title": "Performance",
+        "body": "Glide slides between notes. Vibrato has Rate, Depth and Delay (how long after the note starts the vibrato fades in). Bend sets the pitch bend range. Mono legato plays one note at a time and glides between overlapping notes."
+      },
+      {
+        "title": "Arpeggiator",
+        "body": "Switch Arp on and hold some notes: the arpeggiator plays them one at a time, in time with the host's tempo (or the Tempo control when there is no host).\n\nMode sets the order: Up, Down, Up-Down, Down-Up, Up-Down Repeat (the top and bottom notes play twice), As Played (the order you pressed the keys), Random, Random Walk (moves one note up or down at random), Converge (outside notes first, moving inwards), Diverge (middle first, moving outwards), Thumb (the lowest note between every other note), Pinky (the highest note between every other note) and Chord (all held notes together).\n\nRate sets the note length, from whole notes to 1/32, including dotted (D) and triplet (T) values. Octaves spreads the pattern over 1 to 4 octaves, and Octave dir sets whether it climbs Up, Down, Up-Down or jumps to a Random octave on each note.\n\nGate is how long each note sounds, as a share of the step (over 100% the notes overlap). Swing delays every second step. Accent sets how much louder Accent steps are, and how much quieter the others.\n\nPattern: the 16 step buttons cycle On, Accent and Rest. Steps sets how many of them are used, so a pattern of 3, 5 or 7 steps drifts against the bar. The notes keep moving through the order on every played step.\n\nChance is the probability that a step plays at all. Repeat plays each note 1 to 4 times before moving on. Ratchet splits a step into 2 to 4 quick repeats, and Ratch % is how often that happens. Humanise moves notes slightly in time and level.\n\nLatch keeps the arpeggio running after you let go; the next chord you play replaces it. Scale lock still applies to the keys you hold. Everything is saved with the preset."
+      },
+      {
+        "title": "Key and scale",
+        "body": "Key and Scale set the musical scale used by Autotune, the extra voices, Scale lock and the keyboard display.\n\nThere are 46 scales: modes (Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian), melodic and harmonic minors and majors, pentatonics and blues, jazz scales (Lydian Dominant, Altered, Bebop, the two diminished scales, Whole Tone, Augmented), scales from around the world (Phrygian Dominant, Double Harmonic, Hungarian, Neapolitan, Persian, Enigmatic, Romanian, Spanish 8-Tone, Hirajoshi, In Sen, Iwato, Kumoi, Yo, Ryukyu, Pelog, Egyptian, Chinese), and simple sets (Major Triad, Minor Triad, Fifths Only).\n\nThe strip of twelve notes shows which notes belong to the scale, with the key note in pink.\n\nScale lock:\n• Off: every key plays.\n• Block: keys outside the scale do nothing. On the keyboard they are shaded.\n• Snap: keys outside the scale play the nearest scale note instead.\nScale lock applies to the on-screen keyboard, MIDI controllers and host tracks alike. A note always stops correctly, even if you change the scale while holding it."
+      },
+      {
+        "title": "Vowel sequence",
+        "body": "Type vowels (A E I O U) and switch Sequence on. Each new note sings the next vowel, up to 32 steps. The sequence restarts after two seconds of silence and is saved with the preset."
+      },
+      {
+        "title": "Face control",
+        "body": "Available in the iPhone and iPad app on devices with a TrueDepth (Face ID) camera. Press Start face control and allow camera access.\nOpening your jaw opens the vowel; puckering moves it toward O and U; smiling moves it toward E and I; raising your brows adds vibrato; tilting your head bends the pitch (on layers whose Pitch bend switch is on).\nOnly layers with Follow face switched on respond. The camera image is processed on the device, is never recorded and never leaves it. Face control stops automatically if the app goes to the background or the camera is interrupted; press Start again when you return."
+      }
+    ]
+  },
+  {
+    "title": "5. Sing page",
+    "sections": [
+      {
+        "title": "What it does",
+        "body": "The Sing page turns typed words into a singing or speaking voice. Type lyrics, and every note on the piano roll sings the next syllable. The Singer has twelve voices, from very human to fully robotic, and plays on top of the four layers, through the same studio chain and effects.\n\nThe Singer plays from clips (eight slots, each with its own lyrics and notes) and, if you choose, from the keyboard."
+      },
+      {
+        "title": "Typing lyrics",
+        "body": "Type words in the Lyrics box. Words are split into syllables automatically and shown underneath; touch and hold (or point at) a syllable to see its sounds.\n\n• Split a word yourself with hyphens: beau-ti-ful.\n• A lone - (or _) holds the last vowel over another note, so one syllable can slide across several pitches (a melisma): fly - - high.\n• Spell sounds exactly in square brackets with ARPAbet sounds, a hyphen between syllables: [HH AH - L OW]. Vowels: AA AE AH AO AW AY EH ER EY IH IY OW OY UH UW AX. Consonants: B CH D DH F G HH JH K L M N NG P R S SH T TH V W Y Z ZH.\n• Commas, full stops, question and exclamation marks shape spoken phrases: they pause, and a question rises.\n\nIf there are more notes than syllables, the lyrics start again from the top. With no lyrics, every note sings \"ah\"."
+      },
+      {
+        "title": "Speak it and One note per syllable",
+        "body": "Speak it writes notes for the whole text, timed and pitched like speech: the line falls across a phrase, stressed syllables lift, and punctuation pauses. Choose the speaking Pitch and Speed first. Monotone keeps one pitch with no glides, for robot announcements.\n\nOne note per syllable writes one note for every syllable on a single pitch, spaced evenly, so you can drag each note to the melody you want.\n\nBoth replace the notes of the selected clip and set its length to fit."
+      },
+      {
+        "title": "Voices",
+        "body": "Aria (female, soft), Nova (female, bright), Mira (female, breathy), Theo (male, warm), Orin (male, deep), Kai (male, tenor) and Pip (child) are human voices with a natural pulse, a little pitch drift, a scoop into each note and breath.\n\nUnit-7 and Unit-9 are robots: a buzzing source, exact pitch, no drift. Centurion is a heavy metallic robot with ring modulation, a metal comb resonance and an octave-down double. Vox Box is a vocoder-style voice with sample-rate grit. Whisper has no pitch at all, only breath.\n\nAny voice can be pushed further with the Robot knob."
+      },
+      {
+        "title": "Singer controls",
+        "body": "Level: the Singer's volume. Choir: adds up to three more singers, slightly detuned and delayed, with different throat sizes, spread across the stereo field (above half, one sings an octave down). Formant: makes the throat smaller (up) or larger (down) without changing the pitch. Breath: adds air. Robot: blends towards a buzzing source and adds ring modulation, a comb and grit. Humanise: the scoop into notes and the slow pitch drift. Consonants: makes consonants shorter or longer. Pan: places the lead singer.\n\nGlide time: how long a glide note takes to slide from the note before it. Vib rate, Vib depth and Vib delay: the vibrato speed, its full depth in cents, and how long a note holds before the vibrato fades in. Each note's own vibrato amount is a share of Vib depth; the mod wheel adds more to every note.\n\nAll Singer controls can be automated by the host, learned by MIDI controllers and modulated by the LFOs (touch and hold a dial)."
+      },
+      {
+        "title": "Piano roll",
+        "body": "The piano roll shows the selected clip. Each note sings one syllable, written on the note.\n\n• Tap empty space to add a note at the snap position, as long as the last note you sized.\n• Tap a note to select it; drag it to move it in time and pitch; drag its right edge to change its length.\n• Double-tap a note to delete it, or select notes and press Delete.\n• One finger on empty space scrolls.\n• Two fingers: move them together to pan; pinch to zoom. Spread them sideways to zoom time and up and down to zoom pitch.\n• On a Mac: scroll to move, pinch on the trackpad (or Command + scroll) to zoom time, Option + scroll to zoom pitch, arrow keys nudge the selected notes (Shift for octaves).\n\nSnap sets the grid (1/4 to 1/32, or Off). Fit shows the whole clip. Select all and Delete work on every note.\n\nUnder the roll: Glide in makes the selected notes slide from the note before them (shown as a dashed line). Vibrato sets their vibrato amount (shown as a wavy line). Velocity sets how strongly they are sung. With nothing selected, Glide in and Vibrato set what new notes get."
+      },
+      {
+        "title": "Clips",
+        "body": "There are eight clips. Tap a clip to edit it on the piano roll and in the Lyrics box; tap its ▶ to launch it. Only one clip plays at a time: launching another one replaces it. Stop clips stops singing.\n\nLaunch sets when a launched clip starts: Immediately, on the Next beat, or on the Next bar, so clips change in time with the music. A queued clip blinks until it starts.\n\nEach clip has a name, a length (1, 2, 4, 8 or 16 bars) and Loop. A clip that does not loop plays once and stops."
+      },
+      {
+        "title": "Keys sing lyrics",
+        "body": "With Keys sing lyrics set to Singer only or Singer + layers, every key you play (on screen, from MIDI, or from the arpeggiator) sings the next syllable of the selected clip's lyrics at that key's pitch. Play legato (press the next key before releasing the last) to glide between notes. Singer only silences the layers; Singer + layers plays both. Scale lock and the master frequency apply."
+      },
+      {
+        "title": "In a host: sync and saving",
+        "body": "In a host such as AUM, Cubasis, GarageBand, Logic Pro or any other AUv3 host, the clips follow the host's tempo. With Follow host on, clips play only while the host plays, and bar 1 of each clip lines up with the host's bars, so when you start, stop or move the playhead, the singing stays in time. A clip launched while the host is stopped starts as soon as it plays.\n\nEverything on the Sing page is saved with the host's project and restored when it reopens: all eight clips (lyrics, notes, glides, vibrato, names, lengths and Loop), the selected clip, and every Singer control. Presets save the clips too: loading a preset that has clips replaces your clips, and loading one without clips keeps the clips you have."
+      }
+    ]
+  },
+  {
+    "title": "6. Chords page",
+    "sections": [
+      {
+        "title": "Generating a progression",
+        "body": "Choose the Key and Scale (the same ones as the Voice page), a Length from 4 to 128 bars, and a Chord rhythm (one chord every two bars, one a bar, two a bar, or Mixed). Press Generate. The progression is written in phrases of four or eight bars that move the way songs do and come home at the end; longer lengths repeat sections with variations (A A' B A' and so on). Every Generate is new. Change the key or scale at any time and the chords follow.\n\nPlay starts the chords at the Start setting (immediately, next beat or next bar). With Follow host on in AUM, Cubasis, GarageBand or Logic, they start and stop with the host and stay lined up with its bars."
+      },
+      {
+        "title": "Feel",
+        "body": "Density: from plain triads through 7ths and 9ths to lush 11th and 13th chords built from the scale. Humanise: small timing differences, with the notes rolled from the bottom up. Naturalise: varies how hard each note is played. Legato smoother: lets notes ring into the next chord and holds the notes two chords share, so the changes blend. Octave moves every chord; Bass note adds the root an octave below. All of them work live and can be automated, learned and modulated."
+      },
+      {
+        "title": "Editing a chord",
+        "body": "Tap a chord in the progression. Chord: the scale degree it is built on (each choice shows the chord it makes). Quality: built from the scale, or Major, Minor, Diminished, Augmented, Dominant 7th or Power. Suspension: Sus2 or Sus4 replaces the third. Extensions: Auto follows Density, or fix the chord as a triad, 7th, 9th, 11th or 13th. Inversion: Auto picks the smoothest move from the chord before. Key shift moves just this chord in semitones (a borrowed chord). Octave moves it up or down. Audition plays it; Re-roll picks a different chord; Split halves it; Merge with next joins it to the following chord; Reset chord undoes your changes."
+      },
+      {
+        "title": "Where the chords go",
+        "body": "The chords are played into the keys, so everything that follows the keyboard follows them: the layers, key zones, Latch, the arpeggiator (for rolling patterns), and Keys sing lyrics (each chord change sings the next syllable). Scale lock does not change generated chords, so borrowed chords keep their notes. The progression is saved with the preset and with the host's project."
+      }
+    ]
+  },
+  {
+    "title": "7. Vectors page",
+    "sections": [
+      {
+        "title": "Vector pad",
+        "body": "The Vectors page blends the four layers with one finger. Switch Vectors on, then drag across the square pad. Each corner is one layer: L1 top left, L2 top right, L3 bottom left and L4 bottom right. In the centre all four are mixed evenly; at a corner only that layer sounds. The blend keeps the overall loudness steady as you move.\n\nThe ring shows your finger, and the lit dot shows the position the sound is using (it follows a recording while one plays). The four bars under the pad show how much of each layer you hear. The pad only mixes layers that are switched on, at the levels set on the Layers page. Vector X and Vector Y are host-automatable parameters.\n\nWith Vectors off, all layers play at their normal levels."
+      },
+      {
+        "title": "Recording movement",
+        "body": "Choose a length (1, 4, 8 or 16 bars), press Record and move the pad. When the host is playing, recording waits for the next bar line (the button shows Armed) and then starts; in the standalone app it starts straight away. It stops by itself at the end of the chosen length and the movement starts looping, in time with the tempo. The recorded path is drawn on the pad.\n\nWhile the loop plays, moving the pad does not change the sound. Press Stop to play the pad by hand again, and Play to start the loop again. Clear deletes the recording. Pressing Record while armed or recording cancels it.\n\nThe loop is saved with presets and with host projects. Vector Quartet and Rotary Gospel in DMT CYMATICS come with recorded loops."
+      },
+      {
+        "title": "Tips",
+        "body": "Give each corner a different engine and vowel for the biggest movement, for example Formant on Ah, Articulatory on U, FOF on I and a vocoder an octave down. Set long attack and release times so changes stay smooth. A 16-bar loop at a slow tempo makes an evolving pad; a 1-bar loop at a fast tempo makes a rhythmic vowel pulse."
+      }
+    ]
+  },
+  {
+    "title": "8. Mod page",
+    "sections": [
+      {
+        "title": "The six LFOs",
+        "body": "The Mod page holds six LFOs (low-frequency oscillators): slow, repeating movements you can send to almost any dial. Each LFO does nothing until you connect it to a control (see Modulation sources).\n\nShape: Sine, Triangle, Saw Up, Saw Down, Square, Pulse, Noise (smooth random movement), Sample & Hold (a new random step every cycle) and Custom (a shape you draw).\n\nRate sets the speed in hertz (cycles per second). The starting rates are LFO 1 0.25 Hz, LFO 2 0.5 Hz, LFO 3 2 Hz, LFO 4 6 Hz, LFO 5 1 Hz and LFO 6 3 Hz.\n\nTempo sync: switch it on and choose a Sync rate instead, from 32/1 (one cycle every 32 bars) through 16/1, 8/1, 4/1, 2/1 and 1/1 down to 1/32, including dotted (D) and triplet (T) values. In a host the LFO locks to the host's bars and beats while the transport plays; otherwise it follows the Tempo control.\n\nPhase moves the starting point of the cycle.\n\nRetrig restarts the LFO from the beginning of its cycle every time a new note starts. Without it the LFO runs freely.\n\nHold plays a single cycle and then stays at the end value, like an extra envelope. Use it with Retrig so every note gets its own cycle.\n\nThe moving dot at the right of each picture shows the LFO's output right now."
+      },
+      {
+        "title": "Drawing a custom LFO",
+        "body": "Choose Custom as the shape and the picture becomes an editor:\n• Tap an empty spot to add a point (up to 32).\n• Drag a point to move it. The first and last points stay at the start and end of the cycle; drag them up or down.\n• Each curve between two points has a small diamond: drag it up or down to bend that curve (it is the control point of a bezier curve).\n• Double tap a point to remove it.\n• Reset shape returns to the starting shape.\nEach LFO keeps its own drawing, and it is saved with presets and host projects. For a loop without a click, end at the same height you started."
+      },
+      {
+        "title": "Modulation sources",
+        "body": "Press and hold any dial for half a second (without turning it) to open its source menu. Sources are grouped in a tree:\n• LFOs: LFO 1 to LFO 6.\n• Performance: Mod wheel, Aftertouch (channel or polyphonic pressure), Pitch bend, Velocity and Note (how high the key is), all from the last note played.\n• Vectors: the X and Y position of the Vectors pad.\n• Random: a new random value for every note.\nTap a source to add it to the dial; tap it again to remove it. A slider appears for each added source to set its amount. The dial then shows a coloured ring: the range its sources can move it through.\n\nAll the voice dials can be modulated (Shaping, Tone, Envelope, Pitch, Autotune, Extra voices, Performance), and so can the LFOs' own dials and the studio and effect dials. The vector pad's X and Y can be modulated from the Wire List. Switches and menus cannot.\n\nOn a Mac with a mouse you can also right-click a dial in the web version. With VoiceOver, use the Modulation sources action."
+      },
+      {
+        "title": "Wire List",
+        "body": "The Wire List at the bottom of the Mod page shows every connection (wire) as source → destination.\n• Change a wire's source with its source menu.\n• Amount runs from −100% to +100% of the destination dial's full range. Negative amounts move it the other way.\n• Remove deletes a wire. Remove all deletes every wire.\n• Add wire connects any source to any dial without leaving the page.\nSeveral wires on one dial add together. LFOs, pitch bend and Random swing both ways around the dial's position; the mod wheel, aftertouch, velocity and the vector axes push one way only. Up to 64 wires are saved with each preset."
+      }
+    ]
+  },
+  {
+    "title": "9. Studio page",
+    "sections": [
+      {
+        "title": "Equaliser and spectrum",
+        "body": "The blue shape is the live output spectrum and the pink line is the equaliser curve. Drag a numbered handle left and right for frequency and up and down for gain, or use the knobs below.\nBand 1 is a low cut (Q sets its slope), bands 2 to 5 are bells, band 6 is a high shelf. The EQ switch bypasses all six bands."
+      },
+      {
+        "title": "Microphone model",
+        "body": "Colours the signal like a microphone. Tube Condenser is warm with an airy top. Ribbon is dark and smooth. Broadcast Dynamic is tight and forward. FET Condenser is clean with a slight lift. Old Telephone is a narrow, distorted band. Classic Dynamic is the stage microphone sound with a presence peak. Small Condenser is bright and detailed. Vintage Crystal is thin with a fuzzy edge. Walkie-Talkie is a squashed radio band. Contact Piezo is hard and nasal. Tin Can rings with two sharp resonances. Lavalier is a clip-on microphone, slightly dull. Bullet is the harmonica microphone: mid-heavy and driven.\n\nProximity adds the bass lift of singing close to the microphone (on the models that have it). Drive adds the model's own saturation. Choose Off to bypass the microphone."
+      },
+      {
+        "title": "Speaker model",
+        "body": "Plays the voice back through a speaker or cabinet: Studio Monitor, Guitar Cab, Hi-Fi, Tube Radio, Old TV, Pocket Radio, Laptop Speaker, Megaphone, Smartphone, PA Horn, Bass Cabinet, Jukebox, Intercom and Rotary (a spinning horn that swirls the sound between left and right).\n\nDrive pushes the speaker into distortion. Mix blends the speaker with the direct sound, so you can add a little radio colour without losing the body of the voice. Choose Off to bypass it. The Speaker has its own place in the signal chain on the FX page: by default after the equaliser and before the effects."
+      },
+      {
+        "title": "De-esser",
+        "body": "Reduces harsh energy around Freq when it rises above Thresh. Range limits how far it can reduce. The GR meter shows the reduction as it happens."
+      },
+      {
+        "title": "Pop tamer",
+        "body": "Holds back sudden low-frequency thumps from note starts and plosive sounds. Cutoff sets what counts as low; Sens sets how readily it acts."
+      },
+      {
+        "title": "Audio input",
+        "body": "In the app, Live input plays your microphone or audio interface through the studio chain, and Vocoder layers set to Audio input sing with it. The first time, you are asked for microphone permission. Use headphones: if headphones are unplugged while Live input is on, it switches off to prevent feedback.\nIn Vektur Vocal FX, the audio comes from the host track.\nInput level sets how loud the input is in the mix. Turn it down to hear only the vocoder."
+      },
+      {
+        "title": "Output",
+        "body": "Level meters, Master volume, and the Limiter, which keeps peaks under full scale. The limiter always runs last, after the whole chain."
+      }
+    ]
+  },
+  {
+    "title": "10. FX page",
+    "sections": [
+      {
+        "title": "Signal chain",
+        "body": "The Signal chain panel lists the twelve processors in the order the sound passes through them. The default order is Microphone, Pop tamer, De-esser, Equaliser, Speaker, Chorus, Spectral, Granular, Glitch, Delay, Reverb and Haas. The four layers and any audio input enter at the start; the limiter is always last.\nEach module shows its On switch (the microphone is bypassed by choosing Off). Use the arrows to move a module earlier or later. Default order restores the original order. The order is saved with presets and with host projects.\nIdeas: Glitch after Delay cuts up the echoes; Granular before Reverb blurs the grains together; Chorus after Reverb widens the whole tail; the Equaliser last shapes everything."
+      },
+      {
+        "title": "Chorus",
+        "body": "A two-mode ensemble chorus in the style of classic bucket-brigade synth choruses. Mode I is slow and wide, II is faster, I + II is a fast shimmer. Mix sets how much chorus is added."
+      },
+      {
+        "title": "Spectral",
+        "body": "Works on the sound's frequency spectrum. Mode:\n• Blur smears the spectrum over time (Smear sets how long, up to 2 seconds).\n• Shift moves every partial up or down without changing speed (±24 semitones; the centre is no shift).\n• Robot fixes the phases for a metallic, monotone voice.\n• Whisper randomises the phases for a breathy, unpitched voice.\n• Gate keeps only the strongest partials (Threshold).\nFreeze holds the current spectrum, in any mode, until you switch it off. Mix blends the processed and original sound. While switched on, Spectral adds 21 ms of delay to the whole sound."
+      },
+      {
+        "title": "Granular",
+        "body": "Plays up to 32 short grains taken from the last three seconds of sound. Size is the grain length (10 to 500 ms), Density how many grains start each second, Pitch transposes every grain (±24 semitones), Spray scatters grains in time and across the stereo field, Reverse is the chance of a grain playing backwards, and Mix blends the cloud with the original."
+      },
+      {
+        "title": "Glitch",
+        "body": "On each beat division (Every: 1/4 to 1/32 note) a glitch may fire, with the probability set by Chance: a stutter repeat of the last slice, a reverse, a tape stop, or a rhythmic gate chop. Crush lowers the bit depth and sample rate. Glitch follows the host tempo; in the app it runs at 120 BPM."
+      },
+      {
+        "title": "Haas",
+        "body": "Delays the right channel by up to 40 ms (Width) so the sound spreads wide. Keep it under about 15 ms if the mix may be heard in mono."
+      },
+      {
+        "title": "Delay",
+        "body": "Tape wobbles and saturates. Ping-pong bounces between left and right. Bucket is dark and gritty. Formant passes each echo through a moving vowel. Set Sync to a note value to follow the host tempo, or leave it on Free and use Time. Feedback sets how many repeats; Tone darkens them."
+      },
+      {
+        "title": "Reverb",
+        "body": "Plate, Chamber, Hall, Spring, Shimmer (adds an octave above the tail) and Cathedral. Pre-delay separates the voice from the tail, Decay is its length, Size the room, and Damping darkens it."
+      }
+    ]
+  },
+  {
+    "title": "11. Presets",
+    "sections": [
+      {
+        "title": "Banks",
+        "body": "Tap the preset name to open the browser. User Artist holds your own presets; DMT CYMATICS holds the 61 factory presets. Use the arrows beside the name to step through the current bank."
+      },
+      {
+        "title": "Saving and editing",
+        "body": "• Load plays the selected preset.\n• Save current sound as new stores everything in User Artist under the name and notes you typed.\n• Save name and notes renames a preset and stores its notes without changing its sound.\n• Overwrite with current sound replaces the selected preset's settings with what you hear now.\n• Copy to User Artist makes an editable copy of any preset.\n• Delete removes a user preset. Restore original undoes your changes to a DMT CYMATICS preset.\nA preset stores every control on every page, the vowel sequence, the signal chain order, the name and the notes.\n• Export saves the selected preset as a .vvpreset file you can keep, send or share.\n• Import preset adds one or more .vvpreset files to User Artist. It also reads bank files exported from the web version.\nA preset stores every dial, the vowel sequence, the signal chain order, any recorded vector movement, the modulation wires and the hand-drawn LFO shapes."
+      },
+      {
+        "title": "In a host",
+        "body": "Hosts save the complete state with your project, including the chain order, quality and polyphony, so the project sounds the same when reopened. The factory presets also appear in the host's own preset menu, and hosts that support user presets can save them there too.\nOn iPhone and iPad, the app and the plug-ins share one User Artist library. On the Mac they keep separate libraries."
+      },
+      {
+        "title": "What presets save",
+        "body": "A preset saves everything about the sound: every parameter (including master frequency, polyphony, key zones and all vocoder and chord settings), the vowel sequence, the studio chain order, the vector recording, modulation wires and LFO shapes, the Sing clips, the chord progression and the learned MIDI controllers. Only the interface design and the quality setting (and display choices such as the spectrum and keyboard) stay the same for every preset.\n\nInit (at the top of the preset browser) starts from a blank sound: every setting at its default, with no clips, chords, modulation, vector loop or learned controllers."
+      }
+    ]
+  },
+  {
+    "title": "12. Settings",
+    "sections": [
+      {
+        "title": "Sound quality",
+        "body": "Quality sets how often pitch, vowel shape and filters are recalculated: every 64 samples on Eco, 32 on Standard, 16 on High and 8 on Ultra. Higher settings make fast vowel and pitch movement smoother. Eco also runs the Articulatory engine at the host sample rate instead of twice the rate, roughly halving its processor use.\nPolyphony sets how many notes can sound at once, from 1 to 16. When you play more, the oldest released note is reused first.\nIn a host, quality and polyphony are saved with the project."
+      },
+      {
+        "title": "Interface design",
+        "body": "Choose one of eight looks. Each has its own colours, panels and knobs; the sound is not affected.\n\n• Midnight Neon: the original dark design with cyan, magenta, lime and amber lights.\n• Metal Hardware: brushed gunmetal panels, chrome knobs and orange indicator lamps.\n• Green Nature: moss and bark colours with a faint landscape engraving in the background, wooden knobs and leaf-green lights.\n• Japanese Manga Robot: navy armour plating with manga battle pages blended into the panels, bold outlines, octagonal knobs with hazard rings, yellow and red signals.\n• Snow: a light design with frosted white panels, porcelain knobs and ice-blue lights.\n• Blue Print: an architectural blueprint sheet with a measuring grid, paper grain and controls drawn in white lines.\n• Alien Invasion: deep purple night, martian green and fire orange, with a comic-book invasion picture blended into the panels and chrome knobs.\n• Savanna Sunset: golden dusk colours, wooden knobs and a sunset landscape blended behind everything.\n\nThe four layer colours follow the design. The choice is remembered on the device; the app and each plug-in window keep their own.\n\nThe interface design and the quality setting are the only settings that stay the same for every preset."
+      },
+      {
+        "title": "Display",
+        "body": "Turn the spectrum analyser and the performance strip on or off."
+      },
+      {
+        "title": "MIDI",
+        "body": "Vektur Vocal responds to notes and velocity on every channel; pitch bend per channel; the mod wheel (CC 1, vibrato); channel and poly pressure and CC 74 (brightness); the sustain pedal (CC 64); and All Notes Off (CC 120 and 123). Because bend and pressure are tracked per channel, MPE controllers work without extra setup.\nIn a host, every control is published as an automatable parameter. The app listens to every connected MIDI source, including USB, Bluetooth and network MIDI set up in the system."
+      },
+      {
+        "title": "Master frequency",
+        "body": "Sets the pitch every note is tuned from.\n• Standard 440 Hz: concert pitch, A above middle C = 440 Hz.\n• 432 Hz: A = 432 Hz, about a third of a semitone lower.\n• Special 528 Hz: C = 528 Hz, which puts A at 444 Hz, about a seventh of a semitone higher.\nAutotune, Scale lock and the extra voices follow the chosen reference. It is a setting rather than part of a preset, so changing presets does not change it. Saved with each preset and with the host's project."
+      },
+      {
+        "title": "MIDI Learn and Unlearn",
+        "body": "Control any dial, or the vector pad, from a knob or fader on your MIDI controller.\n\nMIDI Learn: in Settings › MIDI, press MIDI Learn. A banner appears and every learnable control is outlined. Touch a dial, then move a knob or fader on your controller: that controller now moves the dial, and the dial shows its number (for example CC21). Touch another dial to learn the next one. The vector pad learns two controllers: touch it, move one controller for X, then another for Y. Press Done when you have finished.\n\nMIDI Unlearn: press MIDI Unlearn, then touch a control to remove its controller. The MIDI section also lists every learned controller, with a button to remove each one or clear them all.\n\nLearned controllers work on every MIDI channel and take over that controller number's usual job (for example, learning CC 1 replaces its vibrato). Controllers 120 to 127 (channel mode messages) cannot be learned. Learned controllers are saved with host projects and saved with each preset."
+      }
+    ]
+  },
+  {
+    "title": "13. Using the plug-ins",
+    "sections": [
+      {
+        "title": "Vektur Vocal (instrument)",
+        "body": "Load it on an instrument or MIDI track. It has no audio input. The interface resizes to whatever window the host gives it."
+      },
+      {
+        "title": "Vektur Vocal FX (effect)",
+        "body": "Load it on an audio track or as an insert. In Logic Pro it appears under Audio Units › Dream Music Temple; in AUM, Cubasis and Loopy Pro under effects. Route MIDI to it from a keyboard or a MIDI track to play the layers.\nWith no notes playing, the track's audio passes through the studio chain, so it works as a vocal channel strip with creative effects. Set a Vocoder layer to Audio input to sing chords with the incoming audio; Live Vocoder in DMT CYMATICS is set up for this."
+      },
+      {
+        "title": "Tempo",
+        "body": "In a host, everything that keeps time follows the host: the arpeggiator, the vector recorder, the Sing page's clips, delay sync and Glitch. The arpeggiator and vector recordings line up with the host's beats and bars while the transport plays. The Tempo control shows \"Synced to host\" with the host's tempo.\n\nIn the standalone app there is no host, so Vektur Vocal keeps its own time at the Tempo control (40 to 300 BPM), found on the Voice, Vectors and FX pages. Tempo is saved with the preset."
+      },
+      {
+        "title": "Saved with your project",
+        "body": "Hosts such as AUM, Cubasis, GarageBand and Logic Pro save Vektur Vocal's whole state with the project and restore it when the project opens: every parameter, the vowel sequence, the studio chain order, the vector recording, modulation wires and custom LFO shapes, learned MIDI controllers, the master frequency, quality and polyphony, the preset name, and all eight Sing clips with their lyrics and notes. Nothing needs to be saved separately."
+      }
+    ]
+  },
+  {
+    "title": "14. Performance and troubleshooting",
+    "sections": [
+      {
+        "title": "Processor use",
+        "body": "Processor use grows with notes × layers switched on × extra voices. The Articulatory engine is the heaviest, Formant the lightest; Spectral and Granular are the heaviest effects. If you hear crackles: lower Polyphony, switch off unused layers or effects, choose Eco, or raise the host's buffer size."
+      },
+      {
+        "title": "Interruptions",
+        "body": "Phone calls, alarms and other apps can interrupt audio. Vektur Vocal stops held notes when an interruption starts and restarts its audio when it ends. Plugging or unplugging headphones or Bluetooth audio rebuilds the audio connection automatically."
+      },
+      {
+        "title": "Common questions",
+        "body": "No sound: check that at least one layer is On, Master is up, the device volume is up, and Scale lock is not set to Block for the keys you are playing.\nNotes keep sounding: switch Latch off, release the sustain pedal, or send All Notes Off from the host.\nA Vocoder layer set to Audio input sounds like the other vowel layers: when there is no incoming audio (Vektur Vocal FX or Live input), it falls back to the vowel model.\nClicks when moving Throat on the Articulatory engine: the tube length changes in steps, so set it before playing or automate it slowly.\nLive input switched itself off: headphones were disconnected, which would cause feedback through the speaker."
+      }
+    ]
+  },
+  {
+    "title": "15. Privacy",
+    "sections": [
+      {
+        "title": "Camera, microphone and data",
+        "body": "Vektur Vocal does not collect, store or send any personal data. The camera (face control) and microphone (live input) are used only while you switch those features on; the images and sound are processed on the device and are never recorded or sent anywhere. Presets and settings are stored on your device."
+      }
+    ]
+  },
+  {
+    "title": "16. Credits",
+    "sections": [
+      {
+        "title": "Dream Music Temple",
+        "body": "Vektur Vocal is designed, developed and published by Dream Music Temple. Factory presets by DMT CYMATICS."
+      }
+    ]
+  }
+]

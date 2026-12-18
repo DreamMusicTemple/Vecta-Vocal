@@ -1,0 +1,40 @@
+# Compiles Vecta Vocal (app + AUv3 extension) for iOS and macOS on GitHub's Mac runners, without code signing,
+# and runs the C++ engine test. Triggered on every push and by hand from the Actions tab.
+name: Build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  engine-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: C++ engine test
+        run: |
+          cd Tests
+          clang++ -std=c++17 -O2 -Wall -Wextra -I../DSP render_test.cpp ../DSP/VVEngine.cpp ../DSP/VVParams.cpp -o render_test
+          mkdir -p out && cd out && ../render_test | tail -20
+  xcode:
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scheme: VectaVocal_iOS
+            destination: generic/platform=iOS Simulator
+          - scheme: VectaVocal_macOS
+            destination: generic/platform=macOS
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build ${{ matrix.scheme }}
+        run: |
+          set -o pipefail
+          xcodebuild -project VectaVocal.xcodeproj -scheme "${{ matrix.scheme }}" -destination "${{ matrix.destination }}" \
+            -configuration Debug CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee build.log
+      - name: Errors summary
+        if: failure()
+        run: grep -E "error:|warning: .*unused" build.log | sort -u | head -200
