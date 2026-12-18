@@ -31,21 +31,30 @@ private struct VectorPadPanel: View {
     @ObservedObject var on: ParamModel
     @ObservedObject var x: ParamModel
     @ObservedObject var y: ParamModel
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    private var isPhoneWidth: Bool { sizeClass == .compact }
+    #else
+    private var isPhoneWidth: Bool { false }
+    #endif
 
     var body: some View {
         HStack(spacing: 8) {
-            PillToggle(model: on, label: on.isOn ? "Vectors on" : "Vectors off", color: Theme.cyan, minWidth: 130)
+            PillToggle(model: on, label: on.isOn ? "Vekturs on" : "Vekturs off", color: Theme.cyan, minWidth: 130)
             Spacer()
             ActionButton(title: "Centre") { x.set(0.5); y.set(0.5) }
         }
+        // On a phone the pad is kept smaller than the screen width: the pad takes every drag as movement, so it
+        // must leave room at its sides for a finger to scroll the page down to the recorder.
+        let maxSide: CGFloat = isPhoneWidth ? 280 : 460
         GeometryReader { geo in
-            let side = min(geo.size.width, 460)
+            let side = min(geo.size.width, maxSide)
             VectorPad(store: store, x: x, y: y, enabled: on.isOn)
                 .frame(width: side, height: side)
                 .frame(maxWidth: .infinity)
         }
         .aspectRatio(1, contentMode: .fit)
-        .frame(maxWidth: 460)
+        .frame(maxWidth: maxSide)
         .frame(maxWidth: .infinity)
         TimelineView(.periodic(from: .now, by: 1.0 / 20)) { _ in
             let bridge = store.audioUnit.bridge

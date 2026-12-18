@@ -166,12 +166,12 @@ final class InteractionUITests: XCTestCase {
     func testVekturRecordAndPlay() {
         tab(app.buttons["VEKTURS"].exists ? "VEKTURS" : "VECTORS")
         let record = app.buttons.matching(NSPredicate(format: "label ENDSWITH %@", "of vector movement")).firstMatch
-        // The pad fills the screen width and takes drags as pad movement, so scroll by swiping on panel titles.
+        // The pad takes drags as pad movement, so scroll with a finger beside it, as a person does.
+        let pad = any("label == %@", "Vector pad").firstMatch
         var n = 0
-        while !(record.exists && record.isHittable) && n < 8 {
-            let title = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["VECTOR PAD", "LAYER MIX", "RECORD MOVEMENT", "VEKTURS ON", "VECTORS ON"]))
-                .allElementsBoundByIndex.first { $0.isHittable }
-            if let title { title.swipeUp(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
+        while !(record.exists && record.isHittable) && n < 8 && pad.exists {
+            let low = pad.coordinate(withNormalizedOffset: CGVector(dx: -0.06, dy: 0.95))
+            low.press(forDuration: 0.01, thenDragTo: pad.coordinate(withNormalizedOffset: CGVector(dx: -0.06, dy: 0.05)))
             n += 1
         }
         guard reveal(record, "Record") else { return }
