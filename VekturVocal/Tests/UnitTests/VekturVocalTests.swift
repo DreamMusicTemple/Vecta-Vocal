@@ -222,10 +222,12 @@ final class VekturVocalTests: XCTestCase {
         let parameter = try XCTUnwrap(au.parameterTree?.parameter(withAddress: model.info.address))
         let target = parameter.minValue + (parameter.maxValue - parameter.minValue) * 0.25
         parameter.setValue(target, originator: nil)   // as a host automating the parameter
-        let done = expectation(description: "interface updated")
-        DispatchQueue.main.async { done.fulfill() }
-        wait(for: [done], timeout: 2)
-        XCTAssertEqual(model.value, target, accuracy: 1e-5)
+        // Observers are notified asynchronously; give the main queue up to two seconds.
+        let deadline = Date().addingTimeInterval(2)
+        while abs(model.value - target) > 1e-5 && Date() < deadline {
+            RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+        }
+        XCTAssertEqual(model.value, target, accuracy: 1e-5, "host automation did not reach the interface")
         XCTAssertEqual(au.bridge.parameter(model.info.address), target, accuracy: 1e-5)
     }
 

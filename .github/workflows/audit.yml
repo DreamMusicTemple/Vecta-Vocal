@@ -14,7 +14,7 @@ permissions:
 jobs:
   audit:
     runs-on: macos-15
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
 
@@ -99,9 +99,15 @@ jobs:
           [ -n "$SMALL_ID" ] && [ "$SMALL_ID" != "$BIG_ID" ] && DESTS="$DESTS -destination id=$SMALL_ID"
           [ -n "$OLDER_ID" ] && DESTS="$DESTS -destination id=$OLDER_ID"
           xcodebuild test -project VekturVocal/VekturVocal.xcodeproj -scheme VekturVocal_iOS $DESTS \
-            -resultBundlePath /tmp/tests.xcresult -parallel-testing-enabled NO > $R/tests.log 2>&1 && rc=0 || rc=$?
+            -resultBundlePath /tmp/tests.xcresult -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 > $R/tests.log 2>&1 && rc=0 || rc=$?
           echo "exit=$rc" > $R/tests_exit.txt
           kill $SAMPLER || true
+          # idle: launch on the large iPhone and leave it on the Layers page for 30 seconds
+          xcrun simctl boot $BIG_ID 2>/dev/null || true
+          xcrun simctl launch $BIG_ID com.vektur.vocal > /dev/null 2>&1 && sleep 12
+          for i in $(seq 1 15); do ps -Ao rss,pcpu,args | grep '[V]ektur Vocal.app/Vektur Vocal' | grep $BIG_ID | awk '{print $1/1024 " MB", $2 "% CPU"}'; sleep 2; done > $R/idle_iphone.txt
+          xcrun simctl io $BIG_ID screenshot $R/idle_iphone.png > /dev/null 2>&1 || true
+          xcrun simctl terminate $BIG_ID com.vektur.vocal || true
           grep -E "Test Case .*(passed|failed)|error:|RENDER_SPEED|UI_STRESS|Executed|TEST (SUCCEEDED|FAILED)|Testing failed|Test session results" $R/tests.log | sed "s|$GITHUB_WORKSPACE/||" > $R/tests_summary.txt || true
 
       - name: Export results

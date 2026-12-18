@@ -139,6 +139,19 @@ public struct RootView: View {
                 }
                 ScrollView(.horizontal, showsIndicators: false) { pageTabs }
             }
+            // Narrow phones (iPhone SE, mini): the keys button shows only its icon and the voice count is left out,
+            // so nothing pushes the page wider than the screen.
+            VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    titleView
+                    Spacer(minLength: 4)
+                    keyboardToggle(compact: true)
+                    settingsButton
+                }
+                presetStepper
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                ScrollView(.horizontal, showsIndicators: false) { pageTabs }
+            }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
@@ -234,11 +247,15 @@ public struct RootView: View {
     }
 
     /// Hide or show the keyboard. Sits to the left of the voice count.
-    private var keyboardToggle: some View {
+    private var keyboardToggle: some View { keyboardToggle(compact: false) }
+
+    private func keyboardToggle(compact: Bool) -> some View {
         Button { showKeyboard.toggle() } label: {
             HStack(spacing: 5) {
                 Image(systemName: "pianokeys").font(.system(size: 13, weight: .semibold))
-                Text(showKeyboard ? "HIDE KEYS" : "SHOW KEYS").font(Theme.label(10)).tracking(0.6).fixedSize()
+                if !compact {
+                    Text(showKeyboard ? "HIDE KEYS" : "SHOW KEYS").font(Theme.label(10)).tracking(0.6).fixedSize()
+                }
             }
             .foregroundColor(showKeyboard ? Theme.cyan : Theme.dim)
             .padding(.horizontal, 9)

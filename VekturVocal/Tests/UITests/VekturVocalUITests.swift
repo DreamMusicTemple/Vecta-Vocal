@@ -12,6 +12,7 @@ final class VekturVocalUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launch()
+        app.activate()
         // The app shows its pages once the audio engine is running.
         let ready = app.buttons["LAYERS"].waitForExistence(timeout: 45)
         if !ready { shot("launch-failed") }
@@ -31,10 +32,23 @@ final class VekturVocalUITests: XCTestCase {
         add(a)
     }
 
+    /// Taps a page tab. On narrow phones the tabs scroll sideways, so bring it into view first, as a person would.
     private func tab(_ title: String) {
         let button = app.buttons[title]
         XCTAssertTrue(button.waitForExistence(timeout: 5), "no \(title) tab")
+        let screen = app.windows.firstMatch.frame
+        var tries = 0
+        while !button.isHittable && tries < 8 {
+            let bar = app.scrollViews.containing(.button, identifier: title).firstMatch
+            if button.frame.midX > screen.midX { bar.swipeLeft(velocity: .slow) } else { bar.swipeRight(velocity: .slow) }
+            tries += 1
+        }
         button.tap()
+    }
+
+    private func element(containing text: String) -> XCUIElement {
+        app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS[c] %@ OR value CONTAINS[c] %@", text, text)).firstMatch
     }
 
     func testEveryPageOpens() {
@@ -80,15 +94,25 @@ final class VekturVocalUITests: XCTestCase {
         app.buttons["Settings"].tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
         shot("05-settings")
-        let privacy = app.staticTexts["dreammusictemple.github.io/privacy.html"]
+        let privacy = element(containing: "Privacy Policy")
         var swipes = 0
-        while !privacy.exists && swipes < 40 { app.swipeUp(); swipes += 1 }
+        while !(privacy.exists && privacy.isHittable) && swipes < 40 { app.swipeUp(); swipes += 1 }
         XCTAssertTrue(privacy.exists, "Privacy Policy link not found in Settings")
-        XCTAssertTrue(app.staticTexts["dreammusictemple.github.io/vektur-vocal.html"].exists, "website link not found")
-        XCTAssertTrue(app.staticTexts["DMTcymatics@humanoid.net"].exists, "contact email not found")
-        XCTAssertTrue(app.staticTexts["Dream Music Temple"].exists)
+        for text in ["dreammusictemple.github.io/privacy.html", "dreammusictemple.github.io/vektur-vocal.html",
+                     "DMTcymatics@humanoid.net", "Dream Music Temple", "collects no data"] {
+            XCTAssertTrue(element(containing: text).exists, "\(text) not found in About")
+        }
         app.swipeUp(); app.swipeUp()
         shot("06-about-privacy")
+        // The link opens in Safari.
+        element(containing: "Privacy Policy").tap()
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 15), "the Privacy Policy link did not open Safari")
+        sleep(2)
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = "\(device)-06b-privacy-in-safari"; a.lifetime = .keepAlways; add(a)
+        app.activate()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10))
         app.buttons["Done"].tap()
         XCTAssertTrue(app.buttons["LAYERS"].waitForExistence(timeout: 5))
     }
