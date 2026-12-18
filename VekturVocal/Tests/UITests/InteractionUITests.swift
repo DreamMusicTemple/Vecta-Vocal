@@ -181,10 +181,10 @@ final class InteractionUITests: XCTestCase {
         let stopRec = app.buttons["Stop recording"]
         XCTAssertTrue(recording.waitForExistence(timeout: 4) || stopRec.exists, "Record did not start recording")
         // move the pad while recording
-        let pad = any("label == %@", "Vector pad").firstMatch
-        if pad.exists {
-            let c = pad.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.2))
-            c.press(forDuration: 0.1, thenDragTo: pad.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.8)))
+        let padArea = any("label == %@", "Vector pad").firstMatch
+        if padArea.exists {
+            let c = padArea.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.2))
+            c.press(forDuration: 0.1, thenDragTo: padArea.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.8)))
         }
         shot("vekturs-recording")
         if stopRec.exists { stopRec.tap() }
