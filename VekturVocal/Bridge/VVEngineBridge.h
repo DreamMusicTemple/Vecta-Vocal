@@ -91,7 +91,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (NSInteger)midiMapForController:(NSInteger)cc;
 - (void)clearMidiMap;
 /// Last controller received. Returns a counter that changes with every controller message.
-- (NSUInteger)lastControlChange:(NSInteger *)cc value:(NSInteger *)value;
+- (NSUInteger)lastControlChange:(NSInteger * _Nullable)cc value:(NSInteger * _Nullable)value;
 
 /// The Singer's eight clips. Clip text: name|bars|loop|lyrics|start:length:pitch:velocity:glide:vibrato,... (any thread;
 /// compiled on the calling thread and handed to the audio thread).
