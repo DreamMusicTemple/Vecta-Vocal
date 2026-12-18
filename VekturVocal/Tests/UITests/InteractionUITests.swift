@@ -1,0 +1,172 @@
+// Vektur Vocal - interaction tests: every kind of control on the pages people reported as unresponsive
+// (Layers cards, Chords, Studio live input, Vekturs recorder). Each test touches a control the way a finger
+// does and checks that its value or state changed.
+// Dream Music Temple
+import XCTest
+
+final class InteractionUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() {
+        continueAfterFailure = true   // report every unresponsive control, not just the first
+        XCUIDevice.shared.orientation = .portrait
+        app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["LAYERS"].waitForExistence(timeout: 45), "the main interface did not appear")
+        // Microphone permission, if the live input test asks for it
+        addUIInterruptionMonitor(withDescription: "Permission") { alert in
+            for title in ["Allow", "OK", "Allow While Using App"] where alert.buttons[title].exists {
+                alert.buttons[title].tap(); return true
+            }
+            return false
+        }
+    }
+
+    private func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = "interact-\(name)"
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    private func tab(_ title: String) {
+        let button = app.buttons[title]
+        XCTAssertTrue(button.waitForExistence(timeout: 5), "no \(title) tab")
+        let screen = app.windows.firstMatch.frame
+        var tries = 0
+        while !button.isHittable && tries < 8 {
+            let bar = app.scrollViews.containing(.button, identifier: title).firstMatch
+            if button.frame.midX > screen.midX { bar.swipeLeft(velocity: .slow) } else { bar.swipeRight(velocity: .slow) }
+            tries += 1
+        }
+        button.tap()
+    }
+
+    private func any(_ format: String, _ args: CVarArg...) -> XCUIElementQuery {
+        app.descendants(matching: .any).matching(NSPredicate(format: format, argumentArray: args))
+    }
+
+    /// Scrolls the page until the element can be touched.
+    private func reveal(_ e: XCUIElement, _ name: String) -> Bool {
+        var n = 0
+        while !(e.exists && e.isHittable) && n < 12 { app.swipeUp(velocity: .slow); n += 1 }
+        if !(e.exists && e.isHittable) { XCTFail("\(name) never became touchable"); return false }
+        return true
+    }
+
+    private func value(_ e: XCUIElement) -> String { (e.value as? String) ?? "" }
+
+    /// Drags a knob upward like a finger and checks its value changed.
+    private func turn(_ knob: XCUIElement, _ name: String) {
+        guard reveal(knob, name) else { return }
+        let before = value(knob)
+        let start = knob.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -80)))
+        let after = value(knob)
+        XCTAssertNotEqual(before, after, "\(name) did not turn (stayed \(before))")
+    }
+
+    /// Taps a switch and checks it changed.
+    private func flip(_ toggle: XCUIElement, _ name: String) {
+        guard reveal(toggle, name) else { return }
+        let before = value(toggle)
+        toggle.tap()
+        let after = value(toggle)
+        XCTAssertNotEqual(before, after, "\(name) did not switch (stayed \(before))")
+    }
+
+    func testLayersCards() {
+        tab("LAYERS")
+        shot("layers-before")
+        for layer in [2, 3, 4, 1] {
+            let select = app.buttons["Edit layer \(layer)"]
+            guard reveal(select, "Edit layer \(layer)") else { continue }
+            select.tap()
+            XCTAssertTrue(any("label CONTAINS %@", "Layer \(layer) shaping").firstMatch.waitForExistence(timeout: 3),
+                          "tapping L\(layer) did not select layer \(layer)")
+            app.swipeDown(velocity: .fast)
+        }
+        // On switches and Level knobs: one per card, in layer order
+        let ons = any("elementType == %d AND label == %@", XCUIElement.ElementType.button.rawValue, "On")
+        let levels = any("label == %@", "Level")
+        for i in 0..<4 {
+            app.swipeDown(velocity: .fast)
+            flip(ons.element(boundBy: i), "L\(i + 1) On")
+            turn(levels.element(boundBy: i), "L\(i + 1) Level")
+        }
+        // Engine menu on L2 opens
+        let engine = any("label ENDSWITH %@", "Engine").element(boundBy: 1)
+        if reveal(engine, "L2 engine menu") {
+            engine.tap()
+            let opened = app.buttons["Articulatory"].waitForExistence(timeout: 3) || app.buttons["Formant"].waitForExistence(timeout: 1)
+            XCTAssertTrue(opened, "L2 engine menu did not open")
+            shot("layers-engine-menu")
+            if opened { app.buttons["Formant"].firstMatch.tap() }
+        }
+        shot("layers-after")
+    }
+
+    func testChordsPage() {
+        tab("CHORDS")
+        shot("chords-before")
+        let generate = any("label ==[c] %@", "Generate").firstMatch
+        if reveal(generate, "Generate") { generate.tap() }
+        let play = any("label ==[c] %@", "Play").firstMatch
+        if reveal(play, "Chords Play") {
+            play.tap()
+            XCTAssertTrue(any("label ==[c] %@", "Stop").firstMatch.waitForExistence(timeout: 3), "chords Play did not start")
+            any("label ==[c] %@", "Stop").firstMatch.tap()
+        }
+        for name in ["Density", "Humanise", "Naturalise", "Legato smoother", "Octave"] {
+            app.swipeDown(velocity: .fast)
+            turn(any("label == %@", name).firstMatch, "Chords \(name)")
+        }
+        flip(any("label == %@", "Bass note").firstMatch, "Bass note")
+        flip(any("label == %@", "Follow host").firstMatch, "Follow host")
+        for title in ["Re-roll", "Split", "Reset chord"] {
+            let b = any("label ==[c] %@", title).firstMatch
+            if reveal(b, title) { b.tap() }
+        }
+        shot("chords-after")
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
+    func testStudioLiveInput() {
+        tab("STUDIO")
+        let live = app.buttons["Live input"]
+        guard reveal(live, "Live input") else { return }
+        let before = value(live)
+        live.tap()
+        app.tap()   // lets the permission monitor answer the alert
+        sleep(3)
+        let notice = any("label CONTAINS[c] %@", "input").matching(NSPredicate(format: "elementType == %d", XCUIElement.ElementType.staticText.rawValue))
+        shot("studio-live-input")
+        print("LIVE_INPUT: before=\(before) after=\(value(live)) texts=\(notice.allElementsBoundByIndex.prefix(4).map(\.label))")
+        XCTAssertNotEqual(before, value(live), "Live input did not switch on (a notice may say why; see screenshot)")
+    }
+
+    func testVekturRecordAndPlay() {
+        tab(app.buttons["VEKTURS"].exists ? "VEKTURS" : "VECTORS")
+        let record = any("label BEGINSWITH %@", "Record ").matching(NSPredicate(format: "label CONTAINS %@", "bars")).firstMatch
+        guard reveal(record, "Record") else { return }
+        shot("vekturs-before")
+        record.tap()
+        let recording = any("label CONTAINS[c] %@", "Recording").firstMatch
+        let stopRec = app.buttons["Stop recording"]
+        XCTAssertTrue(recording.waitForExistence(timeout: 4) || stopRec.exists, "Record did not start recording")
+        // move the pad while recording
+        let pad = any("label == %@", "Vector pad").firstMatch
+        if pad.exists {
+            let c = pad.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.2))
+            c.press(forDuration: 0.1, thenDragTo: pad.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.8)))
+        }
+        shot("vekturs-recording")
+        if stopRec.exists { stopRec.tap() }
+        let play = any("label ==[c] %@", "Play").firstMatch
+        if reveal(play, "Vektur Play") {
+            play.tap()
+            XCTAssertTrue(any("label ==[c] %@", "Stop").firstMatch.waitForExistence(timeout: 3), "Play did not start the loop")
+        }
+        shot("vekturs-after")
+    }
+}
