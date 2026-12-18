@@ -19,6 +19,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Select newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          echo "::notice::Using $X"
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+
       - name: Generate Xcode project
         run: |
           brew install xcodegen
