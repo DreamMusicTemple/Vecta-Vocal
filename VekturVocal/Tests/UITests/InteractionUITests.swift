@@ -50,13 +50,8 @@ final class InteractionUITests: XCTestCase {
     private func reveal(_ e: XCUIElement, _ name: String) -> Bool {
         var n = 0
         // above the visible area: scroll back; below it: scroll on
-        // Scroll with a finger on the page's left margin, so the swipe never lands on a pad or a dial.
-        let win = app.windows.firstMatch
-        let top = win.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.35))
-        let bottom = win.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.65))
         while !(e.exists && e.isHittable) && n < 16 {
-            if e.exists && e.frame.maxY < win.frame.midY { top.press(forDuration: 0.01, thenDragTo: bottom) }
-            else { bottom.press(forDuration: 0.01, thenDragTo: top) }
+            if e.exists && e.frame.maxY < app.windows.firstMatch.frame.midY { app.swipeDown(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
             n += 1
         }
         if !(e.exists && e.isHittable) {
@@ -171,6 +166,14 @@ final class InteractionUITests: XCTestCase {
     func testVekturRecordAndPlay() {
         tab(app.buttons["VEKTURS"].exists ? "VEKTURS" : "VECTORS")
         let record = app.buttons.matching(NSPredicate(format: "label ENDSWITH %@", "of vector movement")).firstMatch
+        // The pad fills the screen width and takes drags as pad movement, so scroll by swiping on panel titles.
+        var n = 0
+        while !(record.exists && record.isHittable) && n < 8 {
+            let title = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["VECTOR PAD", "LAYER MIX", "RECORD MOVEMENT", "VEKTURS ON", "VECTORS ON"]))
+                .allElementsBoundByIndex.first { $0.isHittable }
+            if let title { title.swipeUp(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
+            n += 1
+        }
         guard reveal(record, "Record") else { return }
         shot("vekturs-before")
         record.tap()
