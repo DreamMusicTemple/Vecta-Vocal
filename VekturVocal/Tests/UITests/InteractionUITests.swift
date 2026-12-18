@@ -49,7 +49,11 @@ final class InteractionUITests: XCTestCase {
     /// Scrolls the page until the element can be touched.
     private func reveal(_ e: XCUIElement, _ name: String) -> Bool {
         var n = 0
-        while !(e.exists && e.isHittable) && n < 12 { app.swipeUp(velocity: .slow); n += 1 }
+        // above the visible area: scroll back; below it: scroll on
+        while !(e.exists && e.isHittable) && n < 16 {
+            if e.exists && e.frame.maxY < app.windows.firstMatch.frame.midY { app.swipeDown(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
+            n += 1
+        }
         if !(e.exists && e.isHittable) { XCTFail("\(name) never became touchable"); return false }
         return true
     }
@@ -82,7 +86,7 @@ final class InteractionUITests: XCTestCase {
             let select = app.buttons["Edit layer \(layer)"]
             guard reveal(select, "Edit layer \(layer)") else { continue }
             select.tap()
-            XCTAssertTrue(any("label CONTAINS %@", "Layer \(layer) shaping").firstMatch.waitForExistence(timeout: 3),
+            XCTAssertTrue(any("label CONTAINS[c] %@", "Layer \(layer) shaping").firstMatch.waitForExistence(timeout: 3),
                           "tapping L\(layer) did not select layer \(layer)")
             app.swipeDown(velocity: .fast)
         }
@@ -123,6 +127,11 @@ final class InteractionUITests: XCTestCase {
         }
         flip(any("label == %@", "Bass note").firstMatch, "Bass note")
         flip(any("label == %@", "Follow host").firstMatch, "Follow host")
+        let chord = any("label BEGINSWITH %@", "Chord 2").firstMatch
+        if reveal(chord, "Chord 2 in the progression") {
+            chord.tap()
+            XCTAssertTrue(any("label ==[c] %@", "Split").firstMatch.waitForExistence(timeout: 3), "tapping a chord did not open the editor")
+        }
         for title in ["Re-roll", "Split", "Reset chord"] {
             let b = any("label ==[c] %@", title).firstMatch
             if reveal(b, title) { b.tap() }
@@ -137,7 +146,8 @@ final class InteractionUITests: XCTestCase {
         guard reveal(live, "Live input") else { return }
         let before = value(live)
         live.tap()
-        app.tap()   // lets the permission monitor answer the alert
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
+        if allow.waitForExistence(timeout: 5) { allow.tap() }
         sleep(3)
         let notice = any("label CONTAINS[c] %@", "input").matching(NSPredicate(format: "elementType == %d", XCUIElement.ElementType.staticText.rawValue))
         shot("studio-live-input")

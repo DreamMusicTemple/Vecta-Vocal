@@ -290,7 +290,7 @@ inline void handleEvent(vv::Engine &engine, const AURenderEvent *ev) {
     return out;
 }
 
-- (float)currentTempo { return _state->engine.currentTempo(); }
+- (float)currentTempo { return _state->engine.interfaceTempo(); }
 - (BOOL)hostTempoActive { return _state->engine.hostTempoActive(); }
 - (double)beatPosition { return _state->engine.beatPosition(); }
 

@@ -47,6 +47,7 @@ public:
     void setTempo(double bpm) { setHostTiming(bpm, 0, false); }
     // From the host each render cycle: tempo, and the beat position when the host supplies one.
     void setHostTiming(double bpm, double beat, bool beatValid);
+    float interfaceTempo() const;        // for the main thread
     float currentTempo() const;          // host tempo when a host supplies one, else the Tempo parameter
     bool hostTempoActive() const { return hostTempo_.load(std::memory_order_relaxed); }
     double beatPosition() const { return beatOut_.load(std::memory_order_relaxed); }

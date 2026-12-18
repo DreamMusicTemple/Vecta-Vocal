@@ -1,4 +1,4 @@
-// Vektur Vocal - Vectors page: an X/Y pad that mixes the four layers, with a tempo-synced movement recorder
+// Vektur Vocal - Vekturs page: an X/Y pad that mixes the four layers, with a tempo-synced movement recorder
 // Dream Music Temple
 import SwiftUI
 
@@ -169,51 +169,66 @@ private struct RecordedPath: View {
 private struct VectorRecorderPanel: View {
     let store: ParamStore
     @ObservedObject var length: ParamModel
+    /// The recorder's state (0 idle, 1 armed, 2 recording, 3 playing), published only when it changes so the
+    /// buttons below are not rebuilt while a finger is on them.
+    @StateObject private var recorder: EnginePoll<Int>
+
+    init(store: ParamStore, length: ParamModel) {
+        self.store = store
+        self.length = length
+        let bridge = store.audioUnit.bridge
+        _recorder = StateObject(wrappedValue: EnginePoll(every: 1.0 / 15) { bridge.vectorState })
+    }
 
     private var bars: Int { [1, 4, 8, 16][max(0, min(3, Int(length.value.rounded())))] }
 
     var body: some View {
         let bridge = store.audioUnit.bridge
-        TimelineView(.periodic(from: .now, by: 1.0 / 15)) { _ in
-            let state = bridge.vectorState
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 6) {
-                    ForEach(0..<4, id: \.self) { i in
-                        let label = ["1 bar", "4 bars", "8 bars", "16 bars"][i]
-                        Button { length.set(Float(i)) } label: {
-                            LEDButtonFace(label: label, on: Int(length.value.rounded()) == i, color: Theme.magenta, minWidth: 66, height: 36)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Record length \(label)")
-                    }
-                }
-                HStack(spacing: 6) {
-                    Button {
-                        if state == 1 || state == 2 { bridge.vectorStop() } else { bridge.vectorRecordBars(bars) }
-                    } label: {
-                        HStack(spacing: 6) {
-                            Circle().fill(state == 2 ? Theme.magenta : (state == 1 ? Theme.amber : Theme.magenta.opacity(0.5)))
-                                .frame(width: 12, height: 12)
-                                .shadow(color: state >= 1 && state <= 2 ? Theme.magenta : .clear, radius: 5)
-                            Text(state == 1 ? "ARMED" : (state == 2 ? "RECORDING" : "RECORD")).font(.system(size: 12, weight: .bold))
-                        }
-                        .padding(.horizontal, 12)
-                        .frame(minHeight: 44)
-                        .background(RoundedRectangle(cornerRadius: 5).fill(LinearGradient(colors: [Theme.buttonTop, Theme.buttonBottom], startPoint: .top, endPoint: .bottom)))
-                        .overlay(RoundedRectangle(cornerRadius: 5).stroke(Theme.magenta.opacity(0.7), lineWidth: Theme.edgeWidth))
+        let state = recorder.value
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 6) {
+                ForEach(0..<4, id: \.self) { i in
+                    let label = ["1 bar", "4 bars", "8 bars", "16 bars"][i]
+                    Button { length.set(Float(i)) } label: {
+                        LEDButtonFace(label: label, on: Int(length.value.rounded()) == i, color: Theme.magenta, minWidth: 66, height: 36)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(state == 1 || state == 2 ? "Stop recording" : "Record \(bars) bars of vector movement")
-                    ActionButton(title: state == 3 ? "Stop" : "Play", color: Theme.cyan) {
-                        if state == 3 { bridge.vectorStop() } else { bridge.vectorPlay() }
-                    }
-                    ActionButton(title: "Clear", color: Theme.dim) { bridge.vectorClear() }
+                    .accessibilityLabel("Record length \(label)")
                 }
+            }
+            HStack(spacing: 6) {
+                Button {
+                    // read the state at the moment of the tap, not when the button was drawn
+                    let now = bridge.vectorState
+                    if now == 1 || now == 2 { bridge.vectorStop() } else { bridge.vectorRecordBars(bars) }
+                } label: {
+                    HStack(spacing: 6) {
+                        Circle().fill(state == 2 ? Theme.magenta : (state == 1 ? Theme.amber : Theme.magenta.opacity(0.5)))
+                            .frame(width: 12, height: 12)
+                            .shadow(color: state >= 1 && state <= 2 ? Theme.magenta : .clear, radius: 5)
+                        Text(state == 1 ? "ARMED" : (state == 2 ? "RECORDING" : "RECORD")).font(.system(size: 12, weight: .bold))
+                    }
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 44)
+                    .background(RoundedRectangle(cornerRadius: 5).fill(LinearGradient(colors: [Theme.buttonTop, Theme.buttonBottom], startPoint: .top, endPoint: .bottom)))
+                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(Theme.magenta.opacity(0.7), lineWidth: Theme.edgeWidth))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(state == 1 || state == 2 ? "Stop recording" : "Record \(bars) bars of vector movement")
+                ActionButton(title: state == 3 ? "Stop" : "Play", color: Theme.cyan) {
+                    if bridge.vectorState == 3 { bridge.vectorStop() } else { bridge.vectorPlay() }
+                }
+                ActionButton(title: "Clear", color: Theme.dim) { bridge.vectorClear() }
+            }
+            // Only the progress bar redraws continuously; it takes no touches.
+            TimelineView(.periodic(from: .now, by: 1.0 / 15)) { _ in
                 ProgressView(value: Double(max(0, min(1, bridge.vectorProgress))))
                     .tint(state == 2 ? Theme.magenta : Theme.cyan)
-                Text(statusText(state))
-                    .font(Theme.mono(11)).foregroundColor(Theme.text)
             }
+            .allowsHitTesting(false)
+            Text(statusText(state))
+                .font(Theme.mono(11)).foregroundColor(Theme.text)
         }
         TempoControl(store: store, tempo: store.g("tempo"))
         Text("Press Record, then move the pad. Recording starts on the next bar when the host is playing, or straight away on its own, and stops after the chosen length. The movement then loops in time. Moving the pad during playback does not change the loop; press Stop to play the pad by hand again. The loop is saved with presets and host projects.")
@@ -237,20 +252,29 @@ private struct VectorRecorderPanel: View {
 struct TempoControl: View {
     let store: ParamStore
     @ObservedObject var tempo: ParamModel
+    @StateObject private var hostActive: EnginePoll<Bool>
+
+    init(store: ParamStore, tempo: ParamModel) {
+        self.store = store
+        self.tempo = tempo
+        let bridge = store.audioUnit.bridge
+        _hostActive = StateObject(wrappedValue: EnginePoll(every: 0.5) { bridge.hostTempoActive })
+    }
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 0.5)) { _ in
-            let bridge = store.audioUnit.bridge
-            HStack(spacing: 10) {
-                if bridge.hostTempoActive {
-                    Image(systemName: "link").foregroundColor(Theme.lime)
+        let bridge = store.audioUnit.bridge
+        HStack(spacing: 10) {
+            if hostActive.value {
+                Image(systemName: "link").foregroundColor(Theme.lime)
+                TimelineView(.periodic(from: .now, by: 0.5)) { _ in
                     Text(String(format: "Synced to host: %.1f BPM", bridge.currentTempo))
                         .font(Theme.mono(12, weight: .semibold)).foregroundColor(Theme.lime)
-                } else {
-                    Knob(model: tempo, label: "Tempo", color: Theme.lime, size: 40, format: { String(format: "%.0f BPM", $0) })
-                    Text("No host: Vektur Vocal keeps its own time at this tempo.")
-                        .font(.system(size: 11)).foregroundColor(Theme.dim).fixedSize(horizontal: false, vertical: true)
                 }
+            } else {
+                // The dial sits outside any timer so a drag is never interrupted.
+                Knob(model: tempo, label: "Tempo", color: Theme.lime, size: 40, format: { String(format: "%.0f BPM", $0) })
+                Text("No host: Vektur Vocal keeps its own time at this tempo.")
+                    .font(.system(size: 11)).foregroundColor(Theme.dim).fixedSize(horizontal: false, vertical: true)
             }
         }
     }

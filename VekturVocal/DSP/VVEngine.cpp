@@ -425,6 +425,11 @@ float Engine::currentTempo() const {
     return hostTempo_.load(std::memory_order_relaxed) ? tempo_.load(std::memory_order_relaxed) : gp(G_Tempo);
 }
 
+// Main thread: the same without modulation (eff_ belongs to the audio thread).
+float Engine::interfaceTempo() const {
+    return hostTempo_.load(std::memory_order_relaxed) ? tempo_.load(std::memory_order_relaxed) : p(globalIndex(G_Tempo));
+}
+
 // ---------------------------------------------------------------- rendering
 
 void Engine::render(float* L, float* R, int n, const float* inL, const float* inR) {

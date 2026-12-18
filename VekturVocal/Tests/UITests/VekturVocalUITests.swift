@@ -4,7 +4,7 @@
 import XCTest
 
 final class VekturVocalUITests: XCTestCase {
-    private static let pages = ["LAYERS", "VOICE", "SING", "CHORDS", "VECTORS", "MOD", "STUDIO", "FX"]
+    private static let pages = ["LAYERS", "VOICE", "SING", "CHORDS", "VEKTURS", "MOD", "STUDIO", "FX"]
     private var app: XCUIApplication!
 
     override func setUp() {

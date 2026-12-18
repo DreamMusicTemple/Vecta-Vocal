@@ -163,13 +163,32 @@ final class AudioHost: ObservableObject {
                 try engine.start()
                 return
             }
-            let mono = AVAudioFormat(standardFormatWithSampleRate: inputFormat.sampleRate, channels: 1)
-            engine.connect(engine.inputNode, to: unit, format: mono)
+            // Microphone -> converter -> synth. The synth renders its input and output at one sample rate, and the
+            // microphone often runs at another (Bluetooth headsets, some built-in mics), which the engine refuses to
+            // connect directly. The mixer converts the rate and the channel count.
+            let converter = inputConverter()
+            engine.disconnectNodeOutput(converter)
+            engine.connect(engine.inputNode, to: converter, format: inputFormat)
+            engine.connect(converter, to: unit, format: AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1))
         } else {
+            if let converter = inputMixer, converter.engine === engine {
+                engine.disconnectNodeInput(converter)
+                engine.disconnectNodeOutput(converter)
+            }
             connectSilence(to: unit, rate: rate)
         }
         engine.prepare()
         try engine.start()
+    }
+
+    private var inputMixer: AVAudioMixerNode?
+
+    private func inputConverter() -> AVAudioMixerNode {
+        if let mixer = inputMixer, mixer.engine === engine { return mixer }
+        let mixer = AVAudioMixerNode()
+        engine.attach(mixer)
+        inputMixer = mixer
+        return mixer
     }
 
     private func connectSilence(to unit: AVAudioUnit, rate: Double) {

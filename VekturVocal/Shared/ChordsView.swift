@@ -214,11 +214,14 @@ private struct ProgressionPanel: View {
                             GeometryReader { geo in
                                 let w = geo.size.width / 32
                                 ZStack(alignment: .topLeading) {
+                                    Color.clear
                                     ForEach(Array(p.chords.enumerated()), id: \.offset) { i, c in
                                         let a = max(c.start, r0), b = min(c.start + c.len, r0 + 32, total)
                                         if b > a {
+                                            // padding, not offset: an offset moves the drawing but leaves the
+                                            // block's frame behind, so later blocks could fall outside it
                                             block(i, width: CGFloat(b - a) * w - 3)
-                                                .offset(x: CGFloat(a - r0) * w)
+                                                .padding(.leading, CGFloat(a - r0) * w)
                                         }
                                     }
                                 }

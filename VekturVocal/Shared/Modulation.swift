@@ -27,7 +27,7 @@ public enum ModSource: Int, CaseIterable, Identifiable {
     public static let tree: [(title: String, sources: [ModSource])] = [
         ("LFOs", [.lfo1, .lfo2, .lfo3, .lfo4, .lfo5, .lfo6]),
         ("Performance", [.modWheel, .pressure, .bend, .velocity, .note]),
-        ("Vectors", [.vecX, .vecY]),
+        ("Vekturs", [.vecX, .vecY]),
         ("Random", [.random]),
     ]
     public init?(key: String) {

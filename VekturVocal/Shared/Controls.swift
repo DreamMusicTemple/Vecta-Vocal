@@ -384,6 +384,29 @@ struct ChoiceMenu: View {
     }
 }
 
+/// Reads a value from the engine a few times a second and publishes it only when it changes. Use it instead
+/// of a TimelineView around controls: a TimelineView rebuilds everything inside it on every tick, which can
+/// cancel a tap or a drag that is in progress. The timer stops when the view that owns this goes away.
+final class EnginePoll<Value: Equatable>: ObservableObject {
+    @Published private(set) var value: Value
+    private let read: () -> Value
+    private var timer: Timer?
+
+    init(every interval: TimeInterval, _ read: @escaping () -> Value) {
+        self.read = read
+        self.value = read()
+        let timer = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
+            guard let self else { return }
+            let v = self.read()
+            if v != self.value { self.value = v }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        self.timer = timer
+    }
+
+    deinit { timer?.invalidate() }
+}
+
 /// Hardware push button used for actions.
 struct ActionButton: View {
     let title: String

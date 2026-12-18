@@ -48,11 +48,11 @@ private struct LayerCard: View {
             Knob(model: store.l(layer, "level"), label: "Level", color: color)
         }
         .padding(10)
-        .background(Theme.panel)
+        // Tapping the card's empty space selects the layer. The tap belongs to the card's fill, behind the
+        // controls: a tap gesture wrapped around the whole card can take touches meant for its button, switch and dial.
+        .background(Theme.panel.contentShape(Rectangle()).onTapGesture(perform: select))
         .overlay(RoundedRectangle(cornerRadius: 8).stroke(selected ? color : Theme.border, lineWidth: selected ? 2 : 1))
         .clipShape(RoundedRectangle(cornerRadius: 8))
-        .contentShape(Rectangle())
-        .onTapGesture(perform: select)
     }
 }
 

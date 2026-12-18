@@ -3,7 +3,7 @@
 import SwiftUI
 
 enum Page: String, CaseIterable, Identifiable {
-    case layers = "Layers", voice = "Voice", sing = "Sing", chords = "Chords", vectors = "Vectors", mod = "Mod", studio = "Studio", fx = "FX"
+    case layers = "Layers", voice = "Voice", sing = "Sing", chords = "Chords", vectors = "Vekturs", mod = "Mod", studio = "Studio", fx = "FX"
     var id: String { rawValue }
 }
 
