@@ -166,7 +166,7 @@ struct LfoScope: View {
         .accessibilityLabel("LFO \(lfo + 1) shape")
     }
 
-    private func edit(_ g: DragGesture.Value, X: (Float) -> CGFloat, Y: (Float) -> CGFloat, w: CGFloat, h: CGFloat, pad: CGFloat) {
+    private func edit(_ g: DragGesture.Value, X: @escaping (Float) -> CGFloat, Y: @escaping (Float) -> CGFloat, w: CGFloat, h: CGFloat, pad: CGFloat) {
         let x = Float((g.location.x - pad) / w)
         let y = Float((h / 2 - g.location.y) / (h / 2 - pad))
         var ns = nodes
