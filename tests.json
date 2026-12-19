@@ -1,0 +1,62 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+      "deviceName" : "iPad Pro 11-inch (M5)",
+      "modelName" : "iPad Pro 11-inch (M5)",
+      "osBuildNumber" : "23C54",
+      "osVersion" : "26.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "1m 28s",
+                  "durationInSeconds" : 88.14326298236847,
+                  "name" : "testLayersCards()",
+                  "nodeIdentifier" : "InteractionUITests/testLayersCards()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/InteractionUITests/testLayersCards",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "2m 32s",
+                  "durationInSeconds" : 152.5669140815735,
+                  "name" : "testLayersCardsInImageThemes()",
+                  "nodeIdentifier" : "InteractionUITests/testLayersCardsInImageThemes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/InteractionUITests/testLayersCardsInImageThemes",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "InteractionUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/InteractionUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "VekturVocalUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "VekturVocal_iOS",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "EB232DF1-5F9C-47BD-BF16-1F2DC3B6C770.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-layers-after_0_AA8A2E30-B066-4181-B1E5-F822C752C41D.png",
+        "timestamp" : 1797639858.942
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "42C33E2D-3451-41AC-AC08-660D4EF584BF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-layers-engine-menu_0_E332DBC2-72A8-4EFD-BCE4-15517CC07CB0.png",
+        "timestamp" : 1797639856.02
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "1AE7F52F-6563-491E-A5AF-873A44943A93.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-layers-before_0_4C03830A-3BEF-4FE2-BFB5-3EA2A1E7E176.png",
+        "timestamp" : 1797639806.144
+      }
+    ],
+    "testIdentifier" : "InteractionUITests/testLayersCards()",
+    "testIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/InteractionUITests/testLayersCards"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "BDDFB139-7EB4-424D-8D53-76286E06848F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-theme-metal-layers_0_9A6823A3-423B-4116-8BCB-C4AA37E2BE47.png",
+        "timestamp" : 1797640011.197
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "AB673FBC-D875-45C3-85D0-9A442C0D34F3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-theme-blueprint-layers_0_F1580E1B-80C9-46F6-817D-5C7556F15E83.png",
+        "timestamp" : 1797639989.323
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "8CF05F4D-CC05-438E-9743-AB66BA3A743A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-theme-savanna-layers_0_07567FBC-43A8-47CA-A800-46937CF3528E.png",
+        "timestamp" : 1797639967.725
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "0DC90D25-DDB9-4E5C-9242-C4D5B6C46DA5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-theme-alien-layers_0_4A6C36F1-0060-4B3A-82F1-53575823D0EC.png",
+        "timestamp" : 1797639946.59
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "E76570AE-451F-42E1-A6FC-AC36FEF26FE7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-theme-mecha-layers_0_3FE86389-9E39-46E6-ACB3-1547329CAD5A.png",
+        "timestamp" : 1797639924.391
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "74F95402-E7AF-43AB-9A23-7C921DA0F39E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-theme-nature-layers_0_C9F24173-8867-4483-8FAD-29C89604FDD1.png",
+        "timestamp" : 1797639898.406
+      }
+    ],
+    "testIdentifier" : "InteractionUITests/testLayersCardsInImageThemes()",
+    "testIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/InteractionUITests/testLayersCardsInImageThemes"
+  }
+]
