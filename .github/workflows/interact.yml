@@ -34,7 +34,7 @@ jobs:
           ")
           xcrun simctl list devices | grep $ID > results/device.txt
           xcodebuild test -project VekturVocal/VekturVocal.xcodeproj -scheme VekturVocal_iOS -destination id=$ID \
-            -only-testing:VekturVocalUITests/InteractionUITests/testLayersCardsInImageThemes -only-testing:VekturVocalUITests/InteractionUITests/testLayersCards -resultBundlePath /tmp/t.xcresult > results/tests.log 2>&1 && rc=0 || rc=$?
+            -only-testing:VekturVocalUITests/InteractionUITests/testLayersCardsLandscape -resultBundlePath /tmp/t.xcresult > results/tests.log 2>&1 && rc=0 || rc=$?
           echo "exit=$rc" > results/exit.txt
       - name: Export and publish
         if: always()

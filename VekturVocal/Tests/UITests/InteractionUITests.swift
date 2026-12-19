@@ -84,6 +84,14 @@ final class InteractionUITests: XCTestCase {
         XCTAssertNotEqual(before, after, "\(name) did not switch (stayed \(before))")
     }
 
+    func testLayersCardsLandscape() {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+        shot("layers-landscape")
+        testLayersCards()
+        XCUIDevice.shared.orientation = .portrait
+    }
+
     func testLayersCards() {
         tab("LAYERS")
         shot("layers-before")
