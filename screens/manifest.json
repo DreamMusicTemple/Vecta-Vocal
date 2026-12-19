@@ -1,0 +1,44 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "D0E18818-C760-4B48-B0DC-E2F9DC9C2027.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-layers-after_0_9F1B42CA-CB62-4125-8F2D-A1CDDDFC5655.png",
+        "timestamp" : 1797640558.791
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "90C8584C-D922-44FA-8AD5-53FE90AE2AC2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-layers-engine-menu_0_C79CA610-736A-4665-A34E-0702BEF89A39.png",
+        "timestamp" : 1797640556.291
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "B720C06B-94C7-4FD1-A4A6-AF130D92EFE6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-layers-before_0_2A8A765B-BE75-4EE7-AF2A-EA230B06BE13.png",
+        "timestamp" : 1797640520.267
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "67A8E969-C27E-4394-9858-7D3757EB5E8C",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "C415C884-2DA0-45A0-8B79-CC24504CB101.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "interact-layers-landscape_0_FA775816-4B5F-4AD8-8104-319F896F0B44.png",
+        "timestamp" : 1797640517.888
+      }
+    ],
+    "testIdentifier" : "InteractionUITests/testLayersCardsLandscape()",
+    "testIdentifierURL" : "test://com.apple.xcode/VekturVocal/VekturVocalUITests/InteractionUITests/testLayersCardsLandscape"
+  }
+]
